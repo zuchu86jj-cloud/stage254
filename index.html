@@ -2,25 +2,76 @@
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <style>body{margin:0;font-family:Arial;background:#f2f2f7}header{background:linear-gradient(135deg,#7b1fa2,#e91e63);color:#fff;padding:18px}h1{margin:0;font-style:italic}.wrap{padding:12px;max-width:560px;margin:auto}input,select,textarea{width:100%;box-sizing:border-box;padding:12px;margin:5px 0;border-radius:10px;border:1px solid #ccc}.card{background:#fff;border-radius:16px;padding:16px;margin:10px 0}.grid{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;text-align:center}.grid div{background:#fff;border-radius:16px;padding:14px 4px;cursor:pointer}.grid span{font-size:26px}.grid p{font-size:11px;font-weight:bold}.row,.tabs{display:flex;gap:8px}.row button,.row a,.tabs button{flex:1;padding:12px;border:0;border-radius:11px;font-weight:bold;text-align:center;text-decoration:none}.on{background:#ffcc00!important}.wa{background:#25D366;color:#fff}.add{width:100%;padding:15px;border:0;border-radius:12px;background:#111;color:#ffcc00;font-weight:bold;margin:10px 0}.ticket{background:#fff;border:3px dashed #7b1fa2;border-radius:16px;padding:16px;margin:10px 0}.price{color:#7b1fa2;font-weight:bold}small{color:#666}</style></head>
 <body>
-<div id="auth" class="wrap"><header style="border-radius:18px"><h1>🎤 STAGE254 🇰🇪</h1><p>Artists • Tickets • Events • One App</p></header>
+<div id="authBox" class="wrap"><header style="border-radius:18px"><h1>🎤 STAGE254 🇰🇪</h1><p>Artists • Tickets • Events • One App</p></header>
 <div class="tabs" style="margin-top:12px"><button id="a1" class="on" onclick="authTab(1)">Login</button><button id="a2" onclick="authTab(2)">Sign Up</button></div>
-<input id="name" placeholder="Full name" style="display:none"><input id="email" placeholder="Email">
-<input id="phone" placeholder="Phone / WhatsApp" style="display:none"><input id="pass" type="password" placeholder="Password">
+<input id="fname" placeholder="Full name" style="display:none"><input id="femail" placeholder="Email">
+<input id="fphone" placeholder="Phone / WhatsApp" style="display:none"><input id="fpass" type="password" placeholder="Password">
 <button class="add" onclick="doAuth()">INGIA</button><small>Admin sign up first with admin@stage254.co.ke</small></div>
-<div id="app" style="display:none"><header><small style="color:#fff">Karibu</small><h1 id="who"></h1><p id="bal"></p></header>
+<div id="appBox" style="display:none"><header><small style="color:#fff">Karibu</small><h1 id="who"></h1><p id="bal"></p></header>
 <div class="wrap"><div class="grid">
 <div onclick="setTab(1)"><span>🎤</span><p>Artists</p></div><div onclick="setTab(2)"><span>🎟</span><p>Tickets</p></div>
 <div onclick="toggleForm()"><span>📢</span><p>Advertise</p></div><div onclick="setTab(3)"><span>🧾</span><p>My Tickets</p></div>
 <div onclick="setTab(2)"><span>🎭</span><p>Plays</p></div><div onclick="setTab(2)"><span>🎉</span><p>Parties</p></div>
 <div onclick="setTab(4)"><span>💰</span><p>Payments</p></div><div onclick="setTab(5)"><span>🔒</span><p>Admin</p></div></div>
 <input id="q" placeholder="🔍 Search artist, event, town..." oninput="render()">
-<div id="form" style="display:none" class="card"><h3>Advertise / Post Event</h3>
-<input id="n" placeholder="Artist / Event name *"><select id="c"></select><select id="town"></select>
-<input id="price" type="number" placeholder="Price / Ticket KSh"><input id="aphone" placeholder="WhatsApp">
-<textarea id="desc" placeholder="Date, venue, occasions..."></textarea>
+<div id="postForm" style="display:none" class="card"><h3>Advertise / Post Event</h3>
+<input id="pname" placeholder="Artist / Event name *"><select id="pcat"></select><select id="ptown"></select>
+<input id="pprice" type="number" placeholder="Price / Ticket KSh"><input id="pphone" placeholder="WhatsApp">
+<textarea id="pdesc" placeholder="Date, venue, occasions..."></textarea>
 <button class="add" onclick="publish()">PUBLISH TO CLOUD ✅</button></div>
-<h3 id="title"></h3><div id="list">Loading...</div>
+<h3 id="ptitle"></h3><div id="plist">Loading...</div>
 <button class="add" onclick="logout()">Logout</button></div></div>
 <script>
+const el=id=>document.getElementById(id);
 const POCHI='0742285537';
-const sb=supabase.createClient('https://wujyjazgfulymyxzgefh.supabase.co','sb_publishable_qauyHSS1V6S8iePBhUBi2A_FVbG3
+const sb=supabase.createClient('https://wujyjazgfulymyxzgefh.supabase.co','sb_publishable_qauyHSS1V6S8iePBhUBi2A_FVbG3sZs');
+let authMode=1,tab=1,user=null,profile=null,posts=[],bookings=[];
+let towns=['Nairobi','Mombasa','Kisumu','Nakuru','Eldoret','Thika','Meru','Kakamega','Kisii','Nyeri','Malindi','Other Town'];
+let cats=['Musician','DJ','MC','Band','Gospel','Comedian','Dance Crew','Theatre / Play','Concert','Party','Festival','Offer / Package'];
+el('ptown').innerHTML=towns.map(t=>`<option>${t}</option>`).join('');
+el('pcat').innerHTML=cats.map(x=>`<option>${x}</option>`).join('');
+function authTab(m){authMode=m;el('a1').className=m==1?'on':'';el('a2').className=m==2?'on':'';
+el('fname').style.display=m==2?'block':'none';el('fphone').style.display=m==2?'block':'none';}
+async function doAuth(){let e=el('femail').value.trim().toLowerCase(),p=el('fpass').value;
+if(!e||!p)return alert('Jaza email na password');
+if(authMode==2){let {data,error}=await sb.auth.signUp({email:e,password:p});if(error)return alert(error.message);
+if(data.user){await sb.from('profiles').insert({id:data.user.id,name:el('fname').value,email:e,phone:el('fphone').value,role:e=='admin@stage254.co.ke'?'admin':'user'});}
+alert('Account created. Now Login.');authTab(1);return;}
+let {data,error}=await sb.auth.signInWithPassword({email:e,password:p});if(error)return alert(error.message);
+user=data.user;await loadProfile();show();}
+async function loadProfile(){let {data}=await sb.from('profiles').select('*').eq('id',user.id).single();profile=data||{name:user.email,email:user.email,phone:''};}
+async function show(){el('authBox').style.display='none';el('appBox').style.display='block';el('who').innerText=profile.name;await loadData();}
+async function loadData(){let p=await sb.from('posts').select('*').order('created_at',{ascending:false});posts=p.data||[];
+let b=await sb.from('bookings').select('*').order('created_at',{ascending:false});bookings=b.data||[];
+el('bal').innerText='🎟 Tickets: '+bookings.length;render();}
+function setTab(t){tab=t;render();}
+function toggleForm(){el('postForm').style.display=el('postForm').style.display=='none'?'block':'none';}
+async function publish(){let a={owner_id:user.id,name:el('pname').value.trim(),category:el('pcat').value,town:el('ptown').value,price:+el('pprice').value||0,phone:el('pphone').value.replace(/[^0-9]/g,'').replace(/^0/,'254'),description:el('pdesc').value};
+if(!a.name||!a.phone)return alert('Jaza name na WhatsApp');
+let {error}=await sb.from('posts').insert(a);if(error)return alert(error.message);
+alert('LIVE on all phones 🎉');await loadData();setTab(['Concert','Party','Festival','Offer / Package'].includes(a.category)?2:1);}
+async function book(id){let e=posts.find(x=>x.id==id);let tid='STG-'+Math.random().toString(36).slice(2,7).toUpperCase();
+let code=prompt('LIPA POCHI LA BIASHARA\nNumber: '+POCHI+'\nAmount: KSh '+e.price+'\nTicket ID: '+tid+'\n\nAfter paying, paste M-Pesa code here:');
+if(!code)return;
+let {error}=await sb.from('bookings').insert({ticket_id:tid,user_id:user.id,event_name:e.name,town:e.town,amount:e.price,owner_name:profile.name,email:profile.email,phone:profile.phone,mpesa_code:code.toUpperCase(),status:'Pending Verification'});
+if(error)return alert(error.message);alert('Booked! Admin will verify '+tid);await loadData();setTab(3);}
+function ticketHTML(b){return `<div class="ticket"><h2>🎟 STAGE254 TICKET</h2><b>Event:</b> ${b.event_name}<br><b>Owner:</b> ${b.owner_name}<br><b>Email:</b> ${b.email}<br><b>Phone:</b> ${b.phone}<br><b>Amount:</b> KSh ${b.amount}<br><b>Ticket ID:</b> ${b.ticket_id}<br><b>M-Pesa:</b> ${b.mpesa_code}<br><b>Status:</b> ${b.status}
+<div class="row" style="margin-top:10px"><button class="wa" onclick="sendWA('${b.ticket_id}')">WhatsApp Ticket</button><button class="on" onclick="window.print()">🖨 Print</button></div>
+${profile.email=='admin@stage254.co.ke'&&b.status!='PAID ✅ Issued'?`<button class="add" onclick="approve('${b.ticket_id}')">✅ Approve Pochi Payment</button>`:''}</div>`;}
+function sendWA(id){let b=bookings.find(x=>x.ticket_id==id);let txt='🎟 STAGE254 TICKET\nEvent: '+b.event_name+'\nOwner: '+b.owner_name+'\nEmail: '+b.email+'\nPhone: '+b.phone+'\nAmount: KSh '+b.amount+'\nTicket ID: '+b.ticket_id+'\nStatus: '+b.status;
+window.open('https://wa.me/'+b.phone.replace(/[^0-9]/g,'').replace(/^0/,'254')+'?text='+encodeURIComponent(txt));}
+async function approve(id){let {error}=await sb.from('bookings').update({status:'PAID ✅ Issued'}).eq('ticket_id',id);if(error)return alert(error.message);await loadData();sendWA(id);}
+function render(){let q=(el('q').value||'').toLowerCase();
+if(tab==3){el('ptitle').innerText='🧾 My Tickets';el('plist').innerHTML=bookings.map(ticketHTML).join('')||'<p>No tickets. Buy from Events.</p>';return;}
+if(tab==4){el('ptitle').innerText='💰 Payments';el('plist').innerHTML=bookings.map(b=>`<div class="card"><b>${b.event_name}</b><br>KSh ${b.amount} • ${b.mpesa_code}<br><small>${b.ticket_id} • ${b.status}</small></div>`).join('')||'<p>No payments</p>';return;}
+if(tab==5){el('ptitle').innerText='🔒 Admin System';
+if(profile.email!='admin@stage254.co.ke'){el('plist').innerHTML='<div class="card">Admin only</div>';return;}
+el('plist').innerHTML=`<div class="card"><b>Dashboard</b><p>Posts: ${posts.length}<br>Bookings: ${bookings.length}<br>Total: KSh ${bookings.reduce((s,b)=>s+b.amount,0).toLocaleString()}</p></div>`+bookings.map(ticketHTML).join('');return;}
+let isEvent=tab==2;el('ptitle').innerText=isEvent?'🎟 Events & Tickets':'🎤 Artists';
+let data=posts.filter(a=>isEvent==['Concert','Party','Festival','Offer / Package'].includes(a.category));
+data=data.filter(a=>(a.name+a.category+a.town+(a.description||'')).toLowerCase().includes(q));
+el('plist').innerHTML=data.map(a=>`<div class="card"><b style="font-size:18px">${a.name}</b><br><small>${a.category} • 📍 ${a.town}</small><p>${a.description||''}</p><p class="price">KSh ${Number(a.price).toLocaleString()}</p>
+<div class="row"><a class="wa" href="https://wa.me/${a.phone}" target="_blank">💬 WhatsApp</a>${isEvent?`<button class="on" onclick="book(${a.id})">🎟 Buy Ticket</button>`:`<a style="background:#eee;color:#111" href="tel:+${a.phone}">📞 Call</a>`}</div></div>`).join('')||'<p>Hakuna bado. Tap Advertise, post first.</p>';}
+async function logout(){await sb.auth.signOut();location.reload();}
+(async()=>{let {data}=await sb.auth.getSession();if(data.session){user=data.session.user;await loadProfile();show();}})();
+</script></body></html>
