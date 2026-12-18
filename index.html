@@ -51,9 +51,9 @@ if(!a.name||!a.phone)return alert('Jaza name na WhatsApp');
 let {error}=await sb.from('posts').insert(a);if(error)return alert(error.message);
 alert('LIVE on all phones 🎉');await loadData();setTab(['Concert','Party','Festival','Offer / Package'].includes(a.category)?2:1);}
 async function book(id){let e=posts.find(x=>x.id==id);let tid='STG-'+Math.random().toString(36).slice(2,7).toUpperCase();
-let code=prompt('LIPA POCHI LA BIASHARA\nNumber: '+POCHI+'\nAmount: KSh '+e.price+'\nTicket ID: '+tid+'\n\nAfter paying, paste M-Pesa code here:');
+let code=prompt('LIPA POCHI LA BIASHARA\nNumber: '+POCHI+'\nAmount: KSh '+(+e.price+100)+'\nTicket ID: '+tid+'\n\nAfter paying, paste M-Pesa code here:');
 if(!code)return;
-let {error}=await sb.from('bookings').insert({ticket_id:tid,user_id:user.id,event_name:e.name,town:e.town,amount:e.price,owner_name:profile.name,email:profile.email,phone:profile.phone,mpesa_code:code.toUpperCase(),status:'Pending Verification'});
+let {error}=await sb.from('bookings').insert({ticket_id:tid,user_id:user.id,event_name:e.name,town:e.town,amount:(+e.price+100),owner_name:profile.name,email:profile.email,phone:profile.phone,mpesa_code:code.toUpperCase(),status:'Pending Verification'});
 if(error)return alert(error.message);alert('Booked! Admin will verify '+tid);await loadData();setTab(3);}
 function ticketHTML(b){return `<div class="ticket"><h2>🎟 STAGE254 TICKET</h2><b>Event:</b> ${b.event_name}<br><b>Owner:</b> ${b.owner_name}<br><b>Email:</b> ${b.email}<br><b>Phone:</b> ${b.phone}<br><b>Amount:</b> KSh ${b.amount}<br><b>Ticket ID:</b> ${b.ticket_id}<br><b>M-Pesa:</b> ${b.mpesa_code}<br><b>Status:</b> ${b.status}
 <div class="row" style="margin-top:10px"><button class="wa" onclick="sendWA('${b.ticket_id}')">WhatsApp Ticket</button><button class="on" onclick="window.print()">🖨 Print</button></div>
@@ -71,7 +71,7 @@ let isEvent=tab==2;el('ptitle').innerText=isEvent?'🎟 Events & Tickets':'🎤 
 let data=posts.filter(a=>isEvent==['Concert','Party','Festival','Offer / Package'].includes(a.category));
 data=data.filter(a=>(a.name+a.category+a.town+(a.description||'')).toLowerCase().includes(q));
 el('plist').innerHTML=data.map(a=>`<div class="card"><b style="font-size:18px">${a.name}</b><br><small>${a.category} • 📍 ${a.town}</small><p>${a.description||''}</p><p class="price">KSh ${Number(a.price).toLocaleString()}</p>
-<div class="row"><a class="wa" href="https://wa.me/${a.phone}" target="_blank">💬 WhatsApp</a>${isEvent?`<button class="on" onclick="book(${a.id})">🎟 Buy Ticket</button>`:`<a style="background:#eee;color:#111" href="tel:+${a.phone}">📞 Call</a>`}</div></div>`).join('')||'<p>Hakuna bado. Tap Advertise, post first.</p>';}
+<div class="row"><a class="wa" href="https://wa.me/${a.phone}" target="_blank">💬 WhatsApp</a>${true?`<button class="on" onclick="book(${a.id})">🎟 Buy Ticket</button>`:`<a style="background:#eee;color:#111" href="tel:+${a.phone}">📞 Call</a>`}</div></div>`).join('')||'<p>Hakuna bado. Tap Advertise, post first.</p>';}
 async function logout(){await sb.auth.signOut();location.reload();}
 (async()=>{let {data}=await sb.auth.getSession();if(data.session){user=data.session.user;await loadProfile();show();}})();
 </script></body></html>
