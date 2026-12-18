@@ -1,1 +1,1 @@
-{"name":"Stage254 Kenya","short_name":"Stage254","start_url":".","display":"standalone","background_color":"#7b1fa2","theme_color":"#7b1fa2","icons":[{"src":"https://cdn-icons-png.flaticon.com/512/3659/3659899.png","sizes":"512x512","type":"image/png"}]}
+{"name":"Stage254 Kenya","short_name":"Stage254","start_url":".","display":"standalone","background_color":"#7b1fa2","theme_color":"#7b1fa2","icons":[{"src":"icon.png","sizes":"512x512","type":"image/png","purpose":"any maskable"},{"src":"icon.png","sizes":"192x192","type":"image/png"}]}
