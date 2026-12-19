@@ -71,7 +71,14 @@ let isEvent=tab==2;el('ptitle').innerText=isEvent?'🎟 Events & Tickets':'🎤 
 let data=posts.filter(a=>isEvent==['Concert','Party','Festival','Offer / Package'].includes(a.category));
 data=data.filter(a=>(a.name+a.category+a.town+(a.description||'')).toLowerCase().includes(q));
 el('plist').innerHTML=data.map(a=>`<div class="card"><b style="font-size:18px">${a.name}</b><br><small>${a.category} • 📍 ${a.town}</small><p>${a.description||''}</p><p class="price">KSh ${Number(a.price).toLocaleString()}</p>
-<div class="row"><a class="wa" href="https://wa.me/${a.phone}" target="_blank">💬 WhatsApp</a>${true?`<button class="on" onclick="book(${a.id})">🎟 Buy Ticket</button>`:`<a style="background:#eee;color:#111" href="tel:+${a.phone}">📞 Call</a>`}</div></div>`).join('')||'<p>Hakuna bado. Tap Advertise, post first.</p>';}
+<div class="row"><a class="wa" href="https://wa.me/${a.phone}" target="_blank">💬 WhatsApp</a><button class="btn" onclick="rateArtist('${a.id}','${a.name}')">⭐ Rate</button>${true?`<button class="on" onclick="book(${a.id})">🎟 Buy Ticket</button>`:`<a style="background:#eee;color:#111" href="tel:+${a.phone}">📞 Call</a>`}</div></div>`).join('')||'<p>Hakuna bado. Tap Advertise, post first.</p>';}
 async function logout(){await sb.auth.signOut();location.reload();}
 (async()=>{let {data}=await sb.auth.getSession();if(data.session){user=data.session.user;await loadProfile();show();}})();
-</script></body></html>
+async function rateArtist(id,name){
+let s=prompt('Rate '+name+' 1 to 5 stars:');
+if(!s) return;
+let c=prompt('Write your review:');
+let {error}=await supabase.from('ratings').insert({artist_id:String(id),artist_name:name,customer_name:(typeof profile!=='undefined'&&profile?profile.name:'Guest'),stars:+s,comment:c});
+if(error) return alert(error.message);
+alert('Thanks! Your review is saved ⭐');
+}</script></body></html>
