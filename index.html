@@ -81,14 +81,4 @@ let c=prompt('Write your review:');
 let {error}=await supabase.from('ratings').insert({artist_id:String(id),artist_name:name,customer_name:(typeof profile!=='undefined'&&profile?profile.name:'Guest'),stars:+s,comment:c});
 if(error) return alert(error.message);
 alert('Thanks! Your review is saved ⭐');
-}</script></body></html><a style="background:#eee;color:#111" href="tel:+${a.phone}">📞 Call</a>`}</div></div>`).join('')||'<p>Hakuna bado. Tap Advertise, post first.</p>';}
-async function logout(){await sb.auth.signOut();location.reload();}
-(async()=>{let {data}=await sb.auth.getSession();if(data.session){user=data.session.user;await loadProfile();show();}})();
-async function rateArtist(id,name){
-let s=prompt('Rate '+name+' 1 to 5 stars:');
-if(!s) return;
-let c=prompt('Write your review:');
-let {error}=await supabase.from('ratings').insert({artist_id:String(id),artist_name:name,customer_name:(typeof profile!=='undefined'&&profile?profile.name:'Guest'),stars:+s,comment:c});
-if(error) return alert(error.message);
-alert('Thanks! Your review is saved ⭐');
-}</script><button onclick="alert('JS WORKS')" style="position:fixed;bottom:10px;left:10px;z-index:9999;background:red;color:white;padding:10px">TEST JS</button></body></html>
+}</script></body></html>
