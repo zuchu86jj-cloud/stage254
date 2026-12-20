@@ -80,4 +80,4 @@ let c=prompt('Write your review:');
 let {error}=await supabase.from('ratings').insert({artist_id:String(id),artist_name:name,customer_name:(typeof profile!=='undefined'&&profile?profile.name:'Guest'),stars:+s,comment:c});
 if(error) return alert(error.message);
 alert('Thanks! Your review is saved ⭐');
-}</script></body></html>
+}</script><button onclick="alert('JS WORKS')" style="position:fixed;bottom:10px;left:10px;z-index:9999;background:red;color:white;padding:10px">TEST JS</button></body></html>
