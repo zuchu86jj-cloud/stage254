@@ -30,8 +30,7 @@ let towns=['Nairobi','Mombasa','Kisumu','Nakuru','Eldoret','Thika','Meru','Kakam
 let cats=['Musician','DJ','MC','Band','Gospel','Comedian','Dance Crew','Theatre / Play','Concert','Party','Festival','Offer / Package'];
 el('ptown').innerHTML=towns.map(t=>`<option>${t}</option>`).join('');
 el('pcat').innerHTML=cats.map(x=>`<option>${x}</option>`).join('');
-function authTab(m){alert('authTab tapped '+m); authMode=m; document.getElementById('a1').className=m==1?'on':''; document.getElementById('a2').className=m==2?'on':''; document.getElementById('fname').style.display=m==2?'block':'none'; document.getElementById('fphone').style.display=m==2?'block':'none';} window.authTab=authTab;
-el('fname').style.display=m==2?'block':'none';el('fphone').style.display=m==2?'block':'none';}
+function authTab(m){authMode=m;document.getElementById('a1').className=m==1?'on':'';document.getElementById('a2').className=m==2?'on':'';document.getElementById('fname').style.display=m==2?'block':'none';document.getElementById('fphone').style.display=m==2?'block':'none';}
 async function doAuth(){let e=el('femail').value.trim().toLowerCase(),p=el('fpass').value;
 if(!e||!p)return alert('Jaza email na password');
 if(authMode==2){let {data,error}=await sb.auth.signUp({email:e,password:p});if(error)return alert(error.message);
