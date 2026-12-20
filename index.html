@@ -24,17 +24,19 @@
 <script>
 const el=id=>document.getElementById(id);
 const POCHI='0742285537';
-let sb=null;try{sb=supabase.createClient('https://wujyjazgfulymyxzgefh.supabase.co','sb_publishable_qauyHSS1V6S8iePBhUBi2A_FVbG3sZs');}catch(e){}
+const sb=supabase.createClient('https://wujyjazgfulymyxzgefh.supabase.co','sb_publishable_qauyHSS1V6S8iePBhUBi2A_FVbG3sZs');
 let authMode=1,tab=1,user=null,profile=null,posts=[],bookings=[];
 let towns=['Nairobi','Mombasa','Kisumu','Nakuru','Eldoret','Thika','Meru','Kakamega','Kisii','Nyeri','Malindi','Other Town'];
 let cats=['Musician','DJ','MC','Band','Gospel','Comedian','Dance Crew','Theatre / Play','Concert','Party','Festival','Offer / Package'];
 el('ptown').innerHTML=towns.map(t=>`<option>${t}</option>`).join('');
 el('pcat').innerHTML=cats.map(x=>`<option>${x}</option>`).join('');
-function authTab(m){authMode=m;document.getElementById('a1').className=m==1?'on':'';document.getElementById('a2').className=m==2?'on':'';document.getElementById('fname').style.display=m==2?'block':'none';document.getElementById('fphone').style.display=m==2?'block':'none';}
+function authTab(m){authMode=m;el('a1').className=m==1?'on':'';el('a2').className=m==2?'on':'';
+el('fname').style.display=m==2?'block':'none';el('fphone').style.display=m==2?'block':'none';}
 async function doAuth(){let e=el('femail').value.trim().toLowerCase(),p=el('fpass').value;
 if(!e||!p)return alert('Jaza email na password');
 if(authMode==2){let {data,error}=await sb.auth.signUp({email:e,password:p});if(error)return alert(error.message);
-if(data.user){await await sb.from('bookings').insert({ticket_id:tid,user_id:profile.id,event_name:e.name,artist_name:e.name,town:e.town,amount:+e.price+100,owner_name:profile.name,customer_name:profile.name,email:profile.email,phone:profile.phone,mpesa_code:code,status:'Pending Verification'});
+if(data.user){await sb.from('profiles').insert({id:data.user.id,name:el('fname').value,email:e,phone:el('fphone').value,role:e=='admin@stage254.co.ke'?'admin':'user'});}
+alert('Account created. Now Login.');authTab(1);return;}
 let {data,error}=await sb.auth.signInWithPassword({email:e,password:p});if(error)return alert(error.message);
 user=data.user;await loadProfile();show();}
 async function loadProfile(){let {data}=await sb.from('profiles').select('*').eq('id',user.id).single();profile=data||{name:user.email,email:user.email,phone:''};}
@@ -70,6 +72,16 @@ let data=posts.filter(a=>isEvent==['Concert','Party','Festival','Offer / Package
 data=data.filter(a=>(a.name+a.category+a.town+(a.description||'')).toLowerCase().includes(q));
 el('plist').innerHTML=data.map(a=>`<div class="card"><b style="font-size:18px">${a.name}</b><br><small>${a.category} • 📍 ${a.town}</small><p>${a.description||''}</p><p class="price">KSh ${Number(a.price).toLocaleString()}</p>
 <div class="row"><a class="wa" href="https://wa.me/${a.phone}" target="_blank">💬 WhatsApp</a><button class="btn" onclick="rateArtist('${a.id}','${a.name}')">⭐ Rate</button>${true?`<button class="on" onclick="book(${a.id})">🎟 Buy Ticket</button>`:`<a style="background:#eee;color:#111" href="tel:+${a.phone}">📞 Call</a>`}</div></div>`).join('')||'<p>Hakuna bado. Tap Advertise, post first.</p>';}
+async function logout(){await sb.auth.signOut();location.reload();}
+(async()=>{let {data}=await sb.auth.getSession();if(data.session){user=data.session.user;await loadProfile();show();}})();
+async function rateArtist(id,name){
+let s=prompt('Rate '+name+' 1 to 5 stars:');
+if(!s) return;
+let c=prompt('Write your review:');
+let {error}=await supabase.from('ratings').insert({artist_id:String(id),artist_name:name,customer_name:(typeof profile!=='undefined'&&profile?profile.name:'Guest'),stars:+s,comment:c});
+if(error) return alert(error.message);
+alert('Thanks! Your review is saved ⭐');
+}</script></body></html><a style="background:#eee;color:#111" href="tel:+${a.phone}">📞 Call</a>`}</div></div>`).join('')||'<p>Hakuna bado. Tap Advertise, post first.</p>';}
 async function logout(){await sb.auth.signOut();location.reload();}
 (async()=>{let {data}=await sb.auth.getSession();if(data.session){user=data.session.user;await loadProfile();show();}})();
 async function rateArtist(id,name){
