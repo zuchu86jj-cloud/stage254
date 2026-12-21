@@ -101,13 +101,4 @@ if(tab==1){el('ptitle').innerText='🎤 Artists - Top Artists 200/wk on Top';el(
 el('ptitle').innerText='🎟 Events / Tickets - Book 20, Pay Rest at Gate';el('plist').innerHTML=list.map(e=>card(e)).join('')||'<p>No events. Post one.</p>';}
 function logout(){sb.auth.signOut();location.reload();}
 sb.auth.getSession().then(async({data})=>{if(data.session){user=data.session.user;await loadProfile();show();}});
-</script></body></html>{await sb.auth.signOut();location.reload();}
-(async()=>{let {data}=await sb.auth.getSession();if(data.session){user=data.session.user;await loadProfile();show();}})();
-async function rateArtist(id,name){
-let s=prompt('Rate '+name+' 1 to 5 stars:');
-if(!s) return;
-let c=prompt('Write your review:');
-let {error}=await supabase.from('ratings').insert({artist_id:String(id),artist_name:name,customer_name:(typeof profile!=='undefined'&&profile?profile.name:'Guest'),stars:+s,comment:c});
-if(error) return alert(error.message);
-alert('Thanks! Your review is saved ⭐');
-}</script></body></html>
+</script></body></html>
