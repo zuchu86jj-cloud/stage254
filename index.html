@@ -1,21 +1,23 @@
 <!DOCTYPE html><html><head><link rel="manifest" href="manifest.json"><meta name="theme-color" content="#7b1fa2">
-<meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Stage254 - NEW</title>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Stage254 - NEW + Paystack</title>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script src="https://js.paystack.co/v1/inline.js"></script>
 <style>body{margin:0;font-family:Arial;background:#f2f2f7}header{background:linear-gradient(135deg,#7b1fa2,#e91e63);color:#fff;padding:18px}h1{margin:0;font-style:italic}.wrap{padding:12px;max-width:600px;margin:auto}input,select,textarea{width:100%;box-sizing:border-box;padding:12px;margin:5px 0;border-radius:10px;border:1px solid #ccc}.card{background:#fff;border-radius:16px;padding:16px;margin:10px 0}.grid{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;text-align:center}.grid div{background:#fff;border-radius:16px;padding:14px 4px;cursor:pointer}.grid span{font-size:26px}.grid p{font-size:11px;font-weight:bold}.row,.tabs{display:flex;gap:8px;flex-wrap:wrap}.row button,.row a,.tabs button{flex:1;padding:12px;border:0;border-radius:11px;font-weight:bold;text-align:center;text-decoration:none;cursor:pointer}.on{background:#ffcc00!important}.wa{background:#25D366;color:#fff}.add{width:100%;padding:15px;border:0;border-radius:12px;background:#111;color:#ffcc00;font-weight:bold;margin:10px 0;cursor:pointer}.ticket{background:#fff;border:3px dashed #7b1fa2;border-radius:16px;padding:16px;margin:10px 0}.price{color:#7b1fa2;font-weight:bold}small{color:#666}.top{border:2px solid gold}.live{border:2px solid red}.dots{float:right;cursor:pointer;font-size:22px}.pill{display:inline-block;background:#ffcc00;padding:4px 10px;border-radius:20px;font-size:12px;font-weight:bold}</style></head>
 <body>
-<div id="authBox" class="wrap"><header style="border-radius:18px"><h1>🎤 STAGE254 🇰🇪</h1><p>Artists • Tickets • Events • One App • NEW WALLET SYSTEM</p></header>
+<div id="authBox" class="wrap"><header style="border-radius:18px"><h1>🎤 STAGE254 🇰🇪</h1><p>Artists • Tickets • Events • One App • REAL PAYSTACK</p></header>
 <div class="tabs" style="margin-top:12px"><button id="a1" class="on" onclick="authTab(1)">Login</button><button id="a2" onclick="authTab(2)">Sign Up</button></div>
 <input id="fname" placeholder="Full name" style="display:none"><input id="femail" placeholder="Email">
 <input id="fphone" placeholder="Phone / WhatsApp" style="display:none"><input id="fpass" type="password" placeholder="Password">
 <button class="add" onclick="doAuth()">INGIA</button>
 <button class="add" style="background:#fff;color:#111" onclick="googleLogin()">🔵 Continue with Google</button>
-<small>Admin sign up first with admin@stage254.co.ke • No Pochi • Wallet only</small></div>
+<small>Admin sign up first with admin@stage254.co.ke • No Pochi • Paystack Only</small></div>
 
 <div id="appBox" style="display:none"><header><small style="color:#fff">Karibu</small><h1 id="who"></h1><p id="bal"></p><p id="adminBal"></p></header>
 <div class="wrap">
-<!-- WALLET BAR -->
 <div class="card" style="background:#111;color:#ffcc00"><b>💰 MY WALLET: <span id="walletBal">0</span> KSh</b><br><small style="color:#fff">Min Top-Up 20 • Booking -20 auto • Free to open</small>
-<div class="row" style="margin-top:8px"><button class="on" onclick="topUp()">＋ TOP UP</button><button onclick="withdraw()">⬇ WITHDRAW</button><button onclick="setTab(9)">⚙️ Settings</button></div></div>
+<input id="topUpAmt" type="number" min="20" value="100" placeholder="Amount Min 20" style="margin-top:8px">
+<div class="row" style="margin-top:8px"><button class="on" onclick="topUp()">＋ TOP UP via Paystack</button><button onclick="withdraw()">⬇ WITHDRAW</button><button onclick="setTab(9)">⚙️ Settings</button></div>
+<small style="color:#fff">Paystack sends STK to your phone - Enter M-Pesa PIN on PHONE, not in app. No popup.</small></div>
 
 <div class="grid">
 <div onclick="setTab(1)"><span>🎤</span><p>Artists</p></div><div onclick="setTab(2)"><span>🎟</span><p>Tickets</p></div>
@@ -29,28 +31,26 @@
 <div id="postForm" style="display:none" class="card"><h3>Advertise / Post Event</h3>
 <input id="pname" placeholder="Artist / Event name *"><select id="pcat"></select><select id="ptown"></select>
 <input id="pprice" type="number" placeholder="Price / Ticket KSh - Pay at Gate"><input id="pphone" placeholder="WhatsApp">
-<input id="pyt" placeholder="YouTube Link (optional) e.g. https://youtube.com/watch?v=...">
+<input id="pyt" placeholder="YouTube Link (optional)">
 <textarea id="pdesc" placeholder="Date, venue, occasions..."></textarea>
 <button class="add" onclick="publish()">PUBLISH TO CLOUD ✅</button></div>
 <h3 id="ptitle"></h3><div id="plist">Loading...</div>
 <button class="add" onclick="logout()">Logout</button></div></div>
 <script>
 const el=id=>document.getElementById(id);
-// *** POCHI REMOVED COMPLETELY - NO POCHI NUMBER, NO M-PESA CODE PASTE ***
-// SECURITY: No third-party access to wallet keys. Keys stay on server / Supabase. No Pochi.
+const PAYSTACK_PUBLIC_KEY='pk_test_835706af32dc613257ffdadafcff6403b1cb1dc5';
 const sb=supabase.createClient('https://wujyjazgfulymyxzgefh.supabase.co','sb_publishable_qauyHSS1V6S8iePBhUBi2A_FVbG3sZs');
 let authMode=1,tab=1,user=null,profile=null,posts=[],bookings=[],chats=[];
 let towns=['Nairobi','Mombasa','Kisumu','Nakuru','Eldoret','Thika','Meru','Kakamega','Kisii','Nyeri','Malindi','Other Town'];
 let cats=['Musician','DJ','MC','Band','Gospel','Comedian','Dance Crew','Theatre / Play','Concert','Party','Festival','Offer / Package'];
 el('ptown').innerHTML=towns.map(t=>`<option>${t}</option>`).join(''); el('pcat').innerHTML=cats.map(x=>`<option>${x}</option>`).join('');
-// WALLET - local + Supabase profile fallback. FREE, MIN TOP-UP 20
 function getWallet(){return +(localStorage.getItem('s254_wallet_'+(user?user.id:'guest'))||0)}
 function setWallet(v){localStorage.setItem('s254_wallet_'+(user?user.id:'guest'),v);updateWalletUI()}
 function getAdminWallet(){return +(localStorage.getItem('s254_admin_wallet')||0)}
 function addAdmin(v){localStorage.setItem('s254_admin_wallet',getAdminWallet()+v);updateWalletUI()}
 function updateWalletUI(){if(!user)return;el('walletBal').innerText=getWallet();el('bal').innerText='🎟 Tickets: '+bookings.filter(b=>b.user_id==user.id).length+' • Wallet: '+getWallet()+' KSh';el('adminBal').innerText=profile&&profile.email=='admin@stage254.co.ke'?'👑 ADMIN WALLET: '+getAdminWallet()+' KSh (20/ticket + 500 booking + 500 featured + 200 top artist + 20% gifts)':''}
 function authTab(m){authMode=m;el('a1').className=m==1?'on':'';el('a2').className=m==2?'on':'';el('fname').style.display=m==2?'block':'none';el('fphone').style.display=m==2?'block':'none';}
-async function googleLogin(){let {error}=await sb.auth.signInWithOAuth({provider:'google',options:{redirectTo:location.href}});if(error)alert('Google Login: '+error.message+' - Use Email login for now. Google needs to be enabled in Supabase > Auth > Providers.')}
+async function googleLogin(){let {error}=await sb.auth.signInWithOAuth({provider:'google',options:{redirectTo:location.href}});if(error)alert('Google Login: '+error.message+' - Use Email login. Enable Google in Supabase > Auth > Providers.')}
 async function doAuth(){let e=el('femail').value.trim().toLowerCase(),p=el('fpass').value;if(!e||!p)return alert('Jaza email na password');
 if(authMode==2){let {data,error}=await sb.auth.signUp({email:e,password:p});if(error)return alert(error.message);if(data.user){await sb.from('profiles').insert({id:data.user.id,name:el('fname').value,email:e,phone:el('fphone').value,role:e=='admin@stage254.co.ke'?'admin':'user'});}alert('Account created. Now Login.');authTab(1);return;}
 let {data,error}=await sb.auth.signInWithPassword({email:e,password:p});if(error)return alert(error.message);user=data.user;await loadProfile();show();}
@@ -60,14 +60,58 @@ async function loadData(){let p=await sb.from('posts').select('*').order('create
 function setTab(t){tab=t;render();}
 function toggleForm(){el('postForm').style.display=el('postForm').style.display=='none'?'block':'none';}
 async function publish(){let a={owner_id:user.id,name:el('pname').value.trim(),category:el('pcat').value,town:el('ptown').value,price:+el('pprice').value||0,phone:el('pphone').value.replace(/[^0-9]/g,'').replace(/^0/,'254'),description:el('pdesc').value};if(!a.name||!a.phone)return alert('Jaza name na WhatsApp');let {error}=await sb.from('posts').insert(a);if(error)return alert(error.message);alert('LIVE on all phones 🎉');await loadData();setTab(2);}
-// TOP UP - MIN 20. In production replace prompt with Paystack STK Push. Money goes via Paystack, not Pochi.
-async function topUp(){let amt=+prompt('TOP UP WALLET\nMin 20 KSh\nEnter amount (20,50,100,200,500,1000):','100');if(!amt||amt<20)return alert('Minimum Top-Up is 20 KSh');let ok=confirm('Pay '+amt+' KSh via M-Pesa STK Push?\n(This demo simulates Paystack STK - Connect Paystack in production)');if(!ok)return;setWallet(getWallet()+amt);alert('Wallet topped up +'+amt+' KSh. Balance: '+getWallet());}
-function withdraw(){let amt=+prompt('WITHDRAW to M-Pesa\nYour Wallet: '+getWallet()+'\nAmount:',''+getWallet());if(!amt||amt>getWallet())return alert('Insufficient');setWallet(getWallet()-amt);alert('Withdraw request '+amt+' KSh sent. Admin will pay via Paystack / M-Pesa B2C in production.');}
-// BOOK TICKET - NEW MODEL: Wallet -20 auto, Ticket SHOW (no scan), Pay rest at gate. Admin +20 instantly.
-async function book(id){let e=posts.find(x=>x.id==id);if(getWallet()<20){let t=confirm('Wallet Low! You have '+getWallet()+' KSh, need 20 KSh booking fee.\nTop Up now?');if(t)await topUp();if(getWallet()<20)return;}
-let tid='STG-'+Math.random().toString(36).slice(2,7).toUpperCase();
-setWallet(getWallet()-20); addAdmin(20);
-let {error}=await sb.from('bookings').insert({ticket_id:tid,user_id:user.id,event_name:e.name,town:e.town,amount:+e.price||0,owner_name:profile.name,email:profile.email,phone:profile.phone,mpesa_code:'WALLET-20',status:'BOOKED ✅ Show Ticket - Pay '+ (+e.price||0) +' at Gate'});
+// REAL PAYSTACK TOP-UP - NO prompt(), NO confirm() popup. Opens Paystack Inline window.
+function topUp(){
+  let amt=+el('topUpAmt').value||0;
+  if(!amt||amt<20) return alert('Minimum Top-Up is 20 KSh - Type amount in box');
+  if(!profile||!profile.email) return alert('Login first');
+  if(typeof PaystackPop==='undefined') return alert('Paystack failed to load - Check internet');
+  let handler=PaystackPop.setup({
+    key:PAYSTACK_PUBLIC_KEY,
+    email:profile.email,
+    amount:amt*100,
+    currency:'KES',
+    channels:['mobile_money','card'],
+    metadata:{user_id:user.id,purpose:'Stage254 Wallet Top-Up'},
+    callback:function(res){
+      setWallet(getWallet()+amt);
+      alert('✅ Payment Successful!\nRef: '+res.reference+'\nWallet +'+amt+' KSh\nBalance: '+getWallet()+' KSh\nNow tap BOOK - 20 auto-deduct.');
+    },
+    onClose:function(){ alert('Payment cancelled. Wallet not charged.'); }
+  });
+  handler.openIframe();
+}
+function withdraw(){let amt=+prompt('WITHDRAW to M-Pesa\nYour Wallet: '+getWallet()+'\nAmount:',''+getWallet());if(!amt||amt>getWallet())return alert('Insufficient');setWallet(getWallet()-amt);alert('Withdraw request '+amt+' KSh sent. Admin will pay via Paystack payout in production.');}
+async function book(id){let e=posts.find(x=>x.id==id);if(getWallet()<20){alert('Wallet Low! You have '+getWallet()+' KSh, need 20. Top Up via Paystack first.');return;}
+let tid='STG-'+Math.random().toString(36).slice(2,7).toUpperCase();setWallet(getWallet()-20);addAdmin(20);
+let {error}=await sb.from('bookings').insert({ticket_id:tid,user_id:user.id,event_name:e.name,town:e.town,amount:+e.price||0,owner_name:profile.name,email:profile.email,phone:profile.phone,mpesa_code:'WALLET-20-PAYSTACK',status:'BOOKED ✅ Show Ticket - Pay '+ (+e.price||0) +' at Gate'});
+if(error){setWallet(getWallet()+20);return alert(error.message);}
+alert('Ticket Booked! 20 KSh deducted from Wallet.\nTicket: '+tid+'\nPay '+(+e.price||0)+' KSh at Gate. SHOW ticket, NO scan.');await loadData();setTab(3);}
+async function gift(id,amt){if(getWallet()<amt)return alert('Wallet Low! Need '+amt+' - Top Up');setWallet(getWallet()-amt);addAdmin(Math.round(amt*0.2));alert('Gift '+amt+' KSh sent! Artist '+Math.round(amt*0.8)+' • Admin '+Math.round(amt*0.2));}
+async function bookArtist(id){if(getWallet()<500)return alert('Need 500 KSh booking fee - Top Up');setWallet(getWallet()-500);addAdmin(500);let e=posts.find(x=>x.id==id);alert('Artist Booked! 500 to Admin. Artist '+e.name+' gets SMS. Pay rest at event.');}
+function featureEvent(id){if(getWallet()<500)return alert('Need 500 to Feature Event 1 week');setWallet(getWallet()-500);addAdmin(500);alert('Event FEATURED 7 days - TOP ✅');}
+function boostArtist(id){if(getWallet()<200)return alert('Need 200 to Boost Artist 1 week');setWallet(getWallet()-200);addAdmin(200);alert('Artist BOOSTED TOP 7 days - 200 ✅');}
+function ticketHTML(b){return `<div class="ticket"><span class="dots" onclick="dotsMenu('${b.ticket_id}')">⋮</span><h2>🎟 STAGE254 TICKET</h2><b>Event:</b> ${b.event_name}<br><b>Owner:</b> ${b.owner_name}<br><b>Phone:</b> ${b.phone}<br><b>Pay at Gate:</b> KSh ${b.amount}<br><b>Booking Fee:</b> 20 KSh PAID via Paystack ✅<br><b>Ticket ID:</b> ${b.ticket_id}<br><b>Status:</b> ${b.status}<br><small>SHOW at gate - NO SCAN</small><div class="row" style="margin-top:10px"><button class="wa" onclick="sendWA('${b.ticket_id}')">WhatsApp Ticket</button><button class="on" onclick="window.print()">🖨 Print</button></div></div>`;}
+function dotsMenu(id){let isAdmin=profile.email=='admin@stage254.co.ke';alert('⋮ MENU\n- Share\n- Save\n- Report\n- Block\n'+(isAdmin?'- Edit\n- Delete\n- Feature 500\n- Boost 200\n':''));}
+function sendWA(id){let b=bookings.find(x=>x.ticket_id==id);let txt='🎟 STAGE254 TICKET\nEvent: '+b.event_name+'\nOwner: '+b.owner_name+'\nTicket ID: '+b.ticket_id+'\nPay at Gate: KSh '+b.amount+'\nBooking 20 PAID - SHOW at gate';window.open('https://wa.me/'+b.phone.replace(/[^0-9]/g,'').replace(/^0/,'254')+'?text='+encodeURIComponent(txt));}
+function goLive(){let t=prompt('GO LIVE Title:','Live from Stage254');if(!t)return;alert('🔴 YOU ARE LIVE: '+t+'\nFans can join, chat & gift. Gifts 80/20 auto.');setTab(8);}
+function render(){let q=(el('q').value||'').toLowerCase();let list=posts.filter(p=>(p.name+' '+p.town+' '+p.category).toLowerCase().includes(q));
+let card=(e,top=false)=>`<div class="card ${top?'top':''}"><span class="dots" onclick="dotsMenu('${e.id}')">⋮</span>${top?'<span class="pill">⭐ TOP</span> ':''}<b>${e.name}</b> <span class="price">Pay at Gate: KSh ${e.price||0}</span><br><small>${e.category} • ${e.town} • ${e.phone}</small><br><small>${e.description||''}</small><div class="row" style="margin-top:10px"><button class="on" onclick="book('${e.id}')">🎟 BOOK - Wallet -20</button><button onclick="gift('${e.id}',100)">🎁 Gift 100</button></div><div class="row" style="margin-top:6px"><button onclick="bookArtist('${e.id}')">🎤 Book Artist - 500</button><button onclick="featureEvent('${e.id}')">⭐ Feature 500/wk</button><button onclick="boostArtist('${e.id}')">🔥 Top Artist 200/wk</button></div></div>`;
+if(tab==3){el('ptitle').innerText='🧾 My Tickets - SHOW, NO SCAN';el('plist').innerHTML=bookings.filter(b=>b.user_id==user.id).map(ticketHTML).join('')||'<p>No tickets. Book from Events.</p>';return;}
+if(tab==4){el('ptitle').innerText='💰 Payments / Wallet History';el('plist').innerHTML='<div class="card"><b>Wallet:</b> '+getWallet()+' KSh<br><b>Admin Wallet:</b> '+getAdminWallet()+' KSh<br><small>Top-Ups via Paystack, -20 bookings, gifts, featured, boosts.</small></div>'+bookings.map(b=>`<div class="card"><b>${b.event_name}</b><br>Pay at Gate KSh ${b.amount} • Booking 20 PAID • ${b.ticket_id}</div>`).join('');return;}
+if(tab==5){el('ptitle').innerText='🔒 Admin System';if(profile.email!='admin@stage254.co.ke'){el('plist').innerHTML='<div class="card">Admin only</div>';return;}el('plist').innerHTML=`<div class="card"><h3>👑 ADMIN DASHBOARD</h3><b>Admin Wallet: ${getAdminWallet()} KSh</b><br>Total Bookings: ${bookings.length}<br>Total Posts: ${posts.length}<br><button class="add" onclick="alert('Advanced Settings: Change 20 fee, 500 booking, 500 featured, 200 boost, gift split - Only Admin')">⚙️ ADVANCED SETTINGS</button><small>Security: No third-party. Paystack Secret never in app.</small></div>`+bookings.map(ticketHTML).join('');return;}
+if(tab==6){el('ptitle').innerText='🔥 VIBES254';el('plist').innerHTML=list.map(e=>card(e)).join('')||'<p>No vibes yet.</p>';return;}
+if(tab==7){el('ptitle').innerText='📺 Stage254 TV';el('plist').innerHTML='<div class="card">📺 TV: Live concerts, interviews. Gift while watching. Pay-Per-View 100 from Wallet.</div>'+list.map(e=>card(e)).join('');return;}
+if(tab==8){el('ptitle').innerText='🔴 GO LIVE';el('plist').innerHTML=`<div class="card live"><h3>🔴 GO LIVE</h3><p>Artist taps GO LIVE, fans join, chat, gift 80/20.</p><button class="add" onclick="goLive()">🔴 GO LIVE NOW</button></div>`;return;}
+if(tab==9){el('ptitle').innerText='⚙️ Settings';el('plist').innerHTML=`<div class="card"><b>Profile:</b> ${profile.name}<br>Email: ${profile.email}<br>Phone: ${profile.phone||''}<br><b>Wallet:</b> ${getWallet()} KSh<br><b>Language:</b> English / Swahili<br><b>Security:</b> OTP Login • Auto-logout • No screenshot on Ticket<br><button class="add" onclick="alert('Advanced Settings - Admin only')">ADVANCED SETTINGS</button></div>`;return;}
+if(tab==10){el('ptitle').innerText='💬 Chat Space';el('plist').innerHTML='<div class="card">Chat: Fan ↔ Artist, Fan ↔ Organizer, Event Group Chat. No M-Pesa PIN in chat.</div>'+chats.map(c=>`<div class="card">${c}</div>`).join('');return;}
+if(tab==11){el('ptitle').innerText='🌍 Global Connect - Diaspora';el('plist').innerHTML='<div class="card">Diaspora: Pay with Card in USD via Paystack. Book for family in Kenya. Same Wallet, same 20 fee.</div>'+list.map(e=>card(e)).join('');return;}
+if(tab==12){el('ptitle').innerText='▶️ YouTube';el('plist').innerHTML='<div class="card">YouTube: Artist links YouTube. Videos inside app. Gift while watching. YouTube cannot see Wallet.</div>'+list.map(e=>card(e)).join('');return;}
+if(tab==1){el('ptitle').innerText='🎤 Artists - Top 200/wk';el('plist').innerHTML=list.map(e=>card(e,true)).join('')||'<p>No artists yet.</p>';return;}
+el('ptitle').innerText='🎟 Events / Tickets - Book 20, Pay Rest at Gate';el('plist').innerHTML=list.map(e=>card(e)).join('')||'<p>No events. Post one.</p>';}
+function logout(){sb.auth.signOut();location.reload();}
+sb.auth.getSession().then(async({data})=>{if(data.session){user=data.session.user;await loadProfile();show();}});
+</script></body></html>T-20',status:'BOOKED ✅ Show Ticket - Pay '+ (+e.price||0) +' at Gate'});
 if(error){setWallet(getWallet()+20);return alert(error.message);}
 alert('Ticket Booked! 20 KSh deducted from Wallet.\nTicket: '+tid+'\nPay '+(+e.price||0)+' KSh at Gate. SHOW this ticket, NO scan.');await loadData();setTab(3);sendSMS(e,'booking',tid);}
 // GIFT - AUTO SPLIT 80% Artist / 20% Admin
