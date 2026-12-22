@@ -3,7 +3,7 @@
 <script src="https://js.paystack.co/v1/inline.js"></script>
 <style>body{margin:0;font-family:Arial;background:#f2f2f7}header{background:linear-gradient(135deg,#7b1fa2,#e91e63);color:#fff;padding:18px}h1{margin:0}.wrap{padding:12px;max-width:600px;margin:auto}input,select,textarea{width:100%;box-sizing:border-box;padding:12px;margin:5px 0;border-radius:10px;border:1px solid #ccc}.card{background:#fff;border-radius:16px;padding:16px;margin:10px 0}.grid{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;text-align:center}.grid div{background:#fff;border-radius:16px;padding:14px 4px;cursor:pointer}.row{display:flex;gap:8px;flex-wrap:wrap}.row button{flex:1;padding:12px;border:0;border-radius:11px;font-weight:bold;cursor:pointer}.on{background:#ffcc00!important}.wa{background:#25D366;color:#fff}.add{width:100%;padding:15px;border:0;border-radius:12px;background:#111;color:#ffcc00;font-weight:bold;margin:10px 0;cursor:pointer}.ticket{background:#fff;border:3px dashed #7b1fa2;border-radius:16px;padding:16px;margin:10px 0}</style></head>
 <body>
-<div id="authBox" class="wrap"><header style="border-radius:18px"><h1>STAGE254</h1><p>Artists - Tickets - Events</p></header>
+<div id="authBox" class="wrap"><header style="border-radius:18px"><h1>🎤 STAGE254 🇰🇪</h1><p>Artists - Tickets - Events</p></header>
 <input id="fname" placeholder="Full name" style="display:none"><input id="femail" placeholder="Email">
 <input id="fphone" placeholder="Phone" style="display:none"><input id="fpass" type="password" placeholder="Password">
 <button class="add" onclick="doAuth()">INGIA</button>
@@ -16,12 +16,13 @@
 <div class="row" style="margin-top:8px"><button class="on" onclick="topUp()">TOP UP via Paystack</button><button onclick="setTab(9)">Settings</button></div>
 <small style="color:#fff">Paystack sends STK to phone. Enter PIN on phone.</small></div>
 <div class="grid">
-<div onclick="setTab(1)"><p>Artists</p></div><div onclick="setTab(2)"><p>Tickets</p></div>
-<div onclick="setTab(6)"><p>VIBES254</p></div><div onclick="setTab(3)"><p>My Tickets</p></div>
-<div onclick="setTab(7)"><p>Stage TV</p></div><div onclick="setTab(8)"><p>GO LIVE</p></div>
-<div onclick="setTab(10)"><p>Chat</p></div><div onclick="setTab(11)"><p>Global</p></div>
-<div onclick="toggleForm()"><p>Post Event</p></div><div onclick="setTab(4)"><p>Payments</p></div>
-<div onclick="setTab(5)"><p>Admin</p></div><div onclick="setTab(12)"><p>YouTube</p></div></div>
+<div class="grid">
+<div onclick="setTab(1)"><p>🎤<br>Artists</p></div><div onclick="setTab(2)"><p>🎟<br>Tickets</p></div>
+<div onclick="setTab(6)"><p>🔥<br>VIBES254</p></div><div onclick="setTab(3)"><p>🧾<br>My Tickets</p></div>
+<div onclick="setTab(7)"><p>📺<br>Stage TV</p></div><div onclick="setTab(8)"><p>🔴<br>GO LIVE</p></div>
+<div onclick="setTab(10)"><p>💬<br>Chat</p></div><div onclick="setTab(11)"><p>🌍<br>Global</p></div>
+<div onclick="toggleForm()"><p>📢<br>Post Event</p></div><div onclick="setTab(4)"><p>💰<br>Payments</p></div>
+<div onclick="setTab(5)"><p>🔒<br>Admin</p></div><div onclick="setTab(12)"><p>▶️<br>YouTube</p></div></div>
 <input id="q" placeholder="Search artist, event, town..." oninput="render()">
 <div id="postForm" style="display:none" class="card"><h3>Post Event</h3>
 <input id="pname" placeholder="Artist / Event name"><select id="pcat"></select><select id="ptown"></select>
