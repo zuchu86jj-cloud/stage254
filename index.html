@@ -45,8 +45,20 @@ input,select{width:100%;padding:12px;margin-top:8px;border-radius:10px;border:0;
 let mode=1,wal=0;
 function authTab(n){mode=n;document.getElementById('a1').className=n==1?'on':'';document.getElementById('a2').className=n==2?'on':'';document.getElementById('fname').style.display=n==2?'block':'none';document.getElementById('fphone').style.display=n==2?'block':'none'}
 function doAuth(){let e=document.getElementById('femail').value||'Guest';document.getElementById('authBox').style.display='none';document.getElementById('appBox').style.display='block';document.getElementById('who').innerText='Welcome '+e}
-function logout(){document.getElementById('appBox').style.display='none';document.getElementById('authBox').style.display='block'}
-function setTab(n){let c=document.getElementById('content');let t=['','🎤 Artists - Coming Soon','🎟 Tickets - Coming Soon','🧾 My Tickets - No tickets yet','💰 Payments - Wallet Top Up below','🔒 Admin - Only admin','🔥 VIBES254 - Trending','📺 Stage TV - Coming Soon','🔴 GO LIVE - Coming Soon','','💬 Chat - Coming Soon','🌍 Global - Coming Soon','▶️ YouTube - Coming Soon'];c.innerHTML='<h3>'+t[n]+'</h3>'}
+function logout(){document.getElementById('appBox').style.display='none';document.getElementById('authBox').style.display='block'}function setTab(n){let c=document.getElementById('content');
+if(n==1)c.innerHTML='<h3>🎤 Artists</h3><p>⭐ Zuchu<br>⭐ Bien<br>⭐ Njerae<br>⭐ Octopizzo<br>⭐ Nadia Mukami</p>';
+else if(n==2)c.innerHTML='<h3>🎟 Tickets</h3><p>🎫 Nairobi Fest - KSh 1000<br>🎫 Mombasa Party - KSh 1500<br>🎫 Kisumu Night - KSh 800</p><button onclick="buyTicket(1000)">BUY 1000</button>';
+else if(n==3)c.innerHTML='<h3>🧾 My Tickets</h3><p>'+(myTix||'No tickets yet')+'</p>';
+else if(n==4)c.innerHTML='<h3>💰 Payments</h3><p>Wallet: KSh '+wal+'</p><button onclick="topUp()">TOP UP</button>';
+else if(n==6)c.innerHTML='<h3>🔥 VIBES254</h3><p>🔥 Zuchu - Kwikwi<br>🔥 Bien - Inauma</p>';
+else if(n==7)c.innerHTML='<h3>📺 Stage TV</h3><p>Live Shows Soon</p>';
+else if(n==8)c.innerHTML='<h3>🔴 GO LIVE</h3><button onclick="alert(\'Live!\')">START LIVE</button>';
+else if(n==10)c.innerHTML='<h3>💬 Chat</h3><p>Chat coming - Type below</p><input id="chatIn" placeholder="Type..."><button onclick="alert(\'Sent\')">SEND</button>';
+else if(n==11)c.innerHTML='<h3>🌍 Global</h3><p>Fans from Kenya, TZ, UG, UK, USA</p>';
+else if(n==12)c.innerHTML='<h3>▶️ YouTube</h3><button onclick="window.open(\'https://youtube.com\')">OPEN YOUTUBE</button>';
+else if(n==5)c.innerHTML='<h3>🔒 Admin</h3><p>Admin Only</p>';}
+function buyTicket(p){if(wal>=p){wal-=p;document.getElementById('wal').innerText=wal;myTix='Ticket KSh '+p+' PAID ✅';alert('Bought!')}else alert('Top up wallet first! Need '+p)}
+let myTix='';
 function toggleForm(){alert('Post Event - Coming in Part 2')}
 function topUp(){let a=prompt('Amount KSh?','500');if(a){wal+=parseInt(a);document.getElementById('wal').innerText=wal;alert('Wallet topped up KSh '+a)}}
 </script></body></html>
