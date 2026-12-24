@@ -31,7 +31,7 @@ input,select,textarea{width:100%;padding:12px;margin:6px 0;border-radius:8px;bor
 <body>
 <div id="authBox">
 <header><div class="logo">STAGE<span>254</span> DIGITAL</div></header>
-<div class="ticker"><div>🔴 BREAKING: Suthee Empire Launched • Stage254 Digital Live • Tickets • Artists • Pochi 0742285537 • Wananchi post your event free •</div></div>
+<div class="ticker"><div>🔴 BREAKING: Suthee Empire Launched • Stage254 Digital Live • Tickets • Artists • Pochi 0742285537 •</div></div>
 <div class="card"><h3 id="authTitle">Login</h3>
 <input id="name" placeholder="Full name" style="display:none">
 <input id="phone" placeholder="Phone / WhatsApp" style="display:none">
@@ -39,12 +39,13 @@ input,select,textarea{width:100%;padding:12px;margin:6px 0;border-radius:8px;bor
 <button class="btn" onclick="doAuth()">INGIA</button>
 <button class="btn btn2" onclick="toggleAuth()">Switch Login / Sign Up</button>
 <p><small>Admin: admin@stage254.co.ke</small></p></div>
+<div class="card"><h3>🔴 LATEST BREAKING NEWS & UPDATES</h3><div id="activityListPublic">Loading updates...</div></div>
 </div>
 
 <div id="app" style="display:none">
 <header><div class="logo">STAGE<span>254</span> DIGITAL</div>
 <button class="alertBtn" onclick="enableAlerts()">🔔 ALERTS</button></header>
-<div class="ticker"><div>🔴 BREAKING: Suthee Empire Launched • Stage254 Digital Live • Tickets • Artists • Pochi 0742285537 • Wananchi post your event free •</div></div>
+<div class="ticker"><div>🔴 BREAKING: Suthee Empire Launched • Stage254 Digital Live • Tickets • Artists • Pochi 0742285537 •</div></div>
 <div class="tabs">
 <button class="active" onclick="show('home',this)">HOME</button>
 <button onclick="show('live',this)">🔴 LIVE</button>
@@ -55,25 +56,21 @@ input,select,textarea{width:100%;padding:12px;margin:6px 0;border-radius:8px;bor
 <div id="home" class="page active">
 <div class="card"><b id="who"></b><br><span id="bal"></span>
 <input id="q" placeholder="🔍 Search artist, event, town..." oninput="render()"></div>
+<div class="card"><h3>🔴 LATEST BREAKING NEWS & UPDATES</h3><div id="activityList">Loading updates...</div></div>
 <div id="homeList"></div></div>
 <div id="live" class="page">
 <div class="live"><h2>🔴 SUTHEE EMPIRE LIVE TV</h2><video width="100%" controls></video>
 <button class="btn" style="background:#000" onclick="alert('Add YouTube live link')">WATCH LIVE</button></div>
 <div class="card"><h3>📻 Stage254 Radio</h3><audio controls style="width:100%"><source src="https://stream.zeno.fm/f3wvbbqmdg8uv"></audio></div>
 </div>
-
 <div id="events" class="page">
-<div class="card">
-<span class="badge">SUTHEE EMPIRE</span>
-<h3>🎟️ Buy Ticket</h3>
-<p>Buy even if event is not listed. Write event name and amount.</p>
+<div class="card"><span class="badge">SUTHEE EMPIRE</span><h3>🎟️ Buy Ticket</h3>
+<p>Buy even if event is not listed.</p>
 <input id="genEvent" placeholder="Event name e.g Suthee Empire Launch">
 <input id="genAmount" type="number" placeholder="Amount KSh e.g 500">
-<button class="btn" style="background:#ff0;color:#000" onclick="buyGeneral()">🎟 BUY TICKET NOW</button>
-</div>
+<button class="btn" style="background:#ff0;color:#000" onclick="buyGeneral()">🎟 BUY TICKET NOW</button></div>
 <div id="eventList"></div>
 </div>
-
 <div id="wananchi" class="page">
 <div class="card"><h3>📸 Wananchi Reporting / Advertise</h3>
 <input id="n" placeholder="Artist / Event name *"><select id="c"></select><select id="town"></select>
@@ -83,9 +80,7 @@ input,select,textarea{width:100%;padding:12px;margin:6px 0;border-radius:8px;bor
 <button class="btn" onclick="publish()">PUBLISH - BREAKING ALERT TO ALL</button></div>
 </div>
 <div id="wallet" class="page">
-<div class="card"><h3>💰 Wallet - Pochi La Biashara</h3>
-<p>Send to: <b style="font-size:20px">0742285537</b></p>
-<p>Press Buy Ticket, popup will ask Sender Name + M-Pesa Code.</p>
+<div class="card"><h3>💰 Wallet - Pochi La Biashara</h3><p>Send to: <b style="font-size:20px">0742285537</b></p>
 <button class="btn" style="background:#ff0;color:#000" onclick="show('events')">🎟 GO BUY TICKET</button></div>
 <div class="card"><h3>🧾 My Tickets / Payments</h3><div id="ticketList"></div></div>
 <div class="card" id="adminBox" style="display:none"><h3>🔒 Admin Dashboard</h3><div id="adminInfo"></div></div>
@@ -101,7 +96,7 @@ input,select,textarea{width:100%;padding:12px;margin:6px 0;border-radius:8px;bor
 <div id="payModal" style="display:none;position:fixed;inset:0;background:rgba(0,0,0,.85);z-index:999;padding:18px">
 <div style="background:#fff;color:#000;border-radius:16px;padding:18px;max-width:480px;margin:40px auto">
 <h3>💰 LIPA POCHI LA BIASHARA</h3><p id="payInfo"></p>
-<p><b>1.</b> Send money to <b style="font-size:20px">0742285537</b><br><b>2.</b> Wait M-Pesa SMS<br><b>3.</b> Paste sender name and code below</p>
+<p><b>1.</b> Send to <b style="font-size:20px">0742285537</b><br><b>2.</b> Wait M-Pesa SMS<br><b>3.</b> Paste sender name and code</p>
 <input id="senderName" placeholder="Sender's Name e.g JACOB JUMA" style="border:1px solid #ccc">
 <input id="mpesaCode" placeholder="M-Pesa Code e.g QK7ABC1234" style="border:1px solid #ccc;text-transform:uppercase">
 <button class="btn green" onclick="submitPayment()">✅ CONFIRM PAYMENT</button>
@@ -118,13 +113,26 @@ town.innerHTML=towns.map(t=>`<option>${t}</option>`).join('');
 c.innerHTML=cats.map(x=>`<option>${x}</option>`).join('');
 function show(id,btn){document.querySelectorAll('.page').forEach(p=>p.classList.remove('active'));document.getElementById(id).classList.add('active');document.querySelectorAll('.tabs button').forEach(b=>b.classList.remove('active'));if(btn)btn.classList.add('active');}
 function toggleAuth(){authMode=authMode==1?2:1;authTitle.innerText=authMode==1?'Login':'Sign Up';name.style.display=phone.style.display=authMode==2?'block':'none';}
+async function logActivity(type,message){try{await sb.from('activity').insert({type:type,message:message});}catch(e){}}
+async function loadActivity(){
+  let {data}=await sb.from('activity').select('*').order('created_at',{ascending:false}).limit(30);
+  let html=(data||[]).map(a=>{
+    let time=new Date(a.created_at).toLocaleString([], {day:'2-digit',month:'short',hour:'2-digit',minute:'2-digit'});
+    return `<div style="border-bottom:1px solid #333;padding:8px 0"><span class="badge">${a.type}</span> ${a.message}<br><small>${time}</small></div>`;
+  }).join('')||'No updates yet';
+  if(document.getElementById('activityList'))activityList.innerHTML=html;
+  if(document.getElementById('activityListPublic'))activityListPublic.innerHTML=html;
+}
 async function doAuth(){
   let e=email.value.trim().toLowerCase(),p=pass.value;
   if(authMode==2){let {data,error}=await sb.auth.signUp({email:e,password:p});if(error)return alert(error.message);
     if(data.user)await sb.from('profiles').insert({id:data.user.id,name:name.value,email:e,phone:phone.value,role:e=='admin@stage254.co.ke'?'admin':'user'});
-    alert('Account created. Now Login.');toggleAuth();return;}
+    await logActivity('JOINED','👤 '+(name.value||e)+' joined Stage254 Digital');
+    alert('Account created. Now Login.');toggleAuth();loadActivity();return;}
   let {data,error}=await sb.auth.signInWithPassword({email:e,password:p});if(error)return alert(error.message);
-  user=data.user;await loadProfile();startApp();
+  user=data.user;await loadProfile();
+  await logActivity('LOGIN','🔑 '+profile.name+' logged in');
+  startApp();
 }
 async function loadProfile(){let {data}=await sb.from('profiles').select('*').eq('id',user.id).single();profile=data||{name:user.email,email:user.email,phone:''};}
 async function startApp(){authBox.style.display='none';app.style.display='block';who.innerText='Karibu '+profile.name;if(profile.email=='admin@stage254.co.ke')adminBox.style.display='block';await loadData();startRealtime();}
@@ -133,7 +141,7 @@ async function loadData(){
   let b=await sb.from('bookings').select('*').order('created_at',{ascending:false});bookings=b.data||[];
   bal.innerText='🎟 Tickets: '+bookings.length+' | Pochi: '+POCHI;
   adminInfo.innerHTML=`Posts: ${posts.length}<br>Bookings: ${bookings.length}<br>Total: KSh ${bookings.reduce((s,x)=>s+(x.amount||0),0).toLocaleString()}`;
-  render();
+  render();loadActivity();
 }
 function isEvent(a){return ['Concert','Party','Festival','Offer / Package'].includes(a.category);}
 function cardHTML(a){return `<div class="card"><span class="badge">${a.category}</span><h3>${a.name}</h3><p>📍 ${a.town}</p><p>${a.description||''}</p><b>KSh ${Number(a.price||0).toLocaleString()}</b><div class="row" style="margin-top:10px"><a class="wa" href="https://wa.me/${a.phone}" target="_blank">💬 WhatsApp</a>${isEvent(a)?`<button style="background:#ff0;color:#000" onclick="book(${a.id})">🎟 Buy Ticket</button>`:`<a style="background:#333" href="tel:+${a.phone}">📞 Call</a>`}</div></div>`;}
@@ -149,41 +157,48 @@ async function publish(){
   let a={owner_id:user.id,name:n.value.trim(),category:c.value,town:town.value,price:+price.value||0,phone:aphone.value.replace(/[^0-9]/g,'').replace(/^0/,'254'),description:desc.value};
   if(!a.name||!a.phone)return alert('Jaza name na WhatsApp');
   let {error}=await sb.from('posts').insert(a);if(error)return alert(error.message);
+  await logActivity('BREAKING','📢 New '+a.category+': '+a.name+' in '+a.town+' KSh '+a.price);
   alert('LIVE 🎉 Breaking alert sent');await loadData();show(isEvent(a)?'events':'home');
 }
 function buyGeneral(){
-  let title=genEvent.value.trim()||'Suthee Empire General Ticket';
-  let amount=+genAmount.value;
+  let title=genEvent.value.trim()||'Suthee Empire General Ticket';let amount=+genAmount.value;
   if(!amount||amount<1)return alert('Enter ticket amount e.g 500');
   pendingEvent={name:title,price:amount,town:''};
   pendingTicketId='STG-'+Math.random().toString(36).slice(2,7).toUpperCase();
   payInfo.innerHTML=`Event: <b>${pendingEvent.name}</b><br>Amount: <b>KSh ${pendingEvent.price}</b><br>Ticket ID: <b>${pendingTicketId}</b>`;
-  senderName.value=(profile.name||'').toUpperCase();mpesaCode.value='';
-  payModal.style.display='block';
+  senderName.value=(profile.name||'').toUpperCase();mpesaCode.value='';payModal.style.display='block';
 }
 function book(id){
   pendingEvent=posts.find(x=>x.id==id);
   pendingTicketId='STG-'+Math.random().toString(36).slice(2,7).toUpperCase();
   payInfo.innerHTML=`Event: <b>${pendingEvent.name}</b><br>Amount: <b>KSh ${pendingEvent.price}</b><br>Ticket ID: <b>${pendingTicketId}</b>`;
-  senderName.value=(profile.name||'').toUpperCase();mpesaCode.value='';
-  payModal.style.display='block';
+  senderName.value=(profile.name||'').toUpperCase();mpesaCode.value='';payModal.style.display='block';
 }
 function closePay(){payModal.style.display='none';}
 async function submitPayment(){
-  let code=mpesaCode.value.trim().toUpperCase();
-  let sender=senderName.value.trim().toUpperCase();
+  let code=mpesaCode.value.trim().toUpperCase();let sender=senderName.value.trim().toUpperCase();
   if(sender.length<3)return alert('Enter sender name as in M-Pesa SMS');
-  if(!/^[A-Z0-9]{10}$/.test(code))return alert('❌ Invalid M-Pesa code. Must be 10 letters/numbers e.g QK7ABC1234');
+  if(!/^[A-Z0-9]{10}$/.test(code))return alert('❌ Invalid M-Pesa code. Must be 10 letters/numbers');
   if(bookings.some(b=>b.mpesa_code==code))return alert('❌ This M-Pesa code already used');
   let {error}=await sb.from('bookings').insert({ticket_id:pendingTicketId,user_id:user.id,event_name:pendingEvent.name,town:pendingEvent.town,amount:pendingEvent.price,owner_name:sender,sender_name:sender,email:profile.email,phone:profile.phone,mpesa_code:code,status:'Pending Verification'});
   if(error)return alert(error.message.includes('duplicate')||error.message.includes('unique')?'❌ Code already used':error.message);
-  closePay();alert('✅ Payment submitted for verification\nAdmin will check Pochi SMS: '+sender+' '+code);
-  await loadData();show('wallet');
+  await logActivity('TICKET','🎟️ '+sender+' bought ticket for '+pendingEvent.name+' KSh '+pendingEvent.price);
+  closePay();alert('✅ Payment submitted for verification');await loadData();show('wallet');
 }
 function sendWA(id){let b=bookings.find(x=>x.ticket_id==id);let txt=`🎟 STAGE254 TICKET\nEvent: ${b.event_name}\nSender: ${b.sender_name||b.owner_name}\nAmount: KSh ${b.amount}\nTicket ID: ${b.ticket_id}\nStatus: ${b.status}`;window.open('https://wa.me/'+String(b.phone).replace(/[^0-9]/g,'').replace(/^0/,'254')+'?text='+encodeURIComponent(txt));}
-async function approve(id){let {error}=await sb.from('bookings').update({status:'PAID ✅ Issued'}).eq('ticket_id',id);if(error)return alert(error.message);await loadData();sendWA(id);}
-async function logout(){await sb.auth.signOut();location.reload();}
-function startRealtime(){sb.channel('stage254-alerts').on('postgres_changes',{event:'INSERT',schema:'public',table:'posts'},p=>{breakingAlert(p.new.name+' - '+p.new.category,'📍 '+p.new.town+' | KSh '+p.new.price);loadData();}).subscribe();}
+async function approve(id){
+  let {error}=await sb.from('bookings').update({status:'PAID ✅ Issued'}).eq('ticket_id',id);if(error)return alert(error.message);
+  await logActivity('PAID','✅ Ticket '+id+' approved and issued');
+  await loadData();sendWA(id);
+}
+async function logout(){await logActivity('LOGOUT','👋 '+profile.name+' logged out');await sb.auth.signOut();location.reload();}
+function startRealtime(){
+  loadActivity();
+  sb.channel('stage254-alerts')
+  .on('postgres_changes',{event:'INSERT',schema:'public',table:'activity'},p=>{breakingAlert(p.new.message,p.new.type);loadActivity();})
+  .on('postgres_changes',{event:'INSERT',schema:'public',table:'posts'},p=>{loadData();})
+  .subscribe();
+}
 async function enableAlerts(){let p=await Notification.requestPermission();alert(p=='granted'?'🔔 Alerts ON!':'Allow notifications');if(p=='granted')new Notification('STAGE254 DIGITAL',{body:'Suthee Empire Launched!'});}
 function breakingAlert(title,body){
   if(navigator.vibrate)navigator.vibrate([300,100,300]);
@@ -192,6 +207,8 @@ function breakingAlert(title,body){
   b.innerHTML='🔴 BREAKING<br>'+title+'<br><small>'+body+'</small>';b.onclick=()=>b.remove();document.body.appendChild(b);setTimeout(()=>b.remove(),8000);
   if(Notification.permission=='granted')new Notification('🔴 BREAKING - STAGE254',{body:title});
 }
+loadActivity();
+sb.channel('public-updates').on('postgres_changes',{event:'INSERT',schema:'public',table:'activity'},p=>{loadActivity();}).subscribe();
 (async()=>{let {data}=await sb.auth.getSession();if(data.session){user=data.session.user;await loadProfile();startApp();}})();
 </script>
 </body>
