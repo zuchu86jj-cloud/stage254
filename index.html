@@ -61,7 +61,19 @@ input,select,textarea{width:100%;padding:12px;margin:6px 0;border-radius:8px;bor
 <button class="btn" style="background:#000" onclick="alert('Add YouTube live link')">WATCH LIVE</button></div>
 <div class="card"><h3>📻 Stage254 Radio</h3><audio controls style="width:100%"><source src="https://stream.zeno.fm/f3wvbbqmdg8uv"></audio></div>
 </div>
-<div id="events" class="page"><div id="eventList"></div></div>
+
+<div id="events" class="page">
+<div class="card">
+<span class="badge">SUTHEE EMPIRE</span>
+<h3>🎟️ Buy Ticket</h3>
+<p>Buy even if event is not listed. Write event name and amount.</p>
+<input id="genEvent" placeholder="Event name e.g Suthee Empire Launch">
+<input id="genAmount" type="number" placeholder="Amount KSh e.g 500">
+<button class="btn" style="background:#ff0;color:#000" onclick="buyGeneral()">🎟 BUY TICKET NOW</button>
+</div>
+<div id="eventList"></div>
+</div>
+
 <div id="wananchi" class="page">
 <div class="card"><h3>📸 Wananchi Reporting / Advertise</h3>
 <input id="n" placeholder="Artist / Event name *"><select id="c"></select><select id="town"></select>
@@ -73,7 +85,8 @@ input,select,textarea{width:100%;padding:12px;margin:6px 0;border-radius:8px;bor
 <div id="wallet" class="page">
 <div class="card"><h3>💰 Wallet - Pochi La Biashara</h3>
 <p>Send to: <b style="font-size:20px">0742285537</b></p>
-<p>Press Buy Ticket on an event, popup will ask Sender Name + M-Pesa Code.</p></div>
+<p>Press Buy Ticket, popup will ask Sender Name + M-Pesa Code.</p>
+<button class="btn" style="background:#ff0;color:#000" onclick="show('events')">🎟 GO BUY TICKET</button></div>
 <div class="card"><h3>🧾 My Tickets / Payments</h3><div id="ticketList"></div></div>
 <div class="card" id="adminBox" style="display:none"><h3>🔒 Admin Dashboard</h3><div id="adminInfo"></div></div>
 <div class="card"><button class="btn btn2" onclick="logout()">Logout</button></div>
@@ -128,7 +141,7 @@ function render(){
   let query=(q.value||'').toLowerCase();
   let filtered=posts.filter(a=>(a.name+a.category+a.town+(a.description||'')).toLowerCase().includes(query));
   homeList.innerHTML=filtered.filter(a=>!isEvent(a)).map(cardHTML).join('')||'<div class="card">No artists yet. Post in Wananchi.</div>';
-  eventList.innerHTML=filtered.filter(isEvent).map(cardHTML).join('')||'<div class="card">No events yet. Post in Wananchi.</div>';
+  eventList.innerHTML=filtered.filter(isEvent).map(cardHTML).join('')||'<div class="card">No listed events yet. Use Buy Ticket above.</div>';
   ticketList.innerHTML=bookings.map(ticketHTML).join('')||'No tickets yet';
 }
 function ticketHTML(b){return `<div class="card ticket"><h3>🎟 STAGE254 TICKET</h3><b>Event:</b> ${b.event_name}<br><b>Sender:</b> ${b.sender_name||b.owner_name}<br><b>Phone:</b> ${b.phone}<br><b>Amount:</b> KSh ${b.amount}<br><b>Ticket ID:</b> ${b.ticket_id}<br><b>M-Pesa:</b> ${b.mpesa_code}<br><b>Status:</b> ${b.status}<div class="row" style="margin-top:10px"><button class="wa" onclick="sendWA('${b.ticket_id}')">WhatsApp Ticket</button><button style="background:#ff0;color:#000" onclick="window.print()">🖨 Print</button></div>${profile.email=='admin@stage254.co.ke'&&b.status!='PAID ✅ Issued'?`<button class="btn green" onclick="approve('${b.ticket_id}')">✅ Approve - Name/Code Match Pochi SMS</button>`:''}</div>`;}
@@ -137,6 +150,16 @@ async function publish(){
   if(!a.name||!a.phone)return alert('Jaza name na WhatsApp');
   let {error}=await sb.from('posts').insert(a);if(error)return alert(error.message);
   alert('LIVE 🎉 Breaking alert sent');await loadData();show(isEvent(a)?'events':'home');
+}
+function buyGeneral(){
+  let title=genEvent.value.trim()||'Suthee Empire General Ticket';
+  let amount=+genAmount.value;
+  if(!amount||amount<1)return alert('Enter ticket amount e.g 500');
+  pendingEvent={name:title,price:amount,town:''};
+  pendingTicketId='STG-'+Math.random().toString(36).slice(2,7).toUpperCase();
+  payInfo.innerHTML=`Event: <b>${pendingEvent.name}</b><br>Amount: <b>KSh ${pendingEvent.price}</b><br>Ticket ID: <b>${pendingTicketId}</b>`;
+  senderName.value=(profile.name||'').toUpperCase();mpesaCode.value='';
+  payModal.style.display='block';
 }
 function book(id){
   pendingEvent=posts.find(x=>x.id==id);
