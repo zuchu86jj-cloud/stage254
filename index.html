@@ -158,19 +158,4 @@ function breakingAlert(title,body){
 (async()=>{let {data}=await sb.auth.getSession();if(data.session){user=data.session.user;await loadProfile();startApp();}})();
 </script>
 </body>
-</html>tification('STAGE254 DIGITAL',{body:'Alerts activated!'}); }
-  else alert('Allow notifications');
-}
-function breakingAlert(title,body){
-  if(navigator.vibrate) navigator.vibrate([300,100,300]);
-  try{ new Audio('https://actions.google.com/sounds/v1/alarms/beep_short.ogg').play(); }catch(e){}
-  let b=document.createElement('div');
-  b.style='position:fixed;top:60px;left:10px;right:10px;background:#c00;color:#fff;padding:15px;border-radius:12px;z-index:999;font-weight:bold';
-  b.innerHTML='🔴 BREAKING<br>'+title+'<br><small>'+body+'</small>';
-  b.onclick=()=>b.remove(); document.body.appendChild(b);
-  setTimeout(()=>b.remove(),8000);
-  if(Notification.permission==='granted') new Notification('🔴 BREAKING - STAGE254',{body:title});
-}
-</script>
-</body>
 </html>
