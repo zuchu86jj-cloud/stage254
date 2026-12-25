@@ -142,7 +142,7 @@ async function loadProfile(){let {data}=await sb.from('profiles').select('*').eq
 async function autoInstall(){
  let {data}=await sb.from('dramas').select('id').limit(1);
  if(data&&data.length){await sb.from('episodes').update({video_url:SAMPLE[0]}).like('video_url','%gtv-videos-bucket%');return;}
- let {data:ins,[STRIPPED] sb.from('dramas').insert(SEED).select();if(error)return;
+let {data:ins,error}=await sb.from('dramas').insert(SEED).select();if(error)return;
  let eps=[];ins.forEach(d=>{for(let i=1;i<=10;i++)eps.push({drama_id:d.id,ep_number:i,title:'Episode '+i,video_url:SAMPLE[(i-1)%2],is_free:i<=3});});
  await sb.from('episodes').insert(eps);
 }
