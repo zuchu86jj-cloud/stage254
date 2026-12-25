@@ -14,7 +14,7 @@ header{background:#000;padding:12px;display:flex;justify-content:space-between;p
 input,select,textarea{width:100%;padding:12px;margin:6px 0;border-radius:8px;border:0;box-sizing:border-box}
 .bottom{position:fixed;bottom:0;left:0;right:0;background:#000;display:flex;border-top:1px solid #222;z-index:9}.bottom button{flex:1;background:none;color:#fff;border:0;padding:9px;font-size:12px}.bottom button.active{color:#e50914}
 .page{display:none}.page.active{display:block}
-.player{position:fixed;inset:0;background:#000;z-index:99;display:none}.player video{width:100%;height:100%;object-fit:cover}
+.player{position:fixed;inset:0;background:#000;z-index:99;display:none}.player video{width:100%;height:100%;object-fit:cover;background:#000}
 .pinfo{position:absolute;left:12px;right:80px;bottom:85px;text-shadow:1px 1px 4px #000}.pactions{position:absolute;right:12px;bottom:95px;text-align:center}.pactions button{display:block;background:rgba(0,0,0,.5);color:#fff;border:0;border-radius:50%;width:52px;height:52px;margin:10px 0;font-size:20px}
 .epgrid{display:grid;grid-template-columns:repeat(5,1fr);gap:8px}.epgrid button{padding:12px;border:0;border-radius:8px;background:#333;color:#fff;font-weight:bold}.epgrid button.free{background:#16a34a}.epgrid button.lock{background:#444}
 .hero{position:relative}.hero img{width:100%;height:380px;object-fit:cover}.hero div{position:absolute;bottom:0;left:0;right:0;padding:16px;background:linear-gradient(transparent,#000)}
@@ -34,33 +34,29 @@ input,select,textarea{width:100%;padding:12px;margin:6px 0;border-radius:8px;bor
 <div id="app" style="display:none">
 <header><div class="logo">STAGE<span>254</span> DRAMA</div><button onclick="enableAlerts()" style="background:#ff0;border:0;border-radius:8px;font-weight:bold">🔔</button></header>
 <div class="tabs" id="catTabs"></div>
-
 <div id="home" class="page active">
 <div id="hero"></div>
 <div class="card"><input id="q" placeholder="🔍 Search drama..." oninput="render()"><b id="who"></b></div>
 <h3 style="margin:12px">🔥 Trending Now</h3><div class="grid" id="dramaGrid"></div>
 <div class="card"><h3>🔴 LATEST BREAKING & UPDATES</h3><div id="activityList"></div></div>
 </div>
-
-<div id="foryou" class="page"><div class="card"><h3>▶ For You</h3><p>Tap drama, watch vertical, Next Episode like DramaBox.</p><div id="foryouList"></div></div></div>
+<div id="foryou" class="page"><div class="card"><h3>▶ For You</h3><div id="foryouList"></div></div></div>
 <div id="mylist" class="page"><div class="card"><h3>❤️ My List / Unlocked</h3><div id="unlockList"></div></div></div>
-
 <div id="wallet" class="page">
-<div class="card"><h3>👤 Profile & Wallet</h3><p id="profileInfo"></p><p>Pochi La Biashara: <b style="font-size:20px">0742285537</b></p>
+<div class="card"><h3>👤 Profile & Wallet</h3><p id="profileInfo"></p><p>Pochi: <b style="font-size:20px">0742285537</b></p>
 <button class="btn btn2" onclick="logout()">Logout</button></div>
 <div class="card" id="adminBox" style="display:none"><h3>🔒 Admin - Add Drama</h3>
 <input id="dTitle" placeholder="Drama title"><select id="dCat"></select>
 <input id="dPoster" placeholder="Poster image URL"><input id="dPrice" type="number" value="50">
 <textarea id="dDesc" placeholder="Description"></textarea>
 <button class="btn" onclick="addDrama()">➕ ADD DRAMA</button>
-<h3>Add Episode</h3><select id="epDrama"></select>
+<h3>Add / Replace Episode</h3><select id="epDrama"></select>
 <input id="epNum" type="number" placeholder="Episode number">
-<input id="epVideo" placeholder="Video URL mp4 / YouTube embed">
+<input id="epVideo" placeholder="Video URL mp4">
 <label><input type="checkbox" id="epFree" style="width:auto"> Free episode</label>
 <button class="btn green" onclick="addEpisode()">➕ ADD EPISODE</button>
 <div id="adminInfo"></div></div>
 </div>
-
 <div class="bottom">
 <button class="active" onclick="show('home',this)">🏠<br>Home</button>
 <button onclick="show('foryou',this)">▶<br>For You</button>
@@ -75,15 +71,12 @@ input,select,textarea{width:100%;padding:12px;margin:6px 0;border-radius:8px;bor
 </div>
 
 <div class="player" id="player">
-<video id="vid" controls autoplay playsinline></video>
-<button onclick="closePlayer()" style="position:absolute;top:14px;left:12px;background:rgba(0,0,0,.6);color:#fff;border:0;border-radius:50%;width:42px;height:42px">←</button>
+<video id="vid" controls playsinline preload="auto" onclick="this.paused?this.play():this.pause()"></video>
+<div id="vidMsg" style="position:absolute;top:42%;left:0;right:0;text-align:center;font-weight:bold;font-size:20px;text-shadow:1px 1px 4px #000">▶ Tap to play<br><small>Loading video...</small></div>
+<button onclick="closePlayer()" style="position:absolute;top:14px;left:12px;background:rgba(0,0,0,.6);color:#fff;border:0;border-radius:50%;width:42px;height:42px;z-index:2">←</button>
 <div class="pinfo" id="pinfo"></div>
-<div class="pactions">
-<button onclick="likeDrama()">❤️</button>
-<button onclick="shareDrama()">↗</button>
-<button onclick="nextEp()">⏭</button>
-</div>
-<button class="btn" style="position:absolute;left:12px;right:12px;bottom:18px;width:calc(100% - 24px)" onclick="nextEp()">NEXT EPISODE ▶</button>
+<div class="pactions"><button onclick="likeDrama()">❤️</button><button onclick="shareDrama()">↗</button><button onclick="nextEp()">⏭</button></div>
+<button class="btn" style="position:absolute;left:12px;bottom:18px;width:calc(100% - 24px)" onclick="nextEp()">NEXT EPISODE ▶</button>
 </div>
 
 <div id="payModal" style="display:none;position:fixed;inset:0;background:rgba(0,0,0,.9);z-index:120;padding:18px">
@@ -102,7 +95,12 @@ let authMode=1,user,profile,dramas=[],episodes=[],unlocks=[],cat='All',curDrama,
 let cats=['All','Billionaire','Romance','Revenge','Comedy','Family','Crime','Kenyan'];
 catTabs.innerHTML=cats.map(c=>`<button class="${c=='All'?'active':''}" onclick="setCat('${c}',this)">${c}</button>`).join('');
 dCat.innerHTML=cats.slice(1).map(c=>`<option>${c}</option>`).join('');
-const SAMPLE=['https://storage.googleapis.com/gtv-videos-bucket/sample/ForBiggerBlazes.mp4','https://storage.googleapis.com/gtv-videos-bucket/sample/ForBiggerEscapes.mp4','https://storage.googleapis.com/gtv-videos-bucket/sample/ForBiggerFun.mp4','https://storage.googleapis.com/gtv-videos-bucket/sample/ForBiggerJoyrides.mp4','https://storage.googleapis.com/gtv-videos-bucket/sample/ForBiggerMeltdowns.mp4'];
+const SAMPLE=[
+'https://interactive-examples.mdn.mozilla.net/media/cc0-videos/flower.mp4',
+'https://www.w3schools.com/html/mov_bbb.mp4',
+'https://interactive-examples.mdn.mozilla.net/media/cc0-videos/flower.mp4',
+'https://www.w3schools.com/html/mov_bbb.mp4',
+'https://interactive-examples.mdn.mozilla.net/media/cc0-videos/flower.mp4'];
 const SEED=[
 ['Boda Rider Billionaire','Billionaire','Poor boda rider is hidden heir of Nairobi empire.'],
 ['Sponsor Mwitu','Romance','Waitress becomes influencer, fake life collapses.'],
@@ -132,7 +130,11 @@ async function doAuth(){let e=email.value.trim().toLowerCase(),p=pass.value;
 async function loadProfile(){let {data}=await sb.from('profiles').select('*').eq('id',user.id).single();profile=data||{name:user.email,email:user.email,phone:''};}
 async function autoInstall(){
  let {data}=await sb.from('dramas').select('id').limit(1);
- if(data&&data.length)return;
+ if(data&&data.length){
+   // auto-repair old broken Google sample videos
+   await sb.from('episodes').update({video_url:SAMPLE[0]}).like('video_url','%gtv-videos-bucket%');
+   return;
+ }
  let {data:ins,error}=await sb.from('dramas').insert(SEED).select();if(error)return console.log(error);
  let eps=[];ins.forEach(d=>{for(let i=1;i<=10;i++)eps.push({drama_id:d.id,ep_number:i,title:'Episode '+i,video_url:SAMPLE[(i-1)%SAMPLE.length],is_free:i<=3});});
  await sb.from('episodes').insert(eps);
@@ -162,9 +164,18 @@ function openDrama(id){curDrama=dramas.find(d=>d.id==id);let eps=episodes.filter
  ${isUnlocked(id)?'<button class="btn green">✅ FULL SERIES UNLOCKED</button>':`<button class="btn" style="background:#ff0;color:#000" onclick="openUnlock()">🔒 UNLOCK ALL KSh ${curDrama.price}</button>`}
  </div></div><div class="card"><h3>Episodes</h3><div class="epgrid">${eps.map(e=>`<button class="${e.is_free||isUnlocked(id)?'free':'lock'}" onclick="playEp(${e.ep_number})">${e.is_free||isUnlocked(id)?'▶':'🔒'} ${e.ep_number}</button>`).join('')}</div></div>`;
  detail.style.display='block';}
-function playEp(n){let e=episodes.find(x=>x.drama_id==curDrama.id&&x.ep_number==n);if(!e)return alert('Episode coming soon');
+function playEp(n){
+ let e=episodes.find(x=>x.drama_id==curDrama.id&&x.ep_number==n);
+ if(!e)return alert('Episode coming soon');
  if(!e.is_free&&!isUnlocked(curDrama.id))return openUnlock();
- curEp=n;vid.src=e.video_url;player.style.display='block';pinfo.innerHTML=`<b>${curDrama.title}</b><br>Episode ${n}<br>${curDrama.description}`;vid.play();}
+ curEp=n;player.style.display='block';
+ pinfo.innerHTML=`<b>${curDrama.title}</b><br>Episode ${n}<br>${curDrama.description}`;
+ vidMsg.style.display='block';vidMsg.innerHTML='▶ Tap to play<br><small>Loading video...</small>';
+ vid.poster=curDrama.poster;
+ vid.src=e.video_url;vid.load();
+ vid.oncanplay=()=>{vidMsg.style.display='none';vid.play().catch(()=>{vidMsg.style.display='block';vidMsg.innerHTML='▶ TAP VIDEO TO PLAY';});};
+ vid.onerror=()=>{vidMsg.innerHTML='⚠ Trying backup video...';vid.src='https://www.w3schools.com/html/mov_bbb.mp4';vid.load();vid.play().catch(()=>{});};
+}
 function nextEp(){playEp(curEp+1);}
 function closePlayer(){vid.pause();player.style.display='none';}
 function likeDrama(){alert('❤️ Liked '+curDrama.title);}
@@ -179,8 +190,14 @@ async function submitUnlock(){let code=mpesaCode.value.trim().toUpperCase(),send
 async function approveUnlock(id){await sb.from('unlocks').update({status:'PAID ✅'}).eq('id',id);await logActivity('PAID','✅ Drama unlock approved');loadData();}
 async function addDrama(){let {data,error}=await sb.from('dramas').insert({title:dTitle.value,category:dCat.value,poster:dPoster.value||'https://picsum.photos/400/600',description:dDesc.value,price:+dPrice.value||50}).select().single();if(error)return alert(error.message);
  let eps=[];for(let i=1;i<=10;i++)eps.push({drama_id:data.id,ep_number:i,title:'Episode '+i,video_url:SAMPLE[(i-1)%SAMPLE.length],is_free:i<=3});await sb.from('episodes').insert(eps);
- await logActivity('BREAKING','🎬 NEW DRAMA: '+dTitle.value);alert('Drama added with 10 episodes');loadData();}
-async function addEpisode(){let {error}=await sb.from('episodes').insert({drama_id:+epDrama.value,ep_number:+epNum.value,title:'Episode '+epNum.value,video_url:epVideo.value,is_free:epFree.checked});if(error)return alert(error.message);alert('Episode added');loadData();}
+ await logActivity('BREAKING','🎬 NEW DRAMA: '+dTitle.value);alert('Drama added');loadData();}
+async function addEpisode(){
+ // replace if episode exists, else insert
+ let old=episodes.find(e=>e.drama_id==epDrama.value&&e.ep_number==epNum.value);
+ let r;
+ if(old)r=await sb.from('episodes').update({video_url:epVideo.value,is_free:epFree.checked}).eq('id',old.id);
+ else r=await sb.from('episodes').insert({drama_id:+epDrama.value,ep_number:+epNum.value,title:'Episode '+epNum.value,video_url:epVideo.value,is_free:epFree.checked});
+ if(r.error)return alert(r.error.message);alert('Episode saved');loadData();}
 async function logout(){await sb.auth.signOut();location.reload();}
 function startRealtime(){sb.channel('drama').on('postgres_changes',{event:'INSERT',schema:'public',table:'activity'},p=>{breaking(p.new.message);loadActivity();}).on('postgres_changes',{event:'INSERT',schema:'public',table:'dramas'},()=>loadData()).subscribe();}
 async function enableAlerts(){let p=await Notification.requestPermission();alert(p=='granted'?'🔔 Alerts ON':'Allow notifications');}
