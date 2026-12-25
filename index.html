@@ -10,17 +10,17 @@ header{padding:12px;display:flex;justify-content:space-between;position:sticky;t
 .grid{display:grid;grid-template-columns:1fr 1fr 1fr;gap:10px;padding:12px}
 .poster{border-radius:10px;overflow:hidden;background:#1a1a1a}.poster img{width:100%;height:170px;object-fit:cover}.poster div{padding:7px;font-size:13px}
 .card{background:#1a1a1a;margin:12px;border-radius:12px;padding:14px}.badge{background:#e50914;padding:3px 8px;border-radius:5px;font-size:11px;font-weight:bold}
-.btn{background:#e50914;color:#fff;border:0;padding:13px;width:100%;border-radius:25px;font-weight:bold;margin-top:8px}.btn2{background:#333}.green{background:#16a34a}
+.btn{background:#e50914;color:#fff;border:0;padding:13px;width:100%;border-radius:25px;font-weight:bold;margin-top:8px}.btn2{background:#333}.green{background:#16a34a}.del{background:#900}
 input,select,textarea{width:100%;padding:12px;margin:6px 0;border-radius:8px;border:0;box-sizing:border-box}
 .bottom{position:fixed;bottom:0;left:0;right:0;background:#000;display:flex;border-top:1px solid #222;z-index:9}.bottom button{flex:1;background:none;color:#fff;border:0;padding:9px;font-size:12px}.bottom button.active{color:#e50914}
 .page{display:none}.page.active{display:block}
 .hero{position:relative}.hero img{width:100%;height:380px;object-fit:cover}.hero div{position:absolute;bottom:0;left:0;right:0;padding:16px;background:linear-gradient(transparent,#000)}
-.epgrid{display:grid;grid-template-columns:repeat(5,1fr);gap:8px}.epgrid button{padding:12px;border:0;border-radius:8px;background:#333;color:#fff;font-weight:bold}.epgrid button.free{background:#16a34a}
+.epgrid{display:grid;grid-template-columns:repeat(5,1fr);gap:8px}.epgrid button{padding:12px;border:0;border-radius:8px;background:#444;color:#fff;font-weight:bold}.epgrid button.free{background:#16a34a}
 </style></head><body>
 
 <div id="authBox">
 <header><div class="logo">STAGE<span>254</span> DRAMA</div></header>
-<div class="ticker"><div>🔴 Kenyan Drama FREE • Chinese Drama FREE • Ep1-3 FREE • Unlock KSh 50 Pochi 0742285537 •</div></div>
+<div class="ticker"><div>🔴 Ep1-6 FREE • Ep7-10 Unlock KSh 10 • Pochi 0742285537 •</div></div>
 <div class="card"><h3 id="authTitle">Login</h3>
 <input id="fullName" placeholder="Full name" style="display:none">
 <input id="phoneInput" placeholder="Phone" style="display:none">
@@ -36,54 +36,45 @@ input,select,textarea{width:100%;padding:12px;margin:6px 0;border-radius:8px;bor
 <div class="tabs" id="catTabs"></div>
 <div id="home" class="page active">
 <div id="hero"></div>
-<div class="card"><input id="q" placeholder="🔍 Search drama..." oninput="render()"><b id="who"></b></div>
-<h3 style="margin:12px">🇰🇪 Kenyan Drama Showcase - FREE</h3>
-<p style="margin:0 12px"><small>Official episodes embedded from YouTube.</small></p>
-<div class="grid" id="kenyanGrid"></div>
-<h3 style="margin:12px">🔥 Trending Kenyan Originals</h3><div class="grid" id="dramaGrid"></div>
-<h3 style="margin:12px">🌍 Chinese Drama Showcase - FREE</h3>
-<div class="grid" id="showcaseGrid"></div>
+<div class="card"><input id="q" placeholder="🔍 Search..." oninput="render()"><b id="who"></b></div>
+<h3 style="margin:12px">🇰🇪 Kenyan Drama Showcase - FREE</h3><div class="grid" id="kenyanGrid"></div>
+<h3 style="margin:12px">🔥 Stage254 Originals - Ep1-6 FREE</h3><div class="grid" id="dramaGrid"></div>
+<h3 style="margin:12px">🌍 Chinese Drama Showcase - FREE</h3><div class="grid" id="showcaseGrid"></div>
 <div class="card"><h3>🔴 LATEST UPDATES</h3><div id="activityList"></div></div>
 </div>
 <div id="foryou" class="page"><div class="card"><h3>▶ For You</h3><div id="foryouList"></div></div></div>
-<div id="mylist" class="page"><div class="card"><h3>❤️ My List</h3><div id="unlockList"></div></div></div>
+<div id="mylist" class="page"><div class="card"><h3>❤️ My Unlocked</h3><div id="unlockList"></div></div></div>
 <div id="wallet" class="page">
 <div class="card"><h3>👤 Profile</h3><p id="profileInfo"></p><p>Pochi <b>0742285537</b></p>
 <button class="btn btn2" onclick="logout()">Logout</button></div>
-
 <div class="card" id="adminBox" style="display:none">
-<h3 style="background:#16a34a;padding:10px;border-radius:8px">🇰🇪 ADD KENYAN SHOWCASE HERE</h3>
-<input id="keTitle" placeholder="Title e.g Zuri Ep1 - Romance Betrayal">
-<input id="keLink" placeholder="Paste YouTube link here">
-<button class="btn green" onclick="addKenyan()">➕ ADD KENYAN DRAMA</button>
-
-<h3>🔒 Admin - Add Drama</h3>
-<input id="dTitle" placeholder="Drama title"><select id="dCat"></select>
-<input id="dPoster" placeholder="Poster image URL"><input id="dPrice" type="number" value="50">
+<h3>👑 ADMIN ONLY DASHBOARD</h3><div id="adminInfo"></div>
+<h3 style="background:#16a34a;padding:10px;border-radius:8px">🇰🇪 ADD KENYAN SHOWCASE</h3>
+<input id="keTitle" placeholder="Title e.g Zuri Ep1">
+<input id="keLink" placeholder="Paste YouTube link">
+<button class="btn green" onclick="addKenyan()">➕ ADD FOR ALL USERS</button>
+<h3>🎬 Add Drama</h3>
+<input id="dTitle" placeholder="Title"><select id="dCat"></select>
+<input id="dPoster" placeholder="Poster URL">
 <textarea id="dDesc" placeholder="Description"></textarea>
 <button class="btn" onclick="addDrama()">➕ ADD DRAMA</button>
-
-<h3>Add / Replace Episode</h3><select id="epDrama"></select>
-<input id="epNum" type="number" placeholder="Episode number">
-<input id="epVideo" placeholder="YouTube link or mp4 link">
-<label><input type="checkbox" id="epFree" style="width:auto"> Free episode</label>
-<button class="btn green" onclick="addEpisode()">➕ ADD EPISODE</button>
-
-<h3>🔗 Affiliate Links</h3>
+<h3>🎞️ Add Episode</h3><select id="epDrama"></select>
+<input id="epNum" type="number" value="1">
+<input id="epVideo" placeholder="YouTube link">
+<button class="btn green" onclick="saveEpisode(true)">➕ ADD FREE EPISODE</button>
+<button class="btn btn2" onclick="saveEpisode(false)">🔒 ADD LOCKED EPISODE</button>
+<button class="btn" style="background:#ff0;color:#000" onclick="addBulkLocked()">✅ EP1-6 FREE, EP7-10 LOCKED</button>
+<h3>🗑️ Manage / Delete</h3><div id="deleteList"></div>
+<h3>🔗 Affiliate</h3>
 <input id="affReel" placeholder="ReelShort affiliate link">
-<input id="affDrama" placeholder="DramaBox affiliate link">
-<input id="affBaze" placeholder="Baze link">
-<button class="btn" onclick="saveAff()">💾 SAVE AFFILIATE</button>
-<div id="adminInfo"></div>
-</div>
-</div>
+<button class="btn" onclick="saveAff()">💾 SAVE</button>
+</div></div>
 <div class="bottom">
 <button class="active" onclick="show('home',this)">🏠<br>Home</button>
 <button onclick="show('foryou',this)">▶<br>For You</button>
 <button onclick="show('mylist',this)">❤️<br>My List</button>
 <button onclick="show('wallet',this)">👤<br>Profile</button>
-</div>
-</div>
+</div></div>
 
 <div id="detail" style="display:none;position:fixed;inset:0;background:#000;z-index:50;overflow:auto">
 <button onclick="document.getElementById('detail').style.display='none'" style="position:fixed;top:12px;left:12px;z-index:2;background:#e50914;color:#fff;border:0;border-radius:50%;width:42px;height:42px">←</button>
@@ -92,51 +83,50 @@ input,select,textarea{width:100%;padding:12px;margin:6px 0;border-radius:8px;bor
 <div id="showPlayer" style="display:none;position:fixed;inset:0;background:#000;z-index:110">
 <button onclick="closeShow()" style="position:absolute;top:12px;left:12px;z-index:2;background:#e50914;color:#fff;border:0;border-radius:50%;width:42px;height:42px">←</button>
 <iframe id="showFrame" style="width:100%;height:calc(100% - 70px);border:0" allow="autoplay;encrypted-media;fullscreen" allowfullscreen></iframe>
-<button class="btn" id="continueBtn" style="position:absolute;left:12px;bottom:14px;width:calc(100% - 24px)" onclick="continueOfficial()">▶ CONTINUE FULL SERIES - OFFICIAL</button>
+<button class="btn" style="position:absolute;left:12px;bottom:14px;width:calc(100% - 24px)" onclick="continueOfficial()">▶ CONTINUE OFFICIAL</button>
 </div>
 
 <div id="payModal" style="display:none;position:fixed;inset:0;background:rgba(0,0,0,.9);z-index:120;padding:18px">
 <div style="background:#fff;color:#000;border-radius:18px;padding:18px;max-width:480px;margin:50px auto">
-<h3>🔒 UNLOCK FULL SERIES</h3><p id="payInfo"></p><p>Pochi <b>0742285537</b></p>
+<h3>🔒 UNLOCK EP7-10 ALL KSh 10</h3><p id="payInfo"></p><p>Pochi <b>0742285537</b></p>
 <input id="senderName" placeholder="Sender Name" style="border:1px solid #ccc">
 <input id="mpesaCode" placeholder="M-Pesa Code" style="border:1px solid #ccc">
-<button class="btn green" onclick="submitUnlock()">✅ CONFIRM</button>
+<button class="btn green" onclick="submitUnlock()">✅ CONFIRM PAYMENT</button>
 <button class="btn btn2" onclick="document.getElementById('payModal').style.display='none'">Cancel</button>
 </div></div>
 
 <script>
 const sb=supabase.createClient('https://wujyjazgfulymyxzgefh.supabase.co','sb_publishable_qauyHSS1V6S8iePBhUBi2A_FVbG3sZs');
 const $=id=>document.getElementById(id);
-let authMode=1,user,profile,dramas=[],episodes=[],unlocks=[],cat='All',curDrama,curEp,curShow=null;
+const ADMIN='admin@stage254.co.ke';
+let authMode=1,user,profile,dramas=[],episodes=[],unlocks=[],kenyanList=[],cat='All',curDrama,curShow=null;
 let cats=['All','Billionaire','Romance','Revenge','Comedy','Family','Crime','Kenyan'];
 $('catTabs').innerHTML=cats.map(c=>'<button class="'+(c=='All'?'active':'')+'" onclick="setCat(\''+c+'\',this)">'+c+'</button>').join('');
 $('dCat').innerHTML=cats.slice(1).map(c=>'<option>'+c+'</option>').join('');
-const SAMPLE='https://www.w3schools.com/html/mov_bbb.mp4';
-const SEED=[['Boda Rider Billionaire','Billionaire','Poor boda rider is hidden heir.'],['Sponsor Mwitu','Romance','Waitress becomes influencer.'],['Mama Mkwe Revenge','Family','Mother-in-law war.'],['Secret Wife Nairobi','Romance','CEO secret wife returns.'],['Influencer Fake Life','Kenyan','Blueticks and loans.'],['Penthouse Girls','Romance','Four friends, many secrets.']].map((x,i)=>({title:x[0],category:x[1],description:x[2],price:50,poster:'https://picsum.photos/seed/stage'+i+'/400/600'}));
-const SHOWCASE=[['You Are My Destiny','FP8ULHaCzuo','Ep 1-12 FREE','reel','https://www.reelshort.com'],['The Beggar King Returns','1KtkaVfJPvk','Ep 1-13 FREE','reel','https://www.reelshort.com'],['Rise of the Caged King','vW6l9CEgoXg','Ep 1-12 FREE','reel','https://www.reelshort.com'],['Breaking My Bodyguard','vHHeYm3QLrs','Ep 1-13 FREE','reel','https://www.reelshort.com'],['Return of the Reaper','glRMMNJ-aH0','Ep 1-11 FREE','reel','https://www.reelshort.com']];
+const SHOWCASE=[['You Are My Destiny','FP8ULHaCzuo','Ep1-12 FREE'],['The Beggar King Returns','1KtkaVfJPvk','Ep1-13 FREE'],['Rise of the Caged King','vW6l9CEgoXg','Ep1-12 FREE'],['Breaking My Bodyguard','vHHeYm3QLrs','Ep1-13 FREE'],['Return of the Reaper','glRMMNJ-aH0','Ep1-11 FREE']];
 
-function ytId(url){let m=String(url).match(/(?:v=|youtu\.be\/|shorts\/|embed\/)([\w-]{11})/);return m?m[1]:null;}
-function getKenyan(){return JSON.parse(localStorage.getItem('kenyan')||'[]');}
-function addKenyan(){
- let id=ytId($('keLink').value);
- if(!id)return alert('Paste correct YouTube link');
- let list=getKenyan();
- list.unshift([$('keTitle').value||'Kenyan Drama',id,'FREE','baze','https://youtube.com/watch?v='+id]);
- localStorage.setItem('kenyan',JSON.stringify(list));
- alert('✅ Kenyan drama added. Go Home.');
- renderKenyan();
+function ytId(u){let m=String(u).match(/(?:v=|youtu\.be\/|shorts\/|embed\/)([\w-]{11})/);return m?m[1]:null;}
+async function loadKenyan(){
+ let r=await sb.from('showcase').select('*').eq('type','kenyan').order('created_at',{ascending:false});
+ kenyanList=r.data||[];renderKenyan();renderDeleteList();
+}
+async function addKenyan(){
+ let id=ytId($('keLink').value);if(!id)return alert('Paste correct YouTube link');
+ let r=await sb.from('showcase').insert({title:$('keTitle').value||'Kenyan Drama',video_id:id,type:'kenyan'});
+ if(r.error)return alert(r.error.message);
+ await logActivity('BREAKING','🇰🇪 New Kenyan drama: '+$('keTitle').value);
+ alert('✅ Added worldwide');loadKenyan();
 }
 function renderKenyan(){
- let list=getKenyan();
- $('kenyanGrid').innerHTML=list.length?list.map((s,i)=>'<div class="poster" onclick="playKenyan('+i+')"><img src="https://img.youtube.com/vi/'+s[1]+'/hqdefault.jpg"><div><b>'+s[0]+'</b><br><small>🇰🇪 Official • FREE</small></div></div>').join(''):'<p style="padding:12px">No Kenyan yet. Admin add YouTube link.</p>';
+ $('kenyanGrid').innerHTML=kenyanList.length?kenyanList.map((s,i)=>'<div class="poster" onclick="playKenyan('+i+')"><img src="https://img.youtube.com/vi/'+s.video_id+'/hqdefault.jpg"><div><b>'+s.title+'</b><br><small>🇰🇪 FREE</small></div></div>').join(''):'<p style="padding:12px">No Kenyan yet</p>';
 }
-function playKenyan(i){curShow=getKenyan()[i];playEmbed();}
+function playKenyan(i){let s=kenyanList[i];curShow=[s.title,s.video_id,'https://youtube.com/watch?v='+s.video_id];playEmbed();}
 function renderShowcase(){$('showcaseGrid').innerHTML=SHOWCASE.map((s,i)=>'<div class="poster" onclick="playShow('+i+')"><img src="https://img.youtube.com/vi/'+s[1]+'/hqdefault.jpg"><div><b>'+s[0]+'</b><br><small>🌍 '+s[2]+'</small></div></div>').join('');}
-function playShow(i){curShow=SHOWCASE[i];playEmbed();}
+function playShow(i){curShow=[SHOWCASE[i][0],SHOWCASE[i][1],'https://www.reelshort.com'];playEmbed();}
 function playEmbed(){$('showFrame').src='https://www.youtube-nocookie.com/embed/'+curShow[1]+'?autoplay=1&rel=0&playsinline=1';$('showPlayer').style.display='block';logActivity('WATCH','▶ Watching '+curShow[0]);}
 function closeShow(){$('showFrame').src='';$('showPlayer').style.display='none';}
-async function continueOfficial(){let a=JSON.parse(localStorage.getItem('aff')||'{}');window.open(a[curShow[3]]||curShow[4],'_blank');}
-function saveAff(){localStorage.setItem('aff',JSON.stringify({reel:$('affReel').value,drama:$('affDrama').value,baze:$('affBaze').value}));alert('Saved');}
+function continueOfficial(){window.open(localStorage.getItem('affReel')||curShow[2],'_blank');}
+function saveAff(){localStorage.setItem('affReel',$('affReel').value);alert('Saved');}
 function show(id,btn){document.querySelectorAll('.page').forEach(p=>p.classList.remove('active'));$(id).classList.add('active');document.querySelectorAll('.bottom button').forEach(b=>b.classList.remove('active'));if(btn)btn.classList.add('active');}
 function setCat(c,btn){cat=c;document.querySelectorAll('.tabs button').forEach(b=>b.classList.remove('active'));btn.classList.add('active');render();}
 function toggleAuth(){authMode=authMode==1?2:1;$('authTitle').innerText=authMode==1?'Login':'Sign Up';$('fullName').style.display=$('phoneInput').style.display=authMode==2?'block':'none';}
@@ -147,75 +137,107 @@ async function doAuth(){
  if(!e||!p)return alert('Enter email and password');
  if(authMode==2){
   let r=await sb.auth.signUp({email:e,password:p});if(r.error)return alert(r.error.message);
-  if(r.data.user)await sb.from('profiles').insert({id:r.data.user.id,name:$('fullName').value,email:e,phone:$('phoneInput').value,role:e=='admin@stage254.co.ke'?'admin':'user'});
-  alert('Account created. Login now.');toggleAuth();return;
+  if(r.data.user)await sb.from('profiles').insert({id:r.data.user.id,name:$('fullName').value,email:e,phone:$('phoneInput').value,role:e==ADMIN?'admin':'user'});
+  alert('Account created. Login.');toggleAuth();return;
  }
  let r=await sb.auth.signInWithPassword({email:e,password:p});if(r.error)return alert(r.error.message);
  user=r.data.user;await loadProfile();startApp();
 }
 async function loadProfile(){let r=await sb.from('profiles').select('*').eq('id',user.id).single();profile=r.data||{name:user.email,email:user.email};}
-async function autoInstall(){
- let r=await sb.from('dramas').select('id').limit(1);
- if(r.data&&r.data.length)return;
- let ins=await sb.from('dramas').insert(SEED).select();if(ins.error)return;
- let eps=[];ins.data.forEach(d=>{for(let i=1;i<=10;i++)eps.push({drama_id:d.id,ep_number:i,title:'Episode '+i,video_url:SAMPLE,is_free:i<=3});});
- await sb.from('episodes').insert(eps);
+async function startApp(){
+ $('authBox').style.display='none';$('app').style.display='block';
+ $('who').innerText='Karibu '+profile.name;
+ $('profileInfo').innerHTML=profile.name+'<br>'+profile.email;
+ if(profile.email==ADMIN)$('adminBox').style.display='block';
+ await loadData();startRealtime();
 }
-async function startApp(){$('authBox').style.display='none';$('app').style.display='block';$('who').innerText='Karibu '+profile.name;$('profileInfo').innerHTML=profile.name+'<br>'+profile.email;if(profile.email=='admin@stage254.co.ke')$('adminBox').style.display='block';await autoInstall();await loadData();}
 async function loadData(){
  dramas=(await sb.from('dramas').select('*').order('created_at',{ascending:false})).data||[];
  episodes=(await sb.from('episodes').select('*').order('ep_number')).data||[];
- unlocks=(await sb.from('unlocks').select('*')).data||[];
+ unlocks=(await sb.from('unlocks').select('*').order('created_at',{ascending:false})).data||[];
  $('epDrama').innerHTML=dramas.map(d=>'<option value="'+d.id+'">'+d.title+'</option>').join('');
- $('adminInfo').innerHTML='Dramas:'+dramas.length+' Unlocks:'+unlocks.length;
- render();loadActivity();
+ let pending=unlocks.filter(u=>u.status!='PAID ✅');
+ $('adminInfo').innerHTML='<h3>💰 Pending ('+pending.length+')</h3>'+(pending.map(u=>'<div class="card"><b>'+u.drama_title+'</b><br>'+(u.sender_name||'')+'<br>Code <b>'+u.mpesa_code+'</b> KSh '+u.amount+'<button class="btn green" onclick="approveUnlock('+u.id+')">✅ APPROVE UNLOCK ALL</button><button class="btn btn2" onclick="rejectUnlock('+u.id+')">❌ Reject</button></div>').join('')||'No pending');
+ render();loadActivity();loadKenyan();
 }
 function isUnlocked(id){return unlocks.some(u=>u.drama_id==id&&u.user_id==user.id&&u.status=='PAID ✅');}
 function render(){
- renderKenyan();renderShowcase();
- let query=($('q').value||'').toLowerCase();
- let list=dramas.filter(d=>(cat=='All'||d.category==cat)&&d.title.toLowerCase().includes(query));
- if(dramas[0])$('hero').innerHTML='<div class="hero"><img src="'+dramas[0].poster+'"><div><span class="badge">#1</span><h2>'+dramas[0].title+'</h2><p>'+dramas[0].description+'</p><button class="btn" onclick="openDrama('+dramas[0].id+')">▶ WATCH</button></div></div>';
- $('dramaGrid').innerHTML=list.map(d=>'<div class="poster" onclick="openDrama('+d.id+')"><img src="'+d.poster+'"><div><b>'+d.title+'</b><br><small>'+d.category+'</small></div></div>').join('');
+ renderShowcase();
+ let q=($('q').value||'').toLowerCase();
+ let list=dramas.filter(d=>(cat=='All'||d.category==cat)&&d.title.toLowerCase().includes(q));
+ if(dramas[0])$('hero').innerHTML='<div class="hero"><img src="'+dramas[0].poster+'"><div><h2>'+dramas[0].title+'</h2><p>'+dramas[0].description+'</p><button class="btn" onclick="openDrama('+dramas[0].id+')">▶ EP1-6 FREE</button></div></div>';
+ $('dramaGrid').innerHTML=list.map(d=>'<div class="poster" onclick="openDrama('+d.id+')"><img src="'+d.poster+'"><div><b>'+d.title+'</b><br><small>'+d.category+' Ep1-6 FREE</small></div></div>').join('');
  $('foryouList').innerHTML=list.map(d=>'<div class="card" onclick="openDrama('+d.id+')"><b>▶ '+d.title+'</b></div>').join('');
- $('unlockList').innerHTML=unlocks.filter(u=>u.user_id==user.id).map(u=>'<div class="card">'+u.drama_title+' '+u.status+'</div>').join('')||'None';
+ $('unlockList').innerHTML=unlocks.filter(u=>u.user_id==user.id).map(u=>'<div class="card">'+u.drama_title+'<br>'+u.status+'</div>').join('')||'None';
 }
 function openDrama(id){
- curDrama=dramas.find(d=>d.id==id);
+ curDrama=dramas.find(d=>d.id==id);if(!curDrama)return;
  let eps=episodes.filter(e=>e.drama_id==id);
- $('detailBody').innerHTML='<div class="hero"><img src="'+curDrama.poster+'"><div><h2>'+curDrama.title+'</h2><p>'+curDrama.description+'</p><button class="btn" onclick="playEp(1)">▶ EPISODE 1 FREE</button><button class="btn" style="background:#ff0;color:#000" onclick="openUnlock()">🔒 UNLOCK KSh '+curDrama.price+'</button></div></div><div class="card"><div class="epgrid">'+eps.map(e=>'<button class="'+(e.is_free?'free':'')+'" onclick="playEp('+e.ep_number+')">'+e.ep_number+'</button>').join('')+'</div></div>';
+ $('detailBody').innerHTML='<div class="hero"><img src="'+curDrama.poster+'"><div><h2>'+curDrama.title+'</h2><p>'+curDrama.description+'</p><button class="btn" onclick="playEp(1)">▶ EP1 FREE</button>'+(isUnlocked(id)?'<button class="btn green">✅ EP7-10 UNLOCKED</button>':'<button class="btn" style="background:#ff0;color:#000" onclick="openUnlock()">🔒 UNLOCK EP7-10 KSh10</button>')+'</div></div><div class="card"><div class="epgrid">'+eps.map(e=>'<button class="'+(e.is_free||isUnlocked(id)?'free':'')+'" onclick="playEp('+e.ep_number+')">'+(e.is_free||isUnlocked(id)?'▶':'🔒')+' '+e.ep_number+'</button>').join('')+'</div></div>';
  $('detail').style.display='block';
 }
 function playEp(n){
  let e=episodes.find(x=>x.drama_id==curDrama.id&&x.ep_number==n);
  if(!e)return alert('Coming soon');
  if(!e.is_free&&!isUnlocked(curDrama.id))return openUnlock();
- curEp=n;
  let id=ytId(e.video_url);
- if(id){curShow=[curDrama.title+' Ep'+n,id,'FREE','baze','https://youtube.com/watch?v='+id];playEmbed();}
- else alert('This episode is sample. Admin replace with YouTube link.');
+ if(id){curShow=[curDrama.title+' Ep'+n,id,'https://youtube.com/watch?v='+id];playEmbed();}
+ else alert('Admin not added link yet');
 }
-function openUnlock(){$('payInfo').innerText=curDrama.title+' KSh '+curDrama.price;$('payModal').style.display='block';}
+function openUnlock(){$('payInfo').innerText=curDrama.title+' Ep7-10 all';$('senderName').value=(profile.name||'').toUpperCase();$('payModal').style.display='block';}
 async function submitUnlock(){
  let code=$('mpesaCode').value.trim().toUpperCase();
  if(!/^[A-Z0-9]{10}$/.test(code))return alert('Invalid code');
- let r=await sb.from('unlocks').insert({user_id:user.id,drama_id:curDrama.id,drama_title:curDrama.title,mpesa_code:code,sender_name:$('senderName').value,amount:curDrama.price,status:'Pending'});
+ let r=await sb.from('unlocks').insert({user_id:user.id,drama_id:curDrama.id,drama_title:curDrama.title,mpesa_code:code,sender_name:$('senderName').value.toUpperCase(),amount:10,status:'Pending'});
  if(r.error)return alert(r.error.message);
- alert('Submitted');$('payModal').style.display='none';loadData();
+ alert('✅ Saved in Supabase. After admin approve, Ep7-10 open automatically.');
+ $('payModal').style.display='none';loadData();
 }
-async function addDrama(){
- let r=await sb.from('dramas').insert({title:$('dTitle').value,category:$('dCat').value,poster:$('dPoster').value||'https://picsum.photos/400/600',description:$('dDesc').value,price:+$('dPrice').value||50}).select().single();
+async function approveUnlock(id){
+ let r=await sb.from('unlocks').update({status:'PAID ✅'}).eq('id',id);
  if(r.error)return alert(r.error.message);
- let eps=[];for(let i=1;i<=10;i++)eps.push({drama_id:r.data.id,ep_number:i,title:'Episode '+i,video_url:SAMPLE,is_free:i<=3});
+ await logActivity('PAID','✅ Approved, Ep7-10 unlocked');
+ alert('✅ Approved, user can now watch');loadData();
+}
+async function rejectUnlock(id){if(confirm('Reject?')){await sb.from('unlocks').delete().eq('id',id);loadData();}}
+async function addDrama(){
+ let r=await sb.from('dramas').insert({title:$('dTitle').value,category:$('dCat').value,poster:$('dPoster').value||'https://picsum.photos/400/600',description:$('dDesc').value,price:10}).select().single();
+ if(r.error)return alert(r.error.message);
+ let eps=[];for(let i=1;i<=10;i++)eps.push({drama_id:r.data.id,ep_number:i,title:'Episode '+i,video_url:'LOCKED',is_free:i<=6});
  await sb.from('episodes').insert(eps);alert('Added');loadData();
 }
-async function addEpisode(){
- let old=episodes.find(e=>e.drama_id==$('epDrama').value&&e.ep_number==$('epNum').value);
- let r;
- if(old)r=await sb.from('episodes').update({video_url:$('epVideo').value,is_free:$('epFree').checked}).eq('id',old.id);
- else r=await sb.from('episodes').insert({drama_id:+$('epDrama').value,ep_number:+$('epNum').value,title:'Episode',video_url:$('epVideo').value,is_free:$('epFree').checked});
+async function saveEpisode(isFree){
+ if(!$('epVideo').value.trim())return alert('Paste YouTube link');
+ let num=+$('epNum').value;
+ let old=episodes.find(e=>e.drama_id==$('epDrama').value&&e.ep_number==num);
+ let r=old?await sb.from('episodes').update({video_url:$('epVideo').value.trim(),is_free:isFree}).eq('id',old.id)
+ :await sb.from('episodes').insert({drama_id:+$('epDrama').value,ep_number:num,title:'Episode '+num,video_url:$('epVideo').value.trim(),is_free:isFree});
  if(r.error)return alert(r.error.message);
- alert('Episode saved');loadData();
+ alert('✅ Ep'+num+' saved');$('epNum').value=num+1;$('epVideo').value='';loadData();
+}
+async function addBulkLocked(){
+ let dramaId=+$('epDrama').value;
+ for(let i=1;i<=10;i++){
+  let old=episodes.find(e=>e.drama_id==dramaId&&e.ep_number==i);
+  if(old)await sb.from('episodes').update({is_free:i<=6}).eq('id',old.id);
+  else await sb.from('episodes').insert({drama_id:dramaId,ep_number:i,title:'Episode '+i,video_url:'LOCKED',is_free:i<=6});
+ }
+ alert('✅ Ep1-6 free, Ep7-10 locked');loadData();
+}
+function renderDeleteList(){
+ if(!$('deleteList'))return;
+ $('deleteList').innerHTML='<b>🇰🇪 Kenyan</b>'+(kenyanList.map(s=>'<div class="card">'+s.title+'<button class="btn del" onclick="deleteKenyan('+s.id+')">🗑️ DELETE</button></div>').join('')||'<p>None</p>')+'<b>🎬 Dramas</b>'+dramas.map(d=>'<div class="card">'+d.title+'<button class="btn del" onclick="deleteDrama('+d.id+')">🗑️ DELETE</button></div>').join('');
+}
+async function deleteKenyan(id){if(!confirm('Delete worldwide?'))return;let r=await sb.from('showcase').delete().eq('id',id);if(r.error)return alert(r.error.message);loadKenyan();}
+async function deleteDrama(id){if(!confirm('Delete drama?'))return;await sb.from('episodes').delete().eq('drama_id',id);let r=await sb.from('dramas').delete().eq('id',id);if(r.error)return alert(r.error.message);loadData();}
+function startRealtime(){
+ sb.channel('stage254-live')
+ .on('postgres_changes',{event:'*',schema:'public',table:'unlocks'},async()=>{await loadData();if(curDrama&&$('detail').style.display=='block')openDrama(curDrama.id);})
+ .on('postgres_changes',{event:'*',schema:'public',table:'showcase'},()=>loadKenyan())
+ .on('postgres_changes',{event:'*',schema:'public',table:'dramas'},()=>loadData())
+ .on('postgres_changes',{event:'*',schema:'public',table:'episodes'},()=>loadData())
+ .on('postgres_changes',{event:'INSERT',schema:'public',table:'activity'},()=>loadActivity())
+ .subscribe();
 }
 async function logout(){await sb.auth.signOut();location.reload();}
 loadActivity();
