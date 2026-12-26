@@ -32,190 +32,168 @@ input,select,textarea{width:100%;padding:12px;margin:6px 0;border-radius:8px;bor
 <div id="home" class="page active"><div id="hero"></div>
 <div class="card"><input id="q" placeholder="🔍 Search drama..." oninput="render()"><b id="who"></b>
 <button class="btn gold" onclick="dailyCheckin()">🎁 DAILY CHECK-IN +5 COINS</button></div>
-<div id="continueBox"></div><h3 style="margin:12px">🏆 Top 10 Today</h3><div class="rank" id="rankGrid"></div>
-<h3 style="margin:12px">🇰🇪 Kenyan Drama</h3><div class="grid" id="kenyanGrid"></div>
+<div id="continueBox"></div><h3 style="margin:12px">🏆 Top 10</h3><div class="rank" id="rankGrid"></div>
+<h3 style="margin:12px">🇰🇪 Kenyan</h3><div class="grid" id="kenyanGrid"></div>
 <h3 style="margin:12px">🔥 Originals Ep1-5 FREE</h3><div class="grid" id="dramaGrid"></div>
-<h3 style="margin:12px">🇨🇳 Chinese Drama</h3><div class="grid" id="showcaseGrid"></div>
-<h3 style="margin:12px">🌍 Philippines & World</h3><div class="grid" id="worldGrid"></div>
+<h3 style="margin:12px">🇨🇳 Chinese</h3><div class="grid" id="showcaseGrid"></div>
+<h3 style="margin:12px">🌍 World</h3><div class="grid" id="worldGrid"></div>
 <div class="card"><h3>🔴 LATEST</h3><div id="activityList"></div></div></div>
-
 <div id="shorts" class="page"><div id="shortsList"></div></div>
 <div id="foryou" class="page"><div class="card"><h3>▶ For You</h3><div id="foryouList"></div></div></div>
 
-<div id="vip" class="page">
-<div class="card"><h2>🪙 My Coins: <span id="coinBal2">0</span></h2><p>1 locked episode = 10 coins</p>
-<button class="btn gold" onclick="dailyCheckin()">🎁 Daily Check-in +5</button>
-<button class="btn btn2" onclick="shareCoins()">↗ Share WhatsApp +5 Coins</button>
-<button class="btn btn2" onclick="copyReferral()">👥 Invite Friend, Both Get Coins</button>
-<p id="refLink" style="word-break:break-all;font-size:12px"></p></div>
+<div id="vip" class="page"><div class="card"><h2>🪙 Coins: <span id="coinBal2">0</span></h2>
+<p>1 locked episode = 10 coins</p><button class="btn gold" onclick="dailyCheckin()">🎁 Daily +5</button>
+<button class="btn btn2" onclick="shareCoins()">↗ Share WhatsApp +5</button>
+<button class="btn btn2" onclick="copyReferral()">👥 Invite Friend</button><p id="refLink" style="word-break:break-all;font-size:12px"></p></div>
 <div class="card"><h3>🪙 BUY COINS</h3><div class="pack">
-<button onclick="pickPack('COINS 20',20)">20 Coins<br>KSh20</button>
-<button onclick="pickPack('COINS 60',50)">60 Coins ⭐<br>KSh50</button>
-<button onclick="pickPack('COINS 140',100)">140 Coins<br>KSh100</button>
-<button onclick="pickPack('COINS 320',200)">320 Coins 👑<br>KSh200</button></div></div>
-<div class="card"><h2>👑 VIP</h2><p id="vipStatus">Free Plan</p>
-<p>⭐ Weekly <b>KSh99</b> • Monthly <b>KSh299</b> • Premium <b>KSh599</b></p></div>
-<div class="card" style="border:2px solid #16a34a"><h3>📲 PASTE M-PESA CODE</h3>
-<p>Pay Pochi <b>0742285537</b> first. One code once only.</p>
-<select id="vipPlan">
-<option value="COINS 60|50">🪙 60 Coins KSh50</option><option value="COINS 20|20">🪙 20 Coins KSh20</option>
-<option value="COINS 140|100">🪙 140 Coins KSh100</option><option value="COINS 320|200">🪙 320 Coins KSh200</option>
-<option value="VIP WEEKLY|99">⭐ VIP Weekly KSh99</option><option value="VIP STANDARD|299">⭐ VIP Monthly KSh299</option>
-<option value="VIP PREMIUM|599">👑 VIP Premium KSh599</option></select>
-<input id="vipName" placeholder="M-Pesa sender name">
-<input id="vipCode" placeholder="Paste M-Pesa code" style="text-transform:uppercase">
-<button class="btn green" onclick="submitVip()">✅ SUBMIT FOR APPROVAL</button><div id="myPayments"></div></div></div>
+<button onclick="pickPack('COINS 20',20)">20 Coins<br>KSh20</button><button onclick="pickPack('COINS 60',50)">60 Coins ⭐<br>KSh50</button>
+<button onclick="pickPack('COINS 140',100)">140 Coins<br>KSh100</button><button onclick="pickPack('COINS 320',200)">320 Coins 👑<br>KSh200</button></div></div>
+<div class="card"><h2>👑 VIP</h2><p id="vipStatus">Free Plan</p><p>Weekly KSh99 • Monthly KSh299 • Premium KSh599</p></div>
+<div class="card" style="border:2px solid #16a34a"><h3>📲 PASTE M-PESA CODE</h3><p>Pay Pochi <b>0742285537</b>. One code once.</p>
+<select id="vipPlan"><option value="COINS 60|50">60 Coins KSh50</option><option value="COINS 20|20">20 Coins KSh20</option>
+<option value="COINS 140|100">140 Coins KSh100</option><option value="COINS 320|200">320 Coins KSh200</option>
+<option value="VIP WEEKLY|99">VIP Weekly KSh99</option><option value="VIP STANDARD|299">VIP Monthly KSh299</option>
+<option value="VIP PREMIUM|599">VIP Premium KSh599</option></select>
+<input id="vipName" placeholder="Sender name"><input id="vipCode" placeholder="M-Pesa code" style="text-transform:uppercase">
+<button class="btn green" onclick="submitVip()">✅ SUBMIT</button><div id="myPayments"></div></div></div>
 
 <div id="mylist" class="page"><div class="card"><h3>❤️ My List</h3><div id="unlockList"></div></div></div>
-
 <div id="wallet" class="page"><div class="card"><h3>👤 Me</h3><p id="profileInfo"></p>
-<button class="btn gold" id="adminBtn" style="display:none" onclick="show('adminPage');renderAdmin()">👑 ADMIN DASHBOARD</button>
+<button class="btn gold" id="adminBtn" style="display:none" onclick="show('adminPage');renderAdmin()">👑 ADMIN</button>
 <button class="btn gold" onclick="show('vip');renderMyPayments()">🪙 Coins / VIP</button>
 <button class="btn btn2" onclick="show('mylist');renderMy()">▶ History / Favorites</button>
-<h3>⚙️ Settings</h3><label>Language</label><select id="setLang" onchange="saveSet()"><option>English</option><option>Swahili</option></select>
-<label>Subtitles</label><select id="setSub" onchange="saveSet()"><option>English</option><option>Swahili</option><option>Off</option></select>
-<label>Quality</label><select id="setQuality" onchange="saveSet()"><option>Auto</option><option>360p</option><option>480p</option><option>720p</option><option>1080p VIP</option></select>
-<label><input type="checkbox" id="setAuto" style="width:auto" onchange="saveSet()"> Auto-play next</label><br>
-<label><input type="checkbox" id="setNotif" style="width:auto" onchange="saveSet()"> Notifications</label>
+<h3>⚙️ Settings</h3><select id="setLang" onchange="saveSet()"><option>English</option><option>Swahili</option></select>
+<select id="setSub" onchange="saveSet()"><option>English</option><option>Swahili</option><option>Off</option></select>
+<select id="setQuality" onchange="saveSet()"><option>Auto</option><option>360p</option><option>480p</option><option>720p</option><option>1080p VIP</option></select>
 <button class="btn btn2" onclick="logout()">Logout</button></div></div>
 
-<div id="adminPage" class="page">
-<div class="card"><h2>👑 ADMIN DASHBOARD</h2><div class="stats" id="adminStats"></div>
+<div id="adminPage" class="page"><div class="card"><h2>👑 ADMIN 🔒</h2><div class="stats" id="adminStats"></div>
 <button class="btn btn2" onclick="loadData()">🔄 Refresh</button></div>
-<div class="card"><h3>💰 PAYMENTS TO APPROVE</h3><div id="adminPayments"></div></div>
+<div class="card"><h3>💰 APPROVE PAYMENTS</h3><div id="adminPayments"></div></div>
 <div class="card"><h3>✅ APPROVED</h3><div id="adminApproved"></div></div>
-<div class="card"><h3>🇰🇪 ADD KENYAN</h3><input id="keTitle" placeholder="Zuri Ep1"><input id="keLink" placeholder="YouTube link">
+<div class="card"><h3>🇰🇪 KENYAN</h3><input id="keTitle" placeholder="Title Ep1"><input id="keLink" placeholder="YouTube link">
 <button class="btn green" onclick="addShow('kenyan')">➕ ADD</button><select id="keDrama"></select>
 <input id="keEpNum" type="number" value="2"><input id="keEpLink" placeholder="Episode link">
 <button class="btn green" onclick="addShowEp('kenyan')">➕ EPISODE</button></div>
-<div class="card"><h3>🌍 ADD WORLD</h3><select id="worldCountry"><option>Philippines</option><option>Thailand</option><option>Indonesia</option><option>Nigeria</option><option>India</option><option>Korea</option><option>Turkey</option><option>Other</option></select>
+<div class="card"><h3>🌍 WORLD</h3><select id="worldCountry"><option>Philippines</option><option>Thailand</option><option>Nigeria</option><option>India</option><option>Korea</option><option>Other</option></select>
 <input id="worldTitle" placeholder="Title Ep1"><input id="worldLink" placeholder="YouTube link">
 <button class="btn purple" onclick="addShow('world')">➕ ADD</button><select id="worldDrama"></select>
 <input id="worldEpNum" type="number" value="2"><input id="worldEpLink" placeholder="Episode link">
 <button class="btn purple" onclick="addShowEp('world')">➕ EPISODE</button></div>
-<div class="card"><h3>🎬 ADD / EDIT ORIGINAL</h3><input id="dTitle" placeholder="Title"><select id="dCat"></select>
+<div class="card"><h3>🎬 ORIGINAL</h3><input id="dTitle" placeholder="Title"><select id="dCat"></select>
 <input id="dPoster" placeholder="Poster URL"><textarea id="dDesc" placeholder="Description"></textarea>
-<button class="btn" onclick="addDrama()">➕ ADD DRAMA</button><h3>✏️ Edit</h3>
+<button class="btn" onclick="addDrama()">➕ ADD 50 EPISODES</button><h3>✏️ Edit</h3>
 <select id="editDrama" onchange="loadEdit()"></select><input id="eTitle"><input id="ePoster"><textarea id="eDesc"></textarea>
-<button class="btn gold" onclick="updateDrama()">💾 SAVE CHANGES</button>
-<button class="btn del" onclick="deleteDrama(+document.getElementById('editDrama').value)">🗑️ DELETE DRAMA</button></div>
+<button class="btn gold" onclick="updateDrama()">💾 SAVE</button>
+<button class="btn del" onclick="deleteDrama(+document.getElementById('editDrama').value)">🗑️ DELETE</button></div>
 <div class="card"><h3>🎞️ EPISODES</h3><select id="epDrama"></select><input id="epNum" type="number" value="1">
 <input id="epVideo" placeholder="YouTube link"><button class="btn green" onclick="saveEpisode(true)">➕ FREE</button>
-<button class="btn btn2" onclick="saveEpisode(false)">🔒 LOCKED 10 COINS</button>
-<button class="btn gold" onclick="addBulkLocked()">✅ EP1-5 FREE, REST LOCKED</button></div>
+<button class="btn btn2" onclick="saveEpisode(false)">🔒 LOCKED</button>
+<button class="btn gold" onclick="addBulkLocked()">✅ EP1-5 FREE</button></div>
 <div class="card"><h3>📢 ANNOUNCE</h3><input id="announceText"><button class="btn" onclick="announce()">📢 POST</button></div>
-<div class="card"><h3>🗑️ DELETE SHOWCASE</h3><div id="deleteList"></div></div></div>
+<div class="card"><h3>🗑️ SHOWCASE</h3><div id="deleteList"></div></div></div>
 
-<div class="bottom">
-<button class="active" onclick="show('home',this)">🏠<br>Home</button>
+<div class="bottom"><button class="active" onclick="show('home',this)">🏠<br>Home</button>
 <button onclick="show('shorts',this);renderShorts()">⚡<br>Shorts</button>
-<button onclick="show('vip',this);renderMyPayments()">🪙<br>Coins/VIP</button>
+<button onclick="show('vip',this);renderMyPayments()">🪙<br>Coins</button>
 <button onclick="show('mylist',this);renderMy()">❤️<br>My List</button>
 <button onclick="show('wallet',this)">👤<br>Me</button></div></div>
 
 <div id="detail" style="display:none;position:fixed;inset:0;background:#000;z-index:50;overflow:auto">
-<button onclick="document.getElementById('detail').style.display='none'" style="position:fixed;top:12px;left:12px;z-index:2;background:#e50914;color:#fff;border:0;border-radius:50%;width:42px;height:42px">←</button>
-<div id="detailBody"></div></div>
+<button onclick="document.getElementById('detail').style.display='none'" style="position:fixed;top:12px;left:12px;z-index:2;background:#e50914;color:#fff;border:0;border-radius:50%;width:42px;height:42px">←</button><div id="detailBody"></div></div>
 <div id="showPlayer" style="display:none;position:fixed;inset:0;background:#000;z-index:110">
 <button onclick="closeShow()" style="position:absolute;top:12px;left:12px;z-index:2;background:#e50914;color:#fff;border:0;border-radius:50%;width:42px;height:42px">←</button>
 <div id="playerTitle" style="position:absolute;top:16px;left:64px;right:12px;font-weight:bold;z-index:2"></div>
 <iframe id="showFrame" style="width:100%;height:calc(100% - 70px);border:0" allow="autoplay;encrypted-media;fullscreen" allowfullscreen></iframe>
-<button class="btn" style="position:absolute;left:12px;bottom:14px;width:calc(100% - 24px)" onclick="continueOfficial()">▶ CONTINUE OFFICIAL</button></div>
-
+<button class="btn" style="position:absolute;left:12px;bottom:14px;width:calc(100% - 24px)" onclick="continueOfficial()">▶ CONTINUE</button></div>
 <div id="payModal" style="display:none;position:fixed;inset:0;background:rgba(0,0,0,.9);z-index:120;padding:18px">
 <div style="background:#fff;color:#000;border-radius:18px;padding:18px;max-width:480px;margin:50px auto">
-<h3 id="payTitle">🔒 UNLOCK EPISODE</h3><p id="payInfo"></p>
+<h3 id="payTitle">🔒 UNLOCK</h3><p id="payInfo"></p>
 <button class="btn gold" id="coinUnlockBtn" onclick="unlockWithCoins()">🪙 USE 10 COINS</button>
-<button class="btn" onclick="document.getElementById('payModal').style.display='none';show('vip');renderMyPayments()">🪙 BUY COINS / VIP KSh99</button>
-<hr><p>Or unlock full drama KSh10, Pochi <b>0742285537</b></p>
+<button class="btn" onclick="document.getElementById('payModal').style.display='none';show('vip')">BUY COINS / VIP</button>
+<hr><p>Full drama KSh10 Pochi <b>0742285537</b></p>
 <input id="senderName" placeholder="Sender Name" style="border:1px solid #ccc">
-<input id="mpesaCode" placeholder="Paste M-Pesa Code" style="border:1px solid #ccc;text-transform:uppercase">
-<button class="btn green" onclick="submitUnlock()">✅ SUBMIT CODE</button>
+<input id="mpesaCode" placeholder="M-Pesa Code" style="border:1px solid #ccc;text-transform:uppercase">
+<button class="btn green" onclick="submitUnlock()">✅ SUBMIT</button>
 <button class="btn btn2" onclick="document.getElementById('payModal').style.display='none'">Cancel</button></div></div>
 
 <script>
 const sb=supabase.createClient('https://wujyjazgfulymyxzgefh.supabase.co','sb_publishable_qauyHSS1V6S8iePBhUBi2A_FVbG3sZs');
-const $=id=>document.getElementById(id),ADMIN='admin@stage254.co.ke';
+const $=id=>document.getElementById(id);
 let authMode=1,user,profile,dramas=[],episodes=[],unlocks=[],showList=[],groups={},cat='All',curDrama,curShow=null,curEp=0;
 let cats=['All','For You','Short Drama','Drama','Billionaire','Romance','Revenge','Comedy','Family','Crime','Kenyan'];
 $('catTabs').innerHTML=cats.map(c=>'<button class="'+(c=='All'?'active':'')+'" onclick="setCat(\''+c+'\',this)">'+c+'</button>').join('');
 $('dCat').innerHTML=cats.slice(4).map(c=>'<option>'+c+'</option>').join('');
 const CHINESE=[['You Are My Destiny','FP8ULHaCzuo'],['The Beggar King Returns','1KtkaVfJPvk'],['Rise of the Caged King','vW6l9CEgoXg'],['Breaking My Bodyguard','vHHeYm3QLrs'],['Return of the Reaper','glRMMNJ-aH0']];
 function ytId(u){let m=String(u).match(/(?:v=|youtu\.be\/|shorts\/|embed\/)([\w-]{11})/);return m?m[1]:null;}
-function esc(s){return String(s).replace(/'/g,"\\'");}
+function esc(s){return String(s||'').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;').replace(/'/g,"\\'");}
 function baseTitle(t){return t.replace(/\s*Ep\d+.*$/i,'').trim();}
-function isAdmin(){return profile&&profile.email==ADMIN;}
+function isAdmin(){return profile&&profile.role=='admin';}
 function validCode(c){return /^[A-Z0-9]{10}$/.test(c)&&/[A-Z]/.test(c)&&/[0-9]/.test(c);}
-async function codeUsed(c){let r=await sb.from('unlocks').select('id').eq('mpesa_code',c);return r.data&&r.data.length>0;}
 function coins(){return profile?(profile.coins||0):0;}
 function showCoins(){$('coinBal').innerText=coins();$('coinBal2').innerText=coins();}
-async function setCoins(n){profile.coins=n;showCoins();await sb.from('profiles').update({coins:n}).eq('id',user.id);}
-async function dailyCheckin(){let today=new Date().toISOString().slice(0,10);
-if(profile.last_checkin==today)return alert('🎁 Already claimed today. Come tomorrow!');
-profile.last_checkin=today;await sb.from('profiles').update({last_checkin:today}).eq('id',user.id);
-await setCoins(coins()+5);alert('🎁 +5 coins! Balance '+coins());}
-async function shareCoins(){let today=new Date().toISOString().slice(0,10);
-window.open('https://wa.me/?text='+encodeURIComponent('Watch DRAMA254 free Ep1-5, get free coins '+location.origin+location.pathname+'?ref='+user.id),'_blank');
-if(localStorage.d254share==today)return;localStorage.d254share=today;await setCoins(coins()+5);alert('↗ +5 share coins');}
-function copyReferral(){let link=location.origin+location.pathname+'?ref='+user.id;$('refLink').innerText=link;
-navigator.clipboard&&navigator.clipboard.writeText(link);alert('👥 Referral link copied. Friend joins gets +20 welcome coins.');}
-function pickPack(name,price){$('vipPlan').value=name+'|'+price;alert('🪙 '+name+' KSh'+price+'\nPay Pochi 0742285537, paste code below.');window.scrollTo(0,document.body.scrollHeight);}
-function isVip(){return unlocks.some(u=>u.user_id==user.id&&u.status=='PAID ✅'&&String(u.drama_title).startsWith('VIP')&&(Date.now()-new Date(u.created_at))<(String(u.drama_title).includes('WEEKLY')?7:30)*24*3600*1000);}
-function epCoinUnlocked(id,n){return unlocks.some(u=>u.user_id==user.id&&u.drama_id==id&&u.status=='PAID ✅'&&u.drama_title.endsWith(' Ep'+n));}
-function isUnlocked(id){return isVip()||unlocks.some(u=>u.drama_id==id&&u.user_id==user.id&&u.status=='PAID ✅'&&!u.drama_title.includes(' Ep'));}
-async function unlockWithCoins(){if(coins()<10)return alert('🪙 Not enough coins. Buy coins or daily check-in.');
-await setCoins(coins()-10);
-let code='COIN'+Date.now().toString(36).toUpperCase().slice(-6);
-await sb.from('unlocks').insert({user_id:user.id,drama_id:curDrama.id,drama_title:curDrama.title+' Ep'+curEp,mpesa_code:code,sender_name:profile.name,amount:0,status:'PAID ✅'});
-$('payModal').style.display='none';alert('✅ Episode unlocked! Coins left '+coins());await loadData();playEp(curEp);}
-function saveSet(){localStorage.d254set=JSON.stringify({lang:$('setLang').value,sub:$('setSub').value,q:$('setQuality').value,auto:$('setAuto').checked,notif:$('setNotif').checked});alert('✅ Saved');}
-function loadSet(){try{let s=JSON.parse(localStorage.d254set||'{}');if(s.lang)$('setLang').value=s.lang;if(s.sub)$('setSub').value=s.sub;if(s.q)$('setQuality').value=s.q;$('setAuto').checked=!!s.auto;$('setNotif').checked=!!s.notif;}catch(e){}}
-function shareDrama(t,id){let link=location.origin+location.pathname+(id?'?drama='+id:'')+'&ref='+(user?user.id:'');
-window.open('https://wa.me/?text='+encodeURIComponent('🔥 Watch '+t+' Ep1-5 FREE on DRAMA254 '+link),'_blank');}
-function renderContinue(){let h=JSON.parse(localStorage.d254history||'[]');$('continueBox').innerHTML=h.length?'<h3 style="margin:12px">▶ Continue Watching</h3><div class="card">'+h.slice(0,5).map(x=>'▶ '+x).join('<br>')+'</div>':'';}
+async function refreshProfile(){await loadProfile();showCoins();}
+async function dailyCheckin(){let r=await sb.rpc('daily_checkin');if(r.error)return alert('🎁 '+r.error.message);
+profile.coins=r.data;showCoins();alert('🎁 +5 coins! Balance '+r.data);}
+async function shareCoins(){window.open('https://wa.me/?text='+encodeURIComponent('Watch DRAMA254 Ep1-5 FREE '+location.origin+location.pathname+'?ref='+user.id),'_blank');
+let r=await sb.rpc('share_coins');if(!r.error){profile.coins=r.data;showCoins();alert('↗ +5 coins');}}
+function copyReferral(){let l=location.origin+location.pathname+'?ref='+user.id;$('refLink').innerText=l;navigator.clipboard&&navigator.clipboard.writeText(l);alert('👥 Link copied');}
+function pickPack(n,p){$('vipPlan').value=n+'|'+p;alert(n+' KSh'+p+' pay Pochi then paste code');window.scrollTo(0,99999);}
+function isVip(){return unlocks.some(u=>u.status=='PAID ✅'&&u.drama_title.startsWith('VIP')&&(Date.now()-new Date(u.created_at))<(u.drama_title.includes('WEEKLY')?7:30)*864e5);}
+function epCoinUnlocked(id,n){return unlocks.some(u=>u.drama_id==id&&u.status=='PAID ✅'&&u.drama_title.endsWith(' Ep'+n));}
+function isUnlocked(id){return isVip()||unlocks.some(u=>u.drama_id==id&&u.status=='PAID ✅'&&!u.drama_title.includes(' Ep'));}
+async function unlockWithCoins(){let r=await sb.rpc('spend_coins',{p_drama_id:curDrama.id,p_ep:curEp});
+if(r.error)return alert('🪙 '+r.error.message);profile.coins=r.data;showCoins();
+$('payModal').style.display='none';alert('✅ Unlocked! Coins '+r.data);await loadData();playEp(curEp);}
+function saveSet(){localStorage.d254set=JSON.stringify({lang:$('setLang').value,sub:$('setSub').value,q:$('setQuality').value});alert('✅ Saved');}
+function loadSet(){try{let s=JSON.parse(localStorage.d254set||'{}');if(s.lang)$('setLang').value=s.lang;if(s.sub)$('setSub').value=s.sub;if(s.q)$('setQuality').value=s.q;}catch(e){}}
+function shareDrama(t,id){window.open('https://wa.me/?text='+encodeURIComponent('🔥 '+t+' Ep1-5 FREE '+location.origin+location.pathname+(id?'?drama='+id:'')+'&ref='+user.id),'_blank');}
+function renderContinue(){let h=JSON.parse(localStorage.d254history||'[]');$('continueBox').innerHTML=h.length?'<h3 style="margin:12px">▶ Continue</h3><div class="card">'+h.slice(0,5).map(x=>'▶ '+esc(x)).join('<br>')+'</div>':'';}
 function renderMy(){let h=JSON.parse(localStorage.d254history||'[]'),f=JSON.parse(localStorage.d254fav||'[]');
-$('unlockList').innerHTML='<h4>🪙 Coins '+coins()+'</h4><h4>▶ History</h4>'+(h.map(x=>'<div class="card">'+x+'</div>').join('')||'None')+'<h4>❤️ Favorites</h4>'+(f.map(x=>'<div class="card">'+x+'</div>').join('')||'None')+'<h4>🔓 Unlocked</h4>'+(unlocks.filter(u=>u.user_id==user.id).map(u=>'<div class="card">'+u.drama_title+'<br>'+u.status+'</div>').join('')||'None');}
-function renderMyPayments(){showCoins();$('vipStatus').innerText=isVip()?'👑 VIP ACTIVE':'Free Plan • VIP from KSh99/week';
+$('unlockList').innerHTML='<h4>🪙 '+coins()+'</h4>'+h.map(x=>'<div class="card">'+esc(x)+'</div>').join('')+'<h4>❤️</h4>'+f.map(x=>'<div class="card">'+esc(x)+'</div>').join('')+'<h4>🔓</h4>'+unlocks.map(u=>'<div class="card">'+esc(u.drama_title)+'<br>'+u.status+'</div>').join('');}
+function renderMyPayments(){showCoins();$('vipStatus').innerText=isVip()?'👑 VIP ACTIVE':'Free • VIP KSh99/week';
 $('refLink').innerText=location.origin+location.pathname+'?ref='+user.id;
-$('myPayments').innerHTML='<h4>My Payments</h4>'+(unlocks.filter(u=>u.user_id==user.id&&!u.mpesa_code.startsWith('COIN')).map(u=>'<div style="border-top:1px solid #333;padding:8px 0">'+u.drama_title+' KSh'+(u.amount||'')+'<br><b>'+u.mpesa_code+'</b> • '+u.status+'</div>').join('')||'None');}
+$('myPayments').innerHTML=unlocks.filter(u=>!u.mpesa_code.startsWith('COIN')).map(u=>'<div style="border-top:1px solid #333;padding:8px 0">'+esc(u.drama_title)+' KSh'+u.amount+'<br>'+u.mpesa_code+' '+u.status+'</div>').join('')||'No payments';}
 function toggleFav(t){let f=JSON.parse(localStorage.d254fav||'[]');f=f.includes(t)?f.filter(x=>x!=t):[t,...f];localStorage.d254fav=JSON.stringify(f);alert('❤️ Updated');}
 function renderShorts(){let all=[...CHINESE.map((s,i)=>({t:s[0],id:s[1],src:'playChinese('+i+')'})),...showList.map(s=>({t:s.title,id:s.video_id,src:"curShow=['"+esc(s.title)+"','"+s.video_id+"','https://youtube.com/watch?v="+s.video_id+"'];playEmbed()"}))];
-$('shortsList').innerHTML=all.map(s=>'<div class="card" style="padding:0;overflow:hidden"><img src="https://img.youtube.com/vi/'+s.id+'/hqdefault.jpg" style="width:100%;height:520px;object-fit:cover"><div style="padding:14px"><b>'+s.t+'</b><button class="btn" onclick="'+s.src+'">▶ WATCH</button><button class="btn btn2" onclick="shareDrama(\''+esc(s.t)+'\')">↗ Share + Coins</button></div></div>').join('')||'<div class="card">No shorts</div>';}
-async function submitVip(){let code=$('vipCode').value.trim().toUpperCase(),p=$('vipPlan').value.split('|');
+$('shortsList').innerHTML=all.map(s=>'<div class="card" style="padding:0;overflow:hidden"><img src="https://img.youtube.com/vi/'+s.id+'/hqdefault.jpg" style="width:100%;height:520px;object-fit:cover"><div style="padding:14px"><b>'+esc(s.t)+'</b><button class="btn" onclick="'+s.src+'">▶ WATCH</button><button class="btn btn2" onclick="shareDrama(\''+esc(s.t)+'\')">↗ Share</button></div></div>').join('');}
+async function submitPayment(title,amount,dramaId,code,name){
 if(!validCode(code))return alert('❌ Invalid M-Pesa code');
-if(await codeUsed(code))return alert('❌ Code already used');
-let r=await sb.from('unlocks').insert({user_id:user.id,drama_id:null,drama_title:p[0],mpesa_code:code,sender_name:($('vipName').value||profile.name||'').toUpperCase(),amount:+p[1],status:'Pending'});
-if(r.error)return alert(r.error.message);alert('✅ Submitted. Admin approve, coins/VIP added automatically.');$('vipCode').value='';loadData();}
+let r=await sb.from('unlocks').insert({user_id:user.id,drama_id:dramaId,drama_title:title,mpesa_code:code,sender_name:name.toUpperCase(),amount,status:'Pending'});
+if(r.error)return alert(r.error.message.includes('duplicate')?'❌ Code already used':r.error.message);
+alert('✅ Submitted for admin approval');loadData();}
+async function submitVip(){let p=$('vipPlan').value.split('|');await submitPayment(p[0],+p[1],null,$('vipCode').value.trim().toUpperCase(),$('vipName').value||profile.name);$('vipCode').value='';}
 function renderAdmin(){if(!isAdmin())return;let pending=unlocks.filter(u=>u.status!='PAID ✅'),approved=unlocks.filter(u=>u.status=='PAID ✅'&&!u.mpesa_code.startsWith('COIN'));
 $('adminStats').innerHTML='<div class="stat">Pending<br><b>'+pending.length+'</b></div><div class="stat">Approved<br><b>'+approved.length+'</b></div><div class="stat">Revenue<br><b>KSh'+approved.reduce((a,u)=>a+(+u.amount||0),0)+'</b></div><div class="stat">Dramas<br><b>'+(dramas.length+showList.length)+'</b></div>';
-$('adminPayments').innerHTML=pending.map(u=>'<div class="card"><b>'+u.drama_title+'</b> KSh'+(u.amount||10)+'<br>'+(u.sender_name||'')+'<br>Code <b style="color:#f59e0b">'+u.mpesa_code+'</b><button class="btn green" onclick="approveUnlock('+u.id+')">✅ APPROVE</button><button class="btn del" onclick="rejectUnlock('+u.id+')">❌ REJECT</button></div>').join('')||'No pending';
-$('adminApproved').innerHTML=approved.slice(0,20).map(u=>'<div style="border-bottom:1px solid #333;padding:8px 0">✅ '+u.drama_title+' KSh'+u.amount+' '+u.mpesa_code+'</div>').join('')||'None';
-$('editDrama').innerHTML=dramas.map(d=>'<option value="'+d.id+'">'+d.title+'</option>').join('');loadEdit();renderDeleteList();}
+$('adminPayments').innerHTML=pending.map(u=>'<div class="card"><b>'+esc(u.drama_title)+'</b> KSh'+u.amount+'<br>'+esc(u.sender_name)+'<br><b style="color:#f59e0b">'+u.mpesa_code+'</b><button class="btn green" onclick="approveUnlock('+u.id+')">✅ APPROVE</button><button class="btn del" onclick="rejectUnlock('+u.id+')">❌ REJECT</button></div>').join('')||'No pending';
+$('adminApproved').innerHTML=approved.slice(0,20).map(u=>'<div>✅ '+esc(u.drama_title)+' KSh'+u.amount+' '+u.mpesa_code+'</div>').join('');
+$('editDrama').innerHTML=dramas.map(d=>'<option value="'+d.id+'">'+esc(d.title)+'</option>').join('');loadEdit();renderDeleteList();}
 function loadEdit(){let d=dramas.find(x=>x.id==$('editDrama').value);if(!d)return;$('eTitle').value=d.title;$('ePoster').value=d.poster;$('eDesc').value=d.description||'';}
 async function updateDrama(){let r=await sb.from('dramas').update({title:$('eTitle').value,poster:$('ePoster').value,description:$('eDesc').value}).eq('id',+$('editDrama').value);
-if(r.error)return alert(r.error.message);alert('✅ Saved worldwide');loadData();}
-async function announce(){await logActivity('ANNOUNCE','📢 '+$('announceText').value);alert('✅ Posted');loadActivity();}
-async function loadShow(){let r=await sb.from('showcase').select('*').order('created_at');showList=r.data||[];
+if(r.error)return alert(r.error.message);alert('✅ Saved');loadData();}
+async function announce(){let r=await sb.from('activity').insert({type:'ANNOUNCE',message:'📢 '+$('announceText').value});
+if(r.error)return alert(r.error.message);alert('✅ Posted');loadActivity();}
+async function loadShow(){showList=(await sb.from('showcase').select('*').order('created_at')).data||[];
 ['kenyan','world'].forEach(type=>{let bases=[...new Set(showList.filter(s=>s.type==type).map(s=>baseTitle(s.title)))];
-$(type=='kenyan'?'keDrama':'worldDrama').innerHTML=bases.map(b=>'<option>'+b+'</option>').join('');renderGroup(type);});if(isAdmin())renderAdmin();}
+$(type=='kenyan'?'keDrama':'worldDrama').innerHTML=bases.map(b=>'<option>'+esc(b)+'</option>').join('');renderGroup(type);});if(isAdmin())renderAdmin();}
 function renderGroup(type){groups[type]={};showList.filter(s=>s.type==type).forEach(s=>{let base=baseTitle(s.title),m=s.title.match(/Ep(\d+)/i),ep=m?+m[1]:1;
-if(!groups[type][base])groups[type][base]=[];groups[type][base].push({ep,id:s.id,video_id:s.video_id});});
+(groups[type][base]=groups[type][base]||[]).push({ep,video_id:s.video_id});});
 Object.values(groups[type]).forEach(g=>g.sort((a,b)=>a.ep-b.ep));
 $(type=='kenyan'?'kenyanGrid':'worldGrid').innerHTML=Object.keys(groups[type]).map(base=>{let f=groups[type][base][0];
-return '<div class="poster" onclick="openGroup(\''+type+'\',\''+esc(base)+'\')"><img src="https://img.youtube.com/vi/'+f.video_id+'/hqdefault.jpg"><div><b>'+base+'</b><br><small>'+groups[type][base].length+' Episodes</small></div></div>';}).join('')||'<p style="padding:12px">Admin add drama</p>';}
-function openGroup(type,base){let eps=groups[type][base]||[],f=eps[0];
-$('detailBody').innerHTML='<div class="hero"><img src="https://img.youtube.com/vi/'+f.video_id+'/hqdefault.jpg"><div><h2>'+base+'</h2><button class="btn" onclick="playGroupEp(\''+type+'\',\''+esc(base)+'\','+f.ep+')">▶ PLAY EP '+f.ep+'</button><button class="btn btn2" onclick="shareDrama(\''+esc(base)+'\')">↗ Share</button></div></div><div class="card"><div class="epgrid">'+eps.map(e=>'<button class="free" onclick="playGroupEp(\''+type+'\',\''+esc(base)+'\','+e.ep+')">▶ '+e.ep+'</button>').join('')+'</div></div>';
+return '<div class="poster" onclick="openGroup(\''+type+'\',\''+esc(base)+'\')"><img src="https://img.youtube.com/vi/'+f.video_id+'/hqdefault.jpg"><div><b>'+esc(base)+'</b><br><small>'+groups[type][base].length+' Episodes</small></div></div>';}).join('')||'<p style="padding:12px">Admin add</p>';}
+function openGroup(type,base){let eps=groups[type][base],f=eps[0];
+$('detailBody').innerHTML='<div class="hero"><img src="https://img.youtube.com/vi/'+f.video_id+'/hqdefault.jpg"><div><h2>'+esc(base)+'</h2><button class="btn" onclick="playGroupEp(\''+type+'\',\''+esc(base)+'\','+f.ep+')">▶ EP '+f.ep+'</button></div></div><div class="card"><div class="epgrid">'+eps.map(e=>'<button class="free" onclick="playGroupEp(\''+type+'\',\''+esc(base)+'\','+e.ep+')">▶ '+e.ep+'</button>').join('')+'</div></div>';
 $('detail').style.display='block';}
 function playGroupEp(type,base,ep){let e=groups[type][base].find(x=>x.ep==ep);curShow=[base+' Ep'+ep,e.video_id,'https://youtube.com/watch?v='+e.video_id];playEmbed();}
-async function addShow(type){let id=ytId($(type=='kenyan'?'keLink':'worldLink').value);if(!id)return alert('Correct YouTube link');
+async function addShow(type){let id=ytId($(type=='kenyan'?'keLink':'worldLink').value);if(!id)return alert('YouTube link');
 let title=$(type=='kenyan'?'keTitle':'worldTitle').value.trim();if(type=='world')title='['+$('worldCountry').value+'] '+title;
 if(!/Ep\d+/i.test(title))title+=' Ep1';let r=await sb.from('showcase').insert({title,video_id:id,type});
-if(r.error)return alert(r.error.message);await logActivity('BREAKING','🎬 '+title);alert('✅ Added');loadShow();}
-async function addShowEp(type){let id=ytId($(type=='kenyan'?'keEpLink':'worldEpLink').value);if(!id)return alert('Correct link');
+if(r.error)return alert(r.error.message);alert('✅ Added');loadShow();}
+async function addShowEp(type){let id=ytId($(type=='kenyan'?'keEpLink':'worldEpLink').value);if(!id)return alert('Link');
 let num=$(type=='kenyan'?'keEpNum':'worldEpNum'),title=$(type=='kenyan'?'keDrama':'worldDrama').value+' Ep'+num.value;
 let r=await sb.from('showcase').insert({title,video_id:id,type});if(r.error)return alert(r.error.message);
 alert('✅ '+title);num.value=+num.value+1;loadShow();}
-function renderChinese(){$('showcaseGrid').innerHTML=CHINESE.map((s,i)=>'<div class="poster" onclick="playChinese('+i+')"><img src="https://img.youtube.com/vi/'+s[1]+'/hqdefault.jpg"><div><b>'+s[0]+'</b><br><small>🇨🇳 FREE</small></div></div>').join('');}
+function renderChinese(){$('showcaseGrid').innerHTML=CHINESE.map((s,i)=>'<div class="poster" onclick="playChinese('+i+')"><img src="https://img.youtube.com/vi/'+s[1]+'/hqdefault.jpg"><div><b>'+s[0]+'</b></div></div>').join('');}
 function playChinese(i){curShow=[CHINESE[i][0],CHINESE[i][1],'https://www.reelshort.com'];playEmbed();}
 function playEmbed(){$('playerTitle').innerText=curShow[0];let h=JSON.parse(localStorage.d254history||'[]');h=[curShow[0],...h.filter(x=>x!=curShow[0])].slice(0,20);localStorage.d254history=JSON.stringify(h);renderContinue();
 $('showFrame').src='https://www.youtube-nocookie.com/embed/'+curShow[1]+'?autoplay=1&rel=0&playsinline=1';$('showPlayer').style.display='block';}
@@ -226,73 +204,67 @@ document.querySelectorAll('.bottom button').forEach(b=>b.classList.remove('activ
 function setCat(c,btn){cat=c;document.querySelectorAll('.tabs button').forEach(b=>b.classList.remove('active'));btn.classList.add('active');
 if(c=='Short Drama'){show('shorts');renderShorts();return;}if(c=='For You'){show('foryou');render();return;}show('home');render();}
 function toggleAuth(){authMode=authMode==1?2:1;$('authTitle').innerText=authMode==1?'Login':'Sign Up';$('fullName').style.display=$('phoneInput').style.display=authMode==2?'block':'none';}
-async function logActivity(t,m){try{await sb.from('activity').insert({type:t,message:m});}catch(e){}}
 async function loadActivity(){let r=await sb.from('activity').select('*').order('created_at',{ascending:false}).limit(20);
-let h=(r.data||[]).map(a=>'<div style="border-bottom:1px solid #333;padding:7px 0"><span class="badge">'+a.type+'</span> '+a.message+'</div>').join('')||'No updates';
+let h=(r.data||[]).map(a=>'<div style="border-bottom:1px solid #333;padding:7px 0"><span class="badge">'+esc(a.type)+'</span> '+esc(a.message)+'</div>').join('')||'No updates';
 $('activityList').innerHTML=h;$('activityListPublic').innerHTML=h;}
 async function doAuth(){let e=$('emailInput').value.trim().toLowerCase(),p=$('passInput').value;if(!e||!p)return alert('Email/password');
 if(authMode==2){let r=await sb.auth.signUp({email:e,password:p});if(r.error)return alert(r.error.message);
-if(r.data.user)await sb.from('profiles').insert({id:r.data.user.id,name:$('fullName').value,email:e,phone:$('phoneInput').value,role:e==ADMIN?'admin':'user',coins:20});
-alert('🎁 Created +20 welcome coins. Login.');toggleAuth();return;}
-let r=await sb.auth.signInWithPassword({email:e,password:p});if(r.error)return alert(r.error.message);user=r.data.user;await loadProfile();startApp();}
-async function loadProfile(){let r=await sb.from('profiles').select('*').eq('id',user.id).single();profile=r.data||{name:user.email,email:user.email,coins:20};
-if(profile.coins==null)profile.coins=20;}
+if(r.data.user){let x=await sb.from('profiles').insert({id:r.data.user.id,name:$('fullName').value,email:e,phone:$('phoneInput').value,role:'user'});
+if(x.error)alert(x.error.message);}
+alert('Created. Login.');toggleAuth();return;}
+let r=await sb.auth.signInWithPassword({email:e,password:p});if(r.error)return alert(r.error.message);
+user=r.data.user;await loadProfile();startApp();}
+async function loadProfile(){let r=await sb.from('profiles').select('*').eq('id',user.id).single();
+profile=r.data||{name:user.email,email:user.email,role:'user',coins:0};}
 async function startApp(){$('authBox').style.display='none';$('app').style.display='block';loadSet();showCoins();
-$('who').innerText='Karibu '+profile.name+(isAdmin()?' 👑 ADMIN':'');$('profileInfo').innerHTML=profile.name+'<br>'+profile.email+'<br>🪙 '+coins()+' coins';
+$('who').innerText='Karibu '+profile.name+(isAdmin()?' 👑 ADMIN':'');
+$('profileInfo').innerText=profile.name+'\n'+profile.email+'\n🪙 '+coins();
 if(isAdmin())$('adminBtn').style.display='block';await loadData();startRealtime();
-let did=new URLSearchParams(location.search).get('drama');if(did&&dramas.find(d=>d.id==did))openDrama(+did);
-else if(isAdmin())show('adminPage');}
+let did=new URLSearchParams(location.search).get('drama');
+if(did&&dramas.find(d=>d.id==did))openDrama(+did);else if(isAdmin())show('adminPage');}
 async function loadData(){dramas=(await sb.from('dramas').select('*').order('created_at',{ascending:false})).data||[];
 episodes=(await sb.from('episodes').select('*').order('ep_number')).data||[];
 unlocks=(await sb.from('unlocks').select('*').order('created_at',{ascending:false})).data||[];
-$('epDrama').innerHTML=dramas.map(d=>'<option value="'+d.id+'">'+d.title+'</option>').join('');
+$('epDrama').innerHTML=dramas.map(d=>'<option value="'+d.id+'">'+esc(d.title)+'</option>').join('');
 render();renderMyPayments();loadActivity();loadShow();if(isAdmin())renderAdmin();}
 function render(){renderChinese();renderContinue();let q=($('q').value||'').toLowerCase();
 let list=dramas.filter(d=>(['All','For You','Drama'].includes(cat)||d.category==cat)&&d.title.toLowerCase().includes(q));
-if(dramas[0])$('hero').innerHTML='<div class="hero"><img src="'+dramas[0].poster+'"><div><span class="badge">🔥 TRENDING</span><h2>'+dramas[0].title+'</h2><p>'+dramas[0].description+'</p><button class="btn" onclick="openDrama('+dramas[0].id+')">▶ EP1-5 FREE</button></div></div>';
-$('rankGrid').innerHTML=dramas.slice(0,10).map((d,i)=>'<div class="poster" onclick="openDrama('+d.id+')"><img src="'+d.poster+'"><div><b>#'+(i+1)+' '+d.title+'</b></div></div>').join('');
-$('dramaGrid').innerHTML=list.map(d=>'<div class="poster" onclick="openDrama('+d.id+')"><img src="'+d.poster+'"><div><b>'+d.title+'</b><br><small>'+d.category+' • Ep1-5 FREE</small></div></div>').join('');
-$('foryouList').innerHTML=list.map(d=>'<div class="card" onclick="openDrama('+d.id+')"><b>▶ '+d.title+'</b></div>').join('');}
+if(dramas[0])$('hero').innerHTML='<div class="hero"><img src="'+esc(dramas[0].poster)+'"><div><span class="badge">🔥 TRENDING</span><h2>'+esc(dramas[0].title)+'</h2><p>'+esc(dramas[0].description)+'</p><button class="btn" onclick="openDrama('+dramas[0].id+')">▶ EP1-5 FREE</button></div></div>';
+$('rankGrid').innerHTML=dramas.slice(0,10).map((d,i)=>'<div class="poster" onclick="openDrama('+d.id+')"><img src="'+esc(d.poster)+'"><div><b>#'+(i+1)+' '+esc(d.title)+'</b></div></div>').join('');
+$('dramaGrid').innerHTML=list.map(d=>'<div class="poster" onclick="openDrama('+d.id+')"><img src="'+esc(d.poster)+'"><div><b>'+esc(d.title)+'</b><br><small>Ep1-5 FREE</small></div></div>').join('');
+$('foryouList').innerHTML=list.map(d=>'<div class="card" onclick="openDrama('+d.id+')"><b>▶ '+esc(d.title)+'</b></div>').join('');}
 function openDrama(id){curDrama=dramas.find(d=>d.id==id);let eps=episodes.filter(e=>e.drama_id==id);
-$('detailBody').innerHTML='<div class="hero"><img src="'+curDrama.poster+'"><div><span class="badge">'+curDrama.category+'</span><h2>'+curDrama.title+'</h2><p>'+curDrama.description+'</p><button class="btn" onclick="playEp(1)">▶ EP1 FREE</button><button class="btn btn2" onclick="toggleFav(\''+esc(curDrama.title)+'\')">❤️ Favorite</button><button class="btn btn2" onclick="shareDrama(\''+esc(curDrama.title)+'\','+id+')">↗ Share WhatsApp</button></div></div><div class="card"><h3>Episodes • Locked = 10 🪙</h3><div class="epgrid">'+eps.map(e=>{let open=e.is_free||isUnlocked(id)||epCoinUnlocked(id,e.ep_number);return '<button class="'+(open?'free':'')+'" onclick="playEp('+e.ep_number+')">'+(open?'▶':'🔒')+' '+e.ep_number+'</button>';}).join('')+'</div></div>';
+$('detailBody').innerHTML='<div class="hero"><img src="'+esc(curDrama.poster)+'"><div><h2>'+esc(curDrama.title)+'</h2><p>'+esc(curDrama.description)+'</p><button class="btn" onclick="playEp(1)">▶ EP1 FREE</button><button class="btn btn2" onclick="toggleFav(\''+esc(curDrama.title)+'\')">❤️ Favorite</button><button class="btn btn2" onclick="shareDrama(\''+esc(curDrama.title)+'\','+id+')">↗ Share</button></div></div><div class="card"><h3>Locked = 10 🪙</h3><div class="epgrid">'+eps.map(e=>{let o=e.is_free||isUnlocked(id)||epCoinUnlocked(id,e.ep_number);return '<button class="'+(o?'free':'')+'" onclick="playEp('+e.ep_number+')">'+(o?'▶':'🔒')+' '+e.ep_number+'</button>';}).join('')+'</div></div>';
 $('detail').style.display='block';}
 function playEp(n){curEp=n;let e=episodes.find(x=>x.drama_id==curDrama.id&&x.ep_number==n);if(!e)return alert('Coming soon');
 if(!e.is_free&&!isUnlocked(curDrama.id)&&!epCoinUnlocked(curDrama.id,n))return openUnlock(n);
 let id=ytId(e.video_url);if(id){curShow=[curDrama.title+' Ep'+n,id,'https://youtube.com/watch?v='+id];playEmbed();}else alert('Link not added');}
-function openUnlock(n){curEp=n||curEp;$('payTitle').innerText='🔒 '+curDrama.title+' Ep'+curEp;
-$('payInfo').innerHTML='Cliffhanger! Continue now.<br>Your coins: <b>🪙 '+coins()+'</b>';
-$('coinUnlockBtn').innerText='🪙 USE 10 COINS (Balance '+coins()+')';
+function openUnlock(n){curEp=n;$('payTitle').innerText='🔒 '+curDrama.title+' Ep'+n;
+$('payInfo').innerHTML='Coins: <b>🪙 '+coins()+'</b>';$('coinUnlockBtn').innerText='🪙 USE 10 COINS';
 $('senderName').value=(profile.name||'').toUpperCase();$('payModal').style.display='block';}
-async function submitUnlock(){let code=$('mpesaCode').value.trim().toUpperCase();
-if(!validCode(code))return alert('❌ Invalid code');if(await codeUsed(code))return alert('❌ Code already used');
-let r=await sb.from('unlocks').insert({user_id:user.id,drama_id:curDrama.id,drama_title:curDrama.title,mpesa_code:code,sender_name:$('senderName').value.toUpperCase(),amount:10,status:'Pending'});
-if(r.error)return alert(r.error.message);alert('✅ Submitted for approval');$('payModal').style.display='none';loadData();}
-async function approveUnlock(id){if(!isAdmin())return;let u=unlocks.find(x=>x.id==id);
-let r=await sb.from('unlocks').update({status:'PAID ✅'}).eq('id',id);if(r.error)return alert(r.error.message);
-if(u&&u.drama_title.startsWith('COINS')){let add=+u.drama_title.split(' ')[1]||0;
-let p=await sb.from('profiles').select('coins').eq('id',u.user_id).single();
-await sb.from('profiles').update({coins:(p.data.coins||0)+add}).eq('id',u.user_id);alert('✅ Approved +'+add+' coins to fan');}
-else alert('✅ Approved');loadData();}
-async function rejectUnlock(id){if(confirm('Reject?')){await sb.from('unlocks').delete().eq('id',id);loadData();}}
+async function submitUnlock(){await submitPayment(curDrama.title,10,curDrama.id,$('mpesaCode').value.trim().toUpperCase(),$('senderName').value);$('payModal').style.display='none';}
+async function approveUnlock(id){let r=await sb.rpc('approve_unlock',{p_id:id});if(r.error)return alert(r.error.message);alert('✅ '+r.data);loadData();}
+async function rejectUnlock(id){if(!confirm('Reject?'))return;let r=await sb.rpc('reject_unlock',{p_id:id});if(r.error)return alert(r.error.message);loadData();}
 async function addDrama(){let r=await sb.from('dramas').insert({title:$('dTitle').value,category:$('dCat').value,poster:$('dPoster').value||'https://picsum.photos/400/600',description:$('dDesc').value,price:10}).select().single();
 if(r.error)return alert(r.error.message);let eps=[];for(let i=1;i<=50;i++)eps.push({drama_id:r.data.id,ep_number:i,title:'Episode '+i,video_url:'LOCKED',is_free:i<=5});
-await sb.from('episodes').insert(eps);alert('✅ Added 50 episodes, Ep1-5 FREE');loadData();}
+let x=await sb.from('episodes').insert(eps);if(x.error)return alert(x.error.message);alert('✅ 50 episodes');loadData();}
 async function saveEpisode(isFree){let num=+$('epNum').value,old=episodes.find(e=>e.drama_id==$('epDrama').value&&e.ep_number==num);
 let r=old?await sb.from('episodes').update({video_url:$('epVideo').value,is_free:isFree}).eq('id',old.id)
 :await sb.from('episodes').insert({drama_id:+$('epDrama').value,ep_number:num,title:'Episode '+num,video_url:$('epVideo').value,is_free:isFree});
 if(r.error)return alert(r.error.message);alert('✅ Saved');$('epNum').value=num+1;$('epVideo').value='';loadData();}
 async function addBulkLocked(){let id=+$('epDrama').value;for(let i=1;i<=50;i++){let old=episodes.find(e=>e.drama_id==id&&e.ep_number==i);
 if(old)await sb.from('episodes').update({is_free:i<=5}).eq('id',old.id);
-else await sb.from('episodes').insert({drama_id:id,ep_number:i,title:'Episode '+i,video_url:'LOCKED',is_free:i<=5});}alert('✅ Ep1-5 FREE');loadData();}
-function renderDeleteList(){$('deleteList').innerHTML=showList.map(s=>'<div class="card">'+s.type+' - '+s.title+'<button class="btn del" onclick="deleteShow('+s.id+')">🗑️</button></div>').join('')||'None';}
-async function deleteShow(id){if(!confirm('Delete?'))return;await sb.from('showcase').delete().eq('id',id);loadShow();}
-async function deleteDrama(id){if(!confirm('Delete?'))return;await sb.from('episodes').delete().eq('drama_id',id);await sb.from('dramas').delete().eq('id',id);loadData();}
+else await sb.from('episodes').insert({drama_id:id,ep_number:i,title:'Episode '+i,video_url:'LOCKED',is_free:i<=5});}alert('✅ Done');loadData();}
+function renderDeleteList(){$('deleteList').innerHTML=showList.map(s=>'<div class="card">'+esc(s.title)+'<button class="btn del" onclick="deleteShow('+s.id+')">🗑️</button></div>').join('');}
+async function deleteShow(id){if(!confirm('Delete?'))return;let r=await sb.from('showcase').delete().eq('id',id);if(r.error)return alert(r.error.message);loadShow();}
+async function deleteDrama(id){if(!confirm('Delete?'))return;await sb.from('episodes').delete().eq('drama_id',id);
+let r=await sb.from('dramas').delete().eq('id',id);if(r.error)return alert(r.error.message);loadData();}
 function startRealtime(){sb.channel('live')
-.on('postgres_changes',{event:'*',schema:'public',table:'unlocks'},async()=>{await loadData();await loadProfile();showCoins();if(curDrama&&$('detail').style.display=='block')openDrama(curDrama.id);})
-.on('postgres_changes',{event:'*',schema:'public',table:'showcase'},()=>loadShow())
-.on('postgres_changes',{event:'*',schema:'public',table:'dramas'},()=>loadData())
-.on('postgres_changes',{event:'*',schema:'public',table:'episodes'},()=>loadData())
-.on('postgres_changes',{event:'INSERT',schema:'public',table:'activity'},()=>loadActivity()).subscribe();}
+.on('postgres_changes',{event:'*',schema:'public',table:'unlocks'},async()=>{await refreshProfile();await loadData();})
+.on('postgres_changes',{event:'*',schema:'public',table:'showcase'},loadShow)
+.on('postgres_changes',{event:'*',schema:'public',table:'dramas'},loadData)
+.on('postgres_changes',{event:'*',schema:'public',table:'episodes'},loadData)
+.on('postgres_changes',{event:'INSERT',schema:'public',table:'activity'},loadActivity).subscribe();}
 async function logout(){await sb.auth.signOut();location.reload();}
 loadActivity();loadSet();
 (async()=>{let r=await sb.auth.getSession();if(r.data.session){user=r.data.session.user;await loadProfile();startApp();}})();
