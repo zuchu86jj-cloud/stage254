@@ -207,7 +207,7 @@ input::placeholder,textarea::placeholder{color:#8a8a8a}input:focus,select:focus,
 <script>
 const sb=supabase.createClient('https://wujyjazgfulymyxzgefh.supabase.co','sb_publishable_qauyHSS1V6S8iePBhUBi2A_FVbG3sZs');
 const $=id=>document.getElementById(id);
-const VAPID_PUBLIC='PASTE_PUBLIC_KEY_HERE';
+const VAPID_PUBLIC="BF7pa4wPub9pqrFowirAVAA-zLbK4HtorAGdsh8U88GnLgL0tI0U2FNPlaHBz35xLsgj4vgAGLjktVcIchfCEKc";
 function urlB64ToUint8(b){let p='='.repeat((4-b.length%4)%4);let s=(b+p).replace(/-/g,'+').replace(/_/g,'/');let r=atob(s),a=new Uint8Array(r.length);for(let i=0;i<r.length;i++)a[i]=r.charCodeAt(i);return a;}
 let authMode=1,user,profile,dramas=[],episodes=[],unlocks=[],showList=[],stories=[],subs=[],pilots=[],characters=[],scenes=[],releases=[],earnings=[],groups={},cat='All',curDrama,curShow=null,curEp=0,deferredInstall=null;
 let cats=['All','For You','Comedy','Short Drama','Drama','Billionaire','Romance','Revenge','Family','Crime','Kenyan'];
