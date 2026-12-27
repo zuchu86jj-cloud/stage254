@@ -9,6 +9,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script src="https://cdn.jsdelivr.net/npm/hls.js@1"></script>
 <style>
 :root{--red:#e50914;--bg:#050505;--line:rgba(255,255,255,.09);--muted:#a3a3a3;--gold:#f5b301}
 *{box-sizing:border-box;font-family:'Inter',system-ui,Arial,sans-serif;-webkit-tap-highlight-color:transparent}
@@ -66,7 +67,6 @@ input::placeholder,textarea::placeholder{color:#8a8a8a}input:focus,select:focus,
 <button class="btn" onclick="doAuth()">Continue</button>
 <button class="btn btn2" id="authSwitch" onclick="toggleAuth()">Create account</button></div>
 <div class="card"><h3>Latest Updates</h3><div id="activityListPublic"></div></div></div>
-
 <div id="app" style="display:none">
 <header><div class="logo">DRAMA<span>254</span><span class="coin" onclick="show('vip');renderMyPayments()">🪙 <span id="coinBal">0</span></span>
 <div class="tagline">Vertical Short Dramas</div></div></header>
@@ -78,6 +78,7 @@ input::placeholder,textarea::placeholder{color:#8a8a8a}input:focus,select:focus,
 <button class="btn btn2" onclick="enableNotifications()">Enable Episode Notifications</button>
 <div id="recommendBox"></div></div><div id="continueBox"></div>
 <h3>Vote for the Next Original</h3><div id="storyBank"></div>
+<h3>Coming This Week</h3><div id="releaseBox"></div>
 <h3>Top 10 This Week</h3><div class="rank" id="rankGrid"></div>
 <h3>Kenyan Originals</h3><div class="grid" id="kenyanGrid"></div>
 <h3>DRAMA254 Originals</h3><div class="grid" id="dramaGrid"></div>
@@ -98,7 +99,7 @@ input::placeholder,textarea::placeholder{color:#8a8a8a}input:focus,select:focus,
 <div id="vip" class="page"><div class="card"><h2>Coins: <span id="coinBal2">0</span></h2>
 <button class="btn gold" onclick="dailyCheckin()">Claim Daily Coins</button>
 <button class="btn btn2" onclick="shareCoins()">Share and Earn Coins</button>
-<button class="btn btn2" onclick="copyReferral()">Invite Friends</button>
+<button class="btn btn2" onclick="copyReferral()">Invite Friends, Earn 20 Coins</button>
 <p id="refLink" style="word-break:break-all;font-size:12px;color:#a3a3a3"></p></div>
 <div class="card"><h3>Coin Packages</h3><div class="pack">
 <button onclick="pickPack('COINS 20',20)">20 Coins<br>KSh 20</button><button onclick="pickPack('COINS 60',50)">60 Coins<br>KSh 50</button>
@@ -120,11 +121,20 @@ input::placeholder,textarea::placeholder{color:#8a8a8a}input:focus,select:focus,
 <select><option>English</option><option>Swahili</option></select>
 <select><option>English subtitles</option><option>Swahili subtitles</option><option>Subtitles off</option></select>
 <button class="btn btn2" onclick="logout()">Log Out</button></div></div>
-
 <div id="adminPage" class="page">
 <div class="card"><h2>Admin Studio</h2><div class="stats" id="adminStats"></div>
 <button class="btn btn2" onclick="loadData()">Refresh Data</button></div>
+<div class="card"><h3>Business Funnel</h3><div id="funnelBox">Loading...</div></div>
 <div class="card"><h3>Analytics</h3><div id="analyticsBox">Loading...</div></div>
+<div class="card"><h3>Send Push Notification</h3>
+<input id="pushTitle" placeholder="Title: Episode 6 is out">
+<input id="pushBody" placeholder="Message: The secret is revealed. Watch now">
+<button class="btn gold" onclick="sendPush()">Send to All Phones</button></div>
+<div class="card"><h3>Release Calendar</h3>
+<input id="relTitle" placeholder="Series title"><input id="relDate" type="date">
+<select id="relCat"><option>Comedy</option><option>Romance</option><option>Billionaire</option><option>Revenge</option><option>Family</option><option>Crime</option></select>
+<button class="btn cyan" onclick="addRelease()">Schedule Release</button><div id="adminReleases"></div></div>
+<div class="card"><h3>Creator Earnings</h3><div id="earningsBox"></div></div>
 <div class="card"><h3>Pending Payments</h3><div id="adminPayments"></div><h3>Approved Payments</h3><div id="adminApproved"></div></div>
 <div class="card"><h3>Story Bank and Hook Testing</h3>
 <input id="stTitle" placeholder="Story title"><input id="stHook" placeholder="3-second hook">
@@ -163,20 +173,18 @@ input::placeholder,textarea::placeholder{color:#8a8a8a}input:focus,select:focus,
 <button class="btn gold" onclick="updateDrama()">Save Changes</button>
 <button class="btn del" onclick="deleteDrama(+document.getElementById('editDrama').value)">Delete Series</button></div>
 <div class="card"><h3>Episodes</h3><select id="epDrama"></select><input id="epNum" type="number" value="1">
-<input id="epVideo" placeholder="YouTube or MP4 link">
+<input id="epVideo" placeholder="YouTube, MP4 or M3U8 link">
 <button class="btn green" onclick="saveEpisode(true)">Save as Free</button>
 <button class="btn btn2" onclick="saveEpisode(false)">Save as Locked</button>
 <button class="btn gold" onclick="addBulkLocked()">Set Episodes 1–5 Free</button></div>
 <div class="card"><h3>Announcement</h3><input id="announceText" placeholder="Announcement text">
 <button class="btn" onclick="announce()">Publish</button></div>
 <div class="card"><h3>Manage Showcase</h3><div id="deleteList"></div></div></div>
-
 <div class="bottom"><button class="active" onclick="show('home',this)">⌂<br>Home</button>
 <button onclick="show('shorts',this);renderShorts()">▶<br>Shorts</button>
 <button onclick="show('creator',this);loadFactory()">＋<br>Create</button>
 <button onclick="show('vip',this);renderMyPayments()">◉<br>Coins</button>
 <button onclick="show('wallet',this)">○<br>Profile</button></div></div>
-
 <div id="detail" style="display:none;position:fixed;inset:0;background:#050505;z-index:50;overflow:auto">
 <button onclick="document.getElementById('detail').style.display='none'" style="position:fixed;top:14px;left:14px;z-index:2;background:rgba(0,0,0,.7);color:#fff;border:1px solid #444;border-radius:50%;width:42px;height:42px">←</button>
 <div id="detailBody"></div></div>
@@ -196,11 +204,12 @@ input::placeholder,textarea::placeholder{color:#8a8a8a}input:focus,select:focus,
 <input id="mpesaCode" placeholder="M-Pesa code" style="background:#fff;color:#000;border:1px solid #ccc;text-transform:uppercase">
 <button class="btn green" onclick="submitUnlock()">Submit Payment</button>
 <button class="btn btn2" onclick="document.getElementById('payModal').style.display='none'">Cancel</button></div></div>
-
 <script>
 const sb=supabase.createClient('https://wujyjazgfulymyxzgefh.supabase.co','sb_publishable_qauyHSS1V6S8iePBhUBi2A_FVbG3sZs');
 const $=id=>document.getElementById(id);
-let authMode=1,user,profile,dramas=[],episodes=[],unlocks=[],showList=[],stories=[],subs=[],pilots=[],characters=[],scenes=[],groups={},cat='All',curDrama,curShow=null,curEp=0,deferredInstall=null;
+const VAPID_PUBLIC='PASTE_PUBLIC_KEY_HERE';
+function urlB64ToUint8(b){let p='='.repeat((4-b.length%4)%4);let s=(b+p).replace(/-/g,'+').replace(/_/g,'/');let r=atob(s),a=new Uint8Array(r.length);for(let i=0;i<r.length;i++)a[i]=r.charCodeAt(i);return a;}
+let authMode=1,user,profile,dramas=[],episodes=[],unlocks=[],showList=[],stories=[],subs=[],pilots=[],characters=[],scenes=[],releases=[],earnings=[],groups={},cat='All',curDrama,curShow=null,curEp=0,deferredInstall=null;
 let cats=['All','For You','Comedy','Short Drama','Drama','Billionaire','Romance','Revenge','Family','Crime','Kenyan'];
 $('catTabs').innerHTML=cats.map(c=>'<button class="'+(c=='All'?'active':'')+'" onclick="setCat(\''+c+'\',this)">'+c+'</button>').join('');
 $('dCat').innerHTML=cats.slice(3).map(c=>'<option>'+c+'</option>').join('');
@@ -216,10 +225,25 @@ window.addEventListener('beforeinstallprompt',e=>{e.preventDefault();deferredIns
 async function installApp(){if(!deferredInstall)return alert('Use browser menu: Add to Home Screen');
 deferredInstall.prompt();await deferredInstall.userChoice;deferredInstall=null;$('installBtn').style.display='none';}
 if('serviceWorker' in navigator)navigator.serviceWorker.register('sw.js').catch(()=>{});
-async function enableNotifications(){if(!('Notification' in window))return alert('Notifications not supported on this browser.');
-let p=await Notification.requestPermission();if(p!='granted')return alert('Permission denied.');
-let reg=await navigator.serviceWorker.ready;reg.showNotification('DRAMA254',{body:'Notifications on. New episodes will alert you.',icon:'logo.png'});
-alert('Notifications enabled.');}
+async function enableNotifications(){
+ if(!('serviceWorker' in navigator)||!('PushManager' in window))
+  return alert('Push not supported. On iPhone, install DRAMA254 to home screen first.');
+ if(VAPID_PUBLIC.includes('PASTE'))return alert('VAPID public key not set in index.html yet.');
+ let p=await Notification.requestPermission();if(p!='granted')return alert('Permission denied.');
+ let reg=await navigator.serviceWorker.ready;
+ let sub=await reg.pushManager.getSubscription();
+ if(!sub)sub=await reg.pushManager.subscribe({userVisibleOnly:true,applicationServerKey:urlB64ToUint8(VAPID_PUBLIC)});
+ let j=sub.toJSON();
+ let r=await sb.from('push_subscriptions').upsert({user_id:user.id,endpoint:j.endpoint,p256dh:j.keys.p256dh,auth:j.keys.auth},{onConflict:'endpoint'});
+ if(r.error)return alert(r.error.message);
+ reg.showNotification('DRAMA254',{body:'Push on. New episodes will alert you.',icon:'logo.png'});
+ alert('Push notifications enabled.');}
+async function sendPush(){
+ let title=$('pushTitle').value||'DRAMA254';
+ let body=$('pushBody').value||'New episode is out. Watch now.';
+ let r=await sb.functions.invoke('send-push',{body:{title,body,url:'./'}});
+ if(r.error)return alert('Push failed: '+r.error.message);
+ alert('Push sent to '+r.data.sent+' phones. Failed: '+r.data.failed);}
 async function track(event,dramaId,ep){if(!user)return;await sb.from('events').insert({user_id:user.id,event,drama_id:dramaId||null,ep_number:ep||null});}
 function saveProgress(title,ep,seconds){let p=JSON.parse(localStorage.d254progress||'{}');p[title]={ep,seconds:Math.floor(seconds||0),at:Date.now()};localStorage.d254progress=JSON.stringify(p);}
 function renderRecommendations(){let h=JSON.parse(localStorage.d254history||'[]');
@@ -231,6 +255,23 @@ let ev=(await sb.from('events').select('*').order('created_at',{ascending:false}
 let plays=ev.filter(e=>e.event=='play').length,locks=ev.filter(e=>e.event=='lock').length,byEp={};
 ev.filter(e=>e.event=='play').forEach(e=>byEp[e.ep_number]=(byEp[e.ep_number]||0)+1);
 $('analyticsBox').innerHTML='<div class="stats"><div class="stat">Plays<b>'+plays+'</b></div><div class="stat">Locked Hits<b>'+locks+'</b></div></div><p>Plays by episode: '+(Object.keys(byEp).sort((a,b)=>a-b).map(k=>'Ep'+k+': '+byEp[k]).join(' · ')||'No data yet')+'</p>';}
+async function loadBusiness(){
+ releases=(await sb.from('releases').select('*').order('release_date')).data||[];
+ $('releaseBox').innerHTML=releases.filter(r=>r.status!='Released').slice(0,7).map(r=>'<div class="card"><span class="badge">'+esc(r.category)+'</span><h3>'+esc(r.title)+'</h3><small>'+r.release_date+' · '+r.status+'</small></div>').join('')||'<div class="card">New releases announced soon.</div>';
+ if(isAdmin()){
+  earnings=(await sb.from('creator_earnings').select('*').order('created_at',{ascending:false})).data||[];
+  $('adminReleases').innerHTML=releases.map(r=>'<p>'+r.release_date+' · '+esc(r.title)+' · '+r.status+' <button onclick="releaseDone('+r.id+')">Released</button></p>').join('');
+  $('earningsBox').innerHTML=earnings.map(e=>'<div class="card"><b>'+esc(e.creator_name)+'</b><p>KSh '+e.amount+' · '+esc(e.phone)+' · '+e.status+'</p><button class="btn green" onclick="payEarning('+e.id+')">Mark Paid</button></div>').join('')||'<p>No creator earnings yet.</p>';
+  let ev=(await sb.from('events').select('*').limit(2000)).data||[];
+  let plays=ev.filter(e=>e.event=='play').length,locks=ev.filter(e=>e.event=='lock').length;
+  let paid=unlocks.filter(u=>u.status=='PAID ✅'&&!u.mpesa_code.startsWith('COIN')).length;
+  let revenue=unlocks.filter(u=>u.status=='PAID ✅').reduce((a,u)=>a+(+u.amount||0),0);
+  $('funnelBox').innerHTML='<div class="stats"><div class="stat">Plays<b>'+plays+'</b></div><div class="stat">Locked Hits<b>'+locks+'</b></div><div class="stat">Payments<b>'+paid+'</b></div><div class="stat">Revenue<b>KSh '+revenue+'</b></div></div><p>Lock to payment: '+(locks?Math.round(paid/locks*100):0)+'%<br>Target: above 5%. Below 2% means hook, price, or episode 5 cliffhanger is weak.</p>';
+ }}
+async function addRelease(){let r=await sb.from('releases').insert({title:$('relTitle').value,release_date:$('relDate').value,category:$('relCat').value});
+if(r.error)return alert(r.error.message);alert('Release scheduled.');loadBusiness();}
+async function releaseDone(id){await sb.from('releases').update({status:'Released'}).eq('id',id);loadBusiness();}
+async function payEarning(id){await sb.from('creator_earnings').update({status:'Paid'}).eq('id',id);loadBusiness();}
 async function loadFactory(){
  stories=(await sb.from('stories').select('*').order('votes',{ascending:false})).data||[];
  subs=(await sb.from('submissions').select('*').order('created_at',{ascending:false})).data||[];
@@ -266,7 +307,8 @@ for(let ep=1;ep<=p.episodes;ep++)for(let s=1;s<=10;s++)rows.push({pilot_id:pid,e
 let r=await sb.from('scenes').insert(rows);if(r.error)return alert(r.error.message);
 await sb.from('pilots').update({status:'AI Scenes'}).eq('id',pid);alert(rows.length+' scenes created.');loadFactory();}
 async function submitCreator(){let r=await sb.from('submissions').insert({user_id:user.id,creator_name:$('crName').value,phone:$('crPhone').value,title:$('crTitle').value,category:$('crCat').value,link:$('crLink').value,pitch:$('crPitch').value,status:'Pending'});if(r.error)return alert(r.error.message);alert('Submitted for review.');loadFactory();}
-async function approveSub(id){await sb.from('submissions').update({status:'Approved'}).eq('id',id);loadFactory();}
+async function approveSub(id){let s=subs.find(x=>x.id==id);await sb.from('submissions').update({status:'Approved'}).eq('id',id);
+if(s)await sb.from('creator_earnings').insert({submission_id:id,creator_name:s.creator_name,phone:s.phone,amount:200});loadFactory();loadBusiness();}
 async function rejectSub(id){await sb.from('submissions').update({status:'Rejected'}).eq('id',id);loadFactory();}
 async function dailyCheckin(){let r=await sb.rpc('daily_checkin');if(r.error)return alert(r.error.message);profile.coins=r.data;showCoins();alert('Daily coins claimed. Balance: '+r.data);}
 async function shareCoins(){window.open('https://wa.me/?text='+encodeURIComponent('Watch DRAMA254 short dramas. Episodes 1 to 5 free: '+location.origin+location.pathname+'?ref='+user.id),'_blank');
@@ -347,13 +389,15 @@ async function startApp(){$('authBox').style.display='none';$('app').style.displ
 $('who').innerText='Welcome back, '+profile.name+(isAdmin()?' · Admin':'');
 $('profileInfo').innerText=profile.name+'\n'+profile.email+'\nCoins: '+coins();
 if(isAdmin())$('adminBtn').style.display='block';await loadData();startRealtime();
+let ref=new URLSearchParams(location.search).get('ref');
+if(ref){await sb.rpc('claim_referral',{p_ref:ref});await loadProfile();showCoins();}
 let did=new URLSearchParams(location.search).get('drama');
 if(did&&dramas.find(d=>d.id==did))openDrama(+did);else if(isAdmin())show('adminPage');}
 async function loadData(){dramas=(await sb.from('dramas').select('*').order('created_at',{ascending:false})).data||[];
 episodes=(await sb.from('episodes').select('*').order('ep_number')).data||[];
 unlocks=(await sb.from('unlocks').select('*').order('created_at',{ascending:false})).data||[];
 $('epDrama').innerHTML=dramas.map(d=>'<option value="'+d.id+'">'+esc(d.title)+'</option>').join('');
-render();renderMyPayments();loadActivity();await loadShow();await loadFactory();renderRecommendations();loadAnalytics();if(isAdmin())renderAdmin();}
+render();renderMyPayments();loadActivity();await loadShow();await loadFactory();renderRecommendations();loadAnalytics();loadBusiness();if(isAdmin())renderAdmin();}
 function render(){renderChinese();renderContinue();let q=($('q').value||'').toLowerCase();
 let list=dramas.filter(d=>(['All','For You','Drama'].includes(cat)||d.category==cat)&&d.title.toLowerCase().includes(q));
 if(dramas[0])$('hero').innerHTML='<div class="hero"><img src="'+esc(dramas[0].poster)+'"><div><span class="badge">Trending Now</span><h2>'+esc(dramas[0].title)+'</h2><p>'+esc(dramas[0].description)+'</p><button class="btn" onclick="openDrama('+dramas[0].id+')">Watch Episodes 1–5 Free</button></div></div>';
@@ -368,9 +412,11 @@ if(!e.is_free&&!isUnlocked(curDrama.id)&&!epCoinUnlocked(curDrama.id,n)){track('
 $('payTitle').innerText='Unlock Episode '+n;$('payInfo').innerText='Your coin balance: '+coins();$('senderName').value=profile.name;$('payModal').style.display='block';return;}
 let id=ytId(e.video_url);
 if(id){curShow=[curDrama.title+' Ep'+n,id,'https://youtube.com/watch?v='+id];playEmbed();}
-else if(/\.(mp4|webm|mov)(\?|$)/i.test(e.video_url)){
+else if(/\.(mp4|webm|mov|m3u8)(\?|$)/i.test(e.video_url)){
 curShow=[curDrama.title+' Ep'+n,'',''];$('playerTitle').innerText=curShow[0];
-$('showFrame').style.display='none';let v=$('directVideo');v.style.display='block';v.src=e.video_url;
+$('showFrame').style.display='none';let v=$('directVideo');v.style.display='block';
+if(e.video_url.includes('.m3u8')&&window.Hls&&Hls.isSupported()){let hls=new Hls();hls.loadSource(e.video_url);hls.attachMedia(v);}
+else v.src=e.video_url;
 let p=(JSON.parse(localStorage.d254progress||'{}')[curShow[0]]||{}).seconds||0;
 v.onloadedmetadata=()=>{if(p>5&&p<v.duration-5)v.currentTime=p;};
 v.ontimeupdate=()=>saveProgress(curShow[0],n,v.currentTime);
@@ -400,6 +446,7 @@ function startRealtime(){sb.channel('live')
 .on('postgres_changes',{event:'*',schema:'public',table:'stories'},loadFactory)
 .on('postgres_changes',{event:'*',schema:'public',table:'pilots'},loadFactory)
 .on('postgres_changes',{event:'*',schema:'public',table:'submissions'},loadFactory)
+.on('postgres_changes',{event:'*',schema:'public',table:'releases'},loadBusiness)
 .on('postgres_changes',{event:'*',schema:'public',table:'dramas'},loadData).subscribe();}
 async function logout(){await sb.auth.signOut();location.reload();}
 loadActivity();
