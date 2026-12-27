@@ -1,164 +1,227 @@
-<!DOCTYPE html><html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>DRAMA254 Factory</title><script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>DRAMA254 | Vertical Short Dramas</title>
+<meta name="description" content="Kenya's home of vertical short dramas. Comedy, romance, billionaire and revenge stories. Episodes 1 to 5 free.">
+<meta name="theme-color" content="#050505">
+<link rel="icon" href="data:image/svg+xml,[STRIPPED]">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <style>
-body{font-family:Arial;background:#000;color:#fff;margin:0;padding-bottom:68px}
-header{padding:12px;position:sticky;top:0;background:#000;z-index:9;border-bottom:1px solid #222}
-.logo{font-size:22px;font-weight:900}.logo span{color:#e50914}.coin{float:right;background:#f59e0b;color:#000;padding:6px 12px;border-radius:20px;font-weight:900}
-.ticker{background:#e50914;padding:7px;font-weight:bold;overflow:hidden;white-space:nowrap}.ticker div{display:inline-block;animation:s 14s linear infinite}@keyframes s{from{transform:translateX(100%)}to{transform:translateX(-100%)}}
-.tabs{display:flex;overflow-x:auto;background:#111}.tabs button{background:none;color:#fff;border:0;padding:12px 16px;font-weight:bold;white-space:nowrap}.tabs button.active{color:#e50914;border-bottom:3px solid #e50914}
+:root{--red:#e50914;--bg:#050505;--card:#141414;--line:rgba(255,255,255,.09);--muted:#a3a3a3;--gold:#f5b301}
+*{box-sizing:border-box;font-family:'Inter',system-ui,Arial,sans-serif;-webkit-tap-highlight-color:transparent}
+body{margin:0;padding-bottom:76px;color:#fff;font-size:15px;line-height:1.55;
+background:radial-gradient(900px 500px at 50% -120px,rgba(229,9,20,.24),transparent 60%),var(--bg)}
+h2{font-size:24px;line-height:1.2;font-weight:800;letter-spacing:-.4px;margin:8px 0}
+h3{font-size:18px;line-height:1.3;font-weight:800;letter-spacing:-.2px;margin:18px 14px 6px}
+.card h3{margin:8px 0}p{color:#e5e5e5;line-height:1.6}small{font-size:12px;color:var(--muted);line-height:1.45}
+header{padding:15px 18px;position:sticky;top:0;z-index:9;background:rgba(5,5,5,.9);backdrop-filter:blur(14px);border-bottom:1px solid var(--line)}
+.logo{font-family:'Bebas Neue',sans-serif;font-size:40px;letter-spacing:1.6px;line-height:.95;text-shadow:0 4px 24px rgba(229,9,20,.35)}
+.logo span{color:var(--red);font-family:'Bebas Neue',sans-serif}
+.tagline{font-size:9px;font-weight:700;letter-spacing:3.2px;color:var(--muted);text-transform:uppercase;margin-top:3px}
+.coin{float:right;background:linear-gradient(180deg,#ffc61a,#f59e0b);color:#000;padding:7px 13px;border-radius:999px;font-size:14px;font-weight:800;box-shadow:0 6px 20px rgba(245,179,1,.3);cursor:pointer}
+.ticker{background:var(--red);padding:8px;font-size:13px;font-weight:700;letter-spacing:.3px;overflow:hidden;white-space:nowrap}
+.ticker div{display:inline-block;animation:s 16s linear infinite}@keyframes s{from{transform:translateX(100%)}to{transform:translateX(-100%)}}
+.tabs{display:flex;overflow-x:auto;gap:6px;padding:8px 10px;scrollbar-width:none}
+.tabs button{background:#171717;color:#d4d4d4;border:1px solid #262626;border-radius:999px;padding:9px 15px;font-size:13px;font-weight:600;white-space:nowrap;cursor:pointer}
+.tabs button.active{background:#fff;color:#000;border-color:#fff}
 .grid{display:grid;grid-template-columns:1fr 1fr 1fr;gap:10px;padding:12px}
-.poster{border-radius:10px;overflow:hidden;background:#1a1a1a}.poster img{width:100%;height:170px;object-fit:cover}.poster div{padding:7px;font-size:13px}
-.card{background:#1a1a1a;margin:12px;border-radius:12px;padding:14px}.badge{background:#e50914;padding:3px 8px;border-radius:5px;font-size:11px;font-weight:bold}
-.btn{background:#e50914;color:#fff;border:0;padding:13px;width:100%;border-radius:25px;font-weight:bold;margin-top:8px}
-.btn2{background:#333}.green{background:#16a34a}.del{background:#900}.purple{background:#7c3aed}.gold{background:#f59e0b;color:#000}.cyan{background:#00e5ff;color:#000}
-input,select,textarea{width:100%;padding:12px;margin:6px 0;border-radius:8px;border:0;box-sizing:border-box}
-.bottom{position:fixed;bottom:0;left:0;right:0;background:#000;display:flex;border-top:1px solid #222;z-index:9}
-.bottom button{flex:1;background:none;color:#fff;border:0;padding:9px 2px;font-size:12px}.bottom button.active{color:#e50914}
-.page{display:none}.page.active{display:block}.hero{position:relative}.hero img{width:100%;height:380px;object-fit:cover}
-.hero div{position:absolute;bottom:0;left:0;right:0;padding:16px;background:linear-gradient(transparent,#000)}
-.epgrid{display:grid;grid-template-columns:repeat(5,1fr);gap:8px}.epgrid button{padding:12px;border:0;border-radius:8px;background:#444;color:#fff;font-weight:bold}
-.epgrid button.free{background:#16a34a}.rank{display:flex;overflow-x:auto;gap:10px;padding:0 12px}.rank .poster{min-width:120px}
-.stats{display:grid;grid-template-columns:1fr 1fr;gap:10px}.stat{background:#222;border-radius:12px;padding:14px;text-align:center}.stat b{font-size:24px;color:#f59e0b}
-.pack{display:grid;grid-template-columns:1fr 1fr;gap:10px}.pack button{background:#222;color:#fff;border:2px solid #f59e0b;border-radius:12px;padding:14px;font-weight:bold}
+.poster{border-radius:16px;overflow:hidden;background:#1a1a1a;border:1px solid var(--line);cursor:pointer;transition:.2s}
+.poster:active{transform:scale(.97)}.poster img{width:100%;height:178px;object-fit:cover;display:block}
+.poster div{padding:10px;font-size:13px;line-height:1.35;font-weight:600}
+.card{background:linear-gradient(180deg,#171717,#101010);border:1px solid var(--line);margin:12px;border-radius:20px;padding:18px;box-shadow:0 10px 28px rgba(0,0,0,.32)}
+.badge{background:rgba(229,9,20,.16);color:#ff4d57;border:1px solid rgba(229,9,20,.45);padding:4px 8px;border-radius:999px;font-size:10px;font-weight:800;letter-spacing:.8px;text-transform:uppercase}
+.btn{background:linear-gradient(180deg,#f6121d,#c40812);color:#fff;border:0;padding:15px;width:100%;border-radius:14px;font-size:15px;font-weight:700;margin-top:9px;cursor:pointer;box-shadow:0 10px 24px rgba(229,9,20,.26)}
+.btn:active{transform:scale(.98)}.btn2{background:#262626;box-shadow:none}.green{background:linear-gradient(180deg,#22c55e,#15803d);box-shadow:none}
+.del{background:#991b1b;box-shadow:none}.purple{background:#6d28d9;box-shadow:none}
+.gold{background:linear-gradient(180deg,#ffc61a,#f59e0b);color:#000;box-shadow:0 10px 24px rgba(245,179,1,.2)}
+.cyan{background:#e5e5e5;color:#000;box-shadow:none}
+input,select,textarea{width:100%;padding:14px;margin:6px 0;border-radius:14px;border:1px solid #333;background:#191919;color:#fff;font-size:15px;line-height:1.4;outline:none}
+input::placeholder,textarea::placeholder{color:#8a8a8a;font-size:14px}
+input:focus,select:focus,textarea:focus{border-color:var(--red);box-shadow:0 0 0 2px rgba(229,9,20,.35)}
+.bottom{position:fixed;bottom:0;left:0;right:0;z-index:9;display:flex;padding:6px 8px calc(6px + env(safe-area-inset-bottom));
+background:rgba(10,10,10,.94);backdrop-filter:blur(16px);border-top:1px solid var(--line)}
+.bottom button{flex:1;background:none;color:#a3a3a3;border:0;border-radius:14px;padding:8px 2px;font-size:11px;font-weight:700;line-height:1.35;cursor:pointer}
+.bottom button.active{background:#1f1f1f;color:#fff}
+.page{display:none}.page.active{display:block}
+.hero{position:relative}.hero img{width:100%;height:430px;object-fit:cover;display:block}
+.hero div{position:absolute;bottom:0;left:0;right:0;padding:22px 18px;background:linear-gradient(transparent,rgba(0,0,0,.97))}
+.hero h2{font-family:'Bebas Neue',sans-serif;font-size:52px;font-weight:400;letter-spacing:1.2px;line-height:.95}
+.hero p{font-size:14px}.hero .btn{max-width:340px}
+.epgrid{display:grid;grid-template-columns:repeat(5,1fr);gap:8px}
+.epgrid button{padding:13px 4px;border:0;border-radius:12px;background:#333;color:#fff;font-size:14px;font-weight:800;cursor:pointer}
+.epgrid button.free{background:#16a34a}
+.rank{display:flex;overflow-x:auto;gap:10px;padding:0 12px;scrollbar-width:none}.rank .poster{min-width:122px}
+.stats{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.stat{background:#171717;border:1px solid var(--line);border-radius:18px;padding:15px;text-align:center;font-size:13px;font-weight:600;color:var(--muted)}
+.stat b{display:block;font-size:26px;color:var(--gold);font-weight:900}
+.pack{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.pack button{background:#171717;color:#fff;border:1.5px solid var(--gold);border-radius:18px;padding:15px;font-size:16px;font-weight:800;line-height:1.45;cursor:pointer}
+#playerTitle{font-size:16px;font-weight:800;text-shadow:0 2px 8px #000}
+#payModal h3{color:#000;margin:8px 0}#payModal p{color:#333;font-size:14px}
+#activityList,#activityListPublic{font-size:14px;line-height:2}
+::-webkit-scrollbar{display:none}
+@media(max-width:380px){.grid{grid-template-columns:1fr 1fr}.poster img{height:195px}.hero h2{font-size:44px}}
 </style></head><body>
-<div id="authBox"><header><div class="logo">DRAMA<span>254</span></div></header>
-<div class="ticker"><div>🔴 Comedy • Romance • Billionaire • Revenge • Ep1-5 FREE • Daily Coins •</div></div>
-<div class="card"><h3 id="authTitle">Login</h3><input id="fullName" placeholder="Full name" style="display:none">
-<input id="phoneInput" placeholder="Phone" style="display:none"><input id="emailInput" placeholder="Email">
-<input id="passInput" type="password" placeholder="Password"><button class="btn" onclick="doAuth()">▶ WATCH NOW</button>
-<button class="btn btn2" onclick="toggleAuth()">Switch Login / Sign Up</button></div>
-<div class="card"><h3>🔴 LATEST</h3><div id="activityListPublic"></div></div></div>
+
+<div id="authBox">
+<div style="text-align:center;padding:34px 16px 4px">
+<div class="logo" style="font-size:64px">DRAMA<span>254</span></div>
+<div class="tagline">Vertical Short Dramas</div>
+<p style="color:#a3a3a3;font-size:14px">Kenya's home of comedy, romance,<br>billionaire and revenge short dramas.</p></div>
+<div class="ticker"><div>Comedy &nbsp;•&nbsp; Romance &nbsp;•&nbsp; Billionaire &nbsp;•&nbsp; Revenge &nbsp;•&nbsp; Episodes 1 to 5 Free &nbsp;•&nbsp; Daily Coins</div></div>
+<div class="card"><h3 id="authTitle">Welcome back</h3>
+<input id="fullName" placeholder="Full name" style="display:none">
+<input id="phoneInput" placeholder="Phone number" style="display:none">
+<input id="emailInput" type="email" placeholder="Email address">
+<input id="passInput" type="password" placeholder="Password">
+<button class="btn" onclick="doAuth()">Continue</button>
+<button class="btn btn2" id="authSwitch" onclick="toggleAuth()">Create account</button></div>
+<div class="card"><h3>Latest Updates</h3><div id="activityListPublic"></div></div></div>
 
 <div id="app" style="display:none">
-<header><div class="logo">DRAMA<span>254</span><span class="coin" onclick="show('vip');renderMyPayments()">🪙 <span id="coinBal">0</span></span></div></header>
+<header><div class="logo">DRAMA<span>254</span>
+<span class="coin" onclick="show('vip');renderMyPayments()">🪙 <span id="coinBal">0</span></span>
+<div class="tagline">Vertical Short Dramas</div></div></header>
 <div class="tabs" id="catTabs"></div>
 
 <div id="home" class="page active"><div id="hero"></div>
-<div class="card"><input id="q" placeholder="🔍 Search all dramas..." oninput="render()"><b id="who"></b>
-<button class="btn gold" onclick="dailyCheckin()">🎁 DAILY +5 COINS</button></div>
+<div class="card"><input id="q" placeholder="Search dramas" oninput="render()"><b id="who"></b>
+<button class="btn gold" onclick="dailyCheckin()">Claim Daily Coins</button></div>
 <div id="continueBox"></div>
-<h3 style="margin:12px">🗳️ Vote Next Drama We Produce</h3><div id="storyBank"></div>
-<h3 style="margin:12px">🏆 Top 10</h3><div class="rank" id="rankGrid"></div>
-<h3 style="margin:12px">🇰🇪 Kenyan Comedy & Drama</h3><div class="grid" id="kenyanGrid"></div>
-<h3 style="margin:12px">🔥 Originals Ep1-5 FREE</h3><div class="grid" id="dramaGrid"></div>
-<h3 style="margin:12px">🇨🇳 Chinese</h3><div class="grid" id="showcaseGrid"></div>
-<h3 style="margin:12px">🌍 World</h3><div class="grid" id="worldGrid"></div>
-<div class="card"><h3>🔴 LATEST</h3><div id="activityList"></div></div></div>
+<h3>Vote for the Next Original</h3><div id="storyBank"></div>
+<h3>Top 10 This Week</h3><div class="rank" id="rankGrid"></div>
+<h3>Kenyan Originals</h3><div class="grid" id="kenyanGrid"></div>
+<h3>DRAMA254 Originals</h3><div class="grid" id="dramaGrid"></div>
+<h3>Chinese Short Dramas</h3><div class="grid" id="showcaseGrid"></div>
+<h3>International</h3><div class="grid" id="worldGrid"></div>
+<div class="card"><h3>Latest Updates</h3><div id="activityList"></div></div></div>
 
 <div id="shorts" class="page"><div id="shortsList"></div></div>
-<div id="foryou" class="page"><div class="card"><h3>▶ For You</h3><div id="foryouList"></div></div></div>
+<div id="foryou" class="page"><div class="card"><h3>For You</h3><div id="foryouList"></div></div></div>
 
-<div id="creator" class="page"><div class="card"><h2>🎬 Creator Center</h2>
-<p>Submit any drama/comedy. Approved creators earn revenue share.</p>
-<input id="crName" placeholder="Creator name"><input id="crPhone" placeholder="Phone">
-<input id="crTitle" placeholder="Title Ep1">
+<div id="creator" class="page"><div class="card"><h2>Creator Studio</h2>
+<p>Submit comedy or drama. Approved creators earn a revenue share.</p>
+<input id="crName" placeholder="Creator name"><input id="crPhone" placeholder="Phone number">
+<input id="crTitle" placeholder="Series title, Episode 1">
 <select id="crCat"><option>Comedy</option><option>Romance</option><option>Billionaire</option><option>Revenge</option><option>Family</option><option>Crime</option><option>Kenyan</option><option>Drama</option></select>
-<input id="crLink" placeholder="TikTok/YouTube link"><textarea id="crPitch" placeholder="3-second hook"></textarea>
-<button class="btn cyan" onclick="submitCreator()">🚀 SUBMIT</button><div id="mySubs"></div></div>
-<div class="card"><h3>🏆 Challenge of Week</h3><p>#DRAMA254Challenge best skit wins KSh1,000 + VIP</p>
-<button class="btn gold" onclick="shareCoins()">↗ Share +5 Coins</button></div></div>
+<input id="crLink" placeholder="TikTok or YouTube link"><textarea id="crPitch" placeholder="Your 3-second hook"></textarea>
+<button class="btn cyan" onclick="submitCreator()">Submit for Review</button><div id="mySubs"></div></div>
+<div class="card"><h3>Creator Challenge</h3><p>Best #DRAMA254Challenge skit wins KSh 1,000 and VIP.</p>
+<button class="btn gold" onclick="shareCoins()">Share and Earn Coins</button></div></div>
 
-<div id="vip" class="page"><div class="card"><h2>🪙 Coins <span id="coinBal2">0</span></h2>
-<button class="btn gold" onclick="dailyCheckin()">🎁 Daily +5</button>
-<button class="btn btn2" onclick="shareCoins()">↗ Share +5</button>
-<button class="btn btn2" onclick="copyReferral()">👥 Invite</button><p id="refLink" style="word-break:break-all;font-size:12px"></p></div>
-<div class="card"><h3>BUY COINS</h3><div class="pack">
-<button onclick="pickPack('COINS 20',20)">20<br>KSh20</button><button onclick="pickPack('COINS 60',50)">60 ⭐<br>KSh50</button>
-<button onclick="pickPack('COINS 140',100)">140<br>KSh100</button><button onclick="pickPack('COINS 320',200)">320 👑<br>KSh200</button></div></div>
-<div class="card"><h2>👑 VIP</h2><p id="vipStatus"></p><p>Weekly KSh99 • Monthly KSh299 • Premium KSh599</p></div>
-<div class="card" style="border:2px solid #16a34a"><h3>📲 M-PESA CODE</h3><p>Pochi <b>0742285537</b></p>
-<select id="vipPlan"><option value="COINS 60|50">60 Coins KSh50</option><option value="COINS 20|20">20 Coins KSh20</option>
-<option value="COINS 140|100">140 Coins KSh100</option><option value="COINS 320|200">320 Coins KSh200</option>
-<option value="VIP WEEKLY|99">VIP Weekly KSh99</option><option value="VIP STANDARD|299">VIP Monthly KSh299</option>
-<option value="VIP PREMIUM|599">VIP Premium KSh599</option></select>
-<input id="vipName" placeholder="Sender name"><input id="vipCode" placeholder="Code" style="text-transform:uppercase">
-<button class="btn green" onclick="submitVip()">✅ SUBMIT</button><div id="myPayments"></div></div></div>
+<div id="vip" class="page"><div class="card"><h2>Coins: <span id="coinBal2">0</span></h2>
+<button class="btn gold" onclick="dailyCheckin()">Claim Daily Coins</button>
+<button class="btn btn2" onclick="shareCoins()">Share and Earn Coins</button>
+<button class="btn btn2" onclick="copyReferral()">Invite Friends</button>
+<p id="refLink" style="word-break:break-all;font-size:12px;color:#a3a3a3"></p></div>
+<div class="card"><h3>Coin Packages</h3><div class="pack">
+<button onclick="pickPack('COINS 20',20)">20 Coins<br>KSh 20</button>
+<button onclick="pickPack('COINS 60',50)">60 Coins<br>KSh 50</button>
+<button onclick="pickPack('COINS 140',100)">140 Coins<br>KSh 100</button>
+<button onclick="pickPack('COINS 320',200)">320 Coins<br>KSh 200</button></div></div>
+<div class="card"><h2>VIP Membership</h2><p id="vipStatus"></p>
+<p>Weekly KSh 99 &nbsp;•&nbsp; Monthly KSh 299 &nbsp;•&nbsp; Premium KSh 599</p></div>
+<div class="card" style="border-color:rgba(34,197,94,.5)"><h3>Pay with M-Pesa</h3>
+<p>Send to Pochi: <b>0742 285 537</b></p>
+<select id="vipPlan"><option value="COINS 60|50">60 Coins — KSh 50</option>
+<option value="COINS 20|20">20 Coins — KSh 20</option>
+<option value="COINS 140|100">140 Coins — KSh 100</option>
+<option value="COINS 320|200">320 Coins — KSh 200</option>
+<option value="VIP WEEKLY|99">VIP Weekly — KSh 99</option>
+<option value="VIP STANDARD|299">VIP Monthly — KSh 299</option>
+<option value="VIP PREMIUM|599">VIP Premium — KSh 599</option></select>
+<input id="vipName" placeholder="Sender name">
+<input id="vipCode" placeholder="M-Pesa code" style="text-transform:uppercase">
+<button class="btn green" onclick="submitVip()">Submit Payment</button><div id="myPayments"></div></div></div>
 
-<div id="mylist" class="page"><div class="card"><h3>❤️ My List</h3><div id="unlockList"></div></div></div>
-<div id="wallet" class="page"><div class="card"><h3>👤 Me</h3><p id="profileInfo"></p>
-<button class="btn gold" id="adminBtn" style="display:none" onclick="show('adminPage');renderAdmin()">👑 ADMIN FACTORY</button>
-<button class="btn cyan" onclick="show('creator');loadFactory()">🎬 Creator</button>
-<button class="btn gold" onclick="show('vip');renderMyPayments()">🪙 Coins/VIP</button>
-<button class="btn btn2" onclick="show('mylist');renderMy()">▶ History</button>
+<div id="mylist" class="page"><div class="card"><h3>My List</h3><div id="unlockList"></div></div></div>
+<div id="wallet" class="page"><div class="card"><h3>Profile</h3><p id="profileInfo" style="white-space:pre-line"></p>
+<button class="btn gold" id="adminBtn" style="display:none" onclick="show('adminPage');renderAdmin()">Admin Studio</button>
+<button class="btn cyan" onclick="show('creator');loadFactory()">Creator Studio</button>
+<button class="btn gold" onclick="show('vip');renderMyPayments()">Coins and VIP</button>
+<button class="btn btn2" onclick="show('mylist');renderMy()">Watch History</button>
 <select id="setLang"><option>English</option><option>Swahili</option></select>
-<select id="setSub"><option>English</option><option>Swahili</option><option>Off</option></select>
-<button class="btn btn2" onclick="logout()">Logout</button></div></div>
+<select id="setSub"><option>English subtitles</option><option>Swahili subtitles</option><option>Subtitles off</option></select>
+<button class="btn btn2" onclick="logout()">Log Out</button></div></div>
 
 <div id="adminPage" class="page">
-<div class="card"><h2>🏭 ADMIN FACTORY 🔒</h2><div class="stats" id="adminStats"></div>
-<button class="btn btn2" onclick="loadData()">🔄 Refresh</button></div>
-<div class="card"><h3>💰 PAYMENTS</h3><div id="adminPayments"></div><h3>✅ APPROVED</h3><div id="adminApproved"></div></div>
-
-<div class="card"><h3>🧪 STORY BANK / HOOK TEST</h3>
+<div class="card"><h2>Admin Studio</h2><div class="stats" id="adminStats"></div>
+<button class="btn btn2" onclick="loadData()">Refresh Data</button></div>
+<div class="card"><h3>Pending Payments</h3><div id="adminPayments"></div>
+<h3>Approved Payments</h3><div id="adminApproved"></div></div>
+<div class="card"><h3>Story Bank and Hook Testing</h3>
 <input id="stTitle" placeholder="Story title"><input id="stHook" placeholder="3-second hook">
 <select id="stCat"><option>Comedy</option><option>Romance</option><option>Billionaire</option><option>Revenge</option><option>Family</option><option>Crime</option><option>Kenyan</option><option>Chinese</option><option>World</option><option>Drama</option></select>
-<button class="btn cyan" onclick="addStory()">➕ ADD STORY</button><div id="adminStories"></div></div>
-
-<div class="card"><h3>🏭 PILOT FACTORY - ALL GENRES</h3>
+<button class="btn cyan" onclick="addStory()">Add Story</button><div id="adminStories"></div></div>
+<div class="card"><h3>Production Factory</h3>
 <input id="pTitle" placeholder="Pilot title"><input id="pHook" placeholder="Hook">
 <select id="pCat"><option>Comedy</option><option>Romance</option><option>Billionaire</option><option>Revenge</option><option>Family</option><option>Crime</option><option>Kenyan</option><option>Chinese</option><option>World</option><option>Drama</option></select>
 <input id="pEps" type="number" value="10">
-<button class="btn cyan" onclick="addPilot()">➕ CREATE PILOT</button><div id="pilotList"></div></div>
-
-<div class="card"><h3>👤 CHARACTER PROFILE</h3><select id="chPilot"></select>
-<input id="chName" placeholder="Name"><input id="chRole" placeholder="Hero/Villain/Mama">
-<input id="chPhoto" placeholder="Reference photo URL"><input id="chClothes" placeholder="Clothes">
-<input id="chVoice" placeholder="Voice"><input id="chPerson" placeholder="Personality">
-<button class="btn gold" onclick="addCharacter()">➕ CHARACTER</button><div id="charList"></div></div>
-
-<div class="card"><h3>🎬 SCENE BOARD / AI PROMPTS</h3><select id="scPilot"></select>
+<button class="btn cyan" onclick="addPilot()">Create Pilot</button><div id="pilotList"></div></div>
+<div class="card"><h3>Character Profiles</h3><select id="chPilot"></select>
+<input id="chName" placeholder="Character name"><input id="chRole" placeholder="Role: Hero, Villain, Mother">
+<input id="chPhoto" placeholder="Reference photo URL"><input id="chClothes" placeholder="Signature outfit">
+<input id="chVoice" placeholder="Voice description"><input id="chPerson" placeholder="Personality">
+<button class="btn gold" onclick="addCharacter()">Add Character</button><div id="charList"></div></div>
+<div class="card"><h3>Scene Board and AI Prompts</h3><select id="scPilot"></select>
 <input id="scEp" type="number" value="1"><input id="scNum" type="number" value="1">
 <textarea id="scDialogue" placeholder="Dialogue"></textarea>
-<textarea id="scPrompt" placeholder="AI prompt vertical 9:16..."></textarea>
-<input id="scVideo" placeholder="Video link">
+<textarea id="scPrompt" placeholder="AI prompt, vertical 9:16"></textarea>
+<input id="scVideo" placeholder="Generated video link">
 <select id="scStatus"><option>Pending</option><option>Generating</option><option>Done</option><option>Rejected</option></select>
-<button class="btn green" onclick="addScene()">➕ SCENE</button>
-<button class="btn cyan" onclick="autoScenes()">⚡ AUTO EP1-10 BOARD</button>
+<button class="btn green" onclick="addScene()">Add Scene</button>
+<button class="btn cyan" onclick="autoScenes()">Auto-Create Episode 1–10 Board</button>
 <div id="sceneList"></div></div>
-
-<div class="card"><h3>🎬 CREATOR SUBMISSIONS</h3><div id="adminSubs"></div></div>
-<div class="card"><h3>🇰🇪 KENYAN</h3><input id="keTitle" placeholder="Title Ep1"><input id="keLink" placeholder="YouTube link">
-<button class="btn green" onclick="addShow('kenyan')">➕ ADD</button><select id="keDrama"></select>
-<input id="keEpNum" type="number" value="2"><input id="keEpLink" placeholder="Episode link">
-<button class="btn green" onclick="addShowEp('kenyan')">➕ EPISODE</button></div>
-<div class="card"><h3>🌍 WORLD</h3><select id="worldCountry"><option>Philippines</option><option>Thailand</option><option>Nigeria</option><option>India</option><option>Korea</option><option>Other</option></select>
-<input id="worldTitle" placeholder="Title Ep1"><input id="worldLink" placeholder="YouTube link">
-<button class="btn purple" onclick="addShow('world')">➕ ADD</button><select id="worldDrama"></select>
+<div class="card"><h3>Creator Submissions</h3><div id="adminSubs"></div></div>
+<div class="card"><h3>Kenyan Content</h3><input id="keTitle" placeholder="Title, Episode 1">
+<input id="keLink" placeholder="YouTube link"><button class="btn green" onclick="addShow('kenyan')">Add Series</button>
+<select id="keDrama"></select><input id="keEpNum" type="number" value="2">
+<input id="keEpLink" placeholder="Episode link"><button class="btn green" onclick="addShowEp('kenyan')">Add Episode</button></div>
+<div class="card"><h3>International Content</h3>
+<select id="worldCountry"><option>Philippines</option><option>Thailand</option><option>Nigeria</option><option>India</option><option>Korea</option><option>Other</option></select>
+<input id="worldTitle" placeholder="Title, Episode 1"><input id="worldLink" placeholder="YouTube link">
+<button class="btn purple" onclick="addShow('world')">Add Series</button><select id="worldDrama"></select>
 <input id="worldEpNum" type="number" value="2"><input id="worldEpLink" placeholder="Episode link">
-<button class="btn purple" onclick="addShowEp('world')">➕ EPISODE</button></div>
-<div class="card"><h3>🎬 ORIGINAL</h3><input id="dTitle" placeholder="Title"><select id="dCat"></select>
-<input id="dPoster" placeholder="Poster URL"><textarea id="dDesc" placeholder="Description"></textarea>
-<button class="btn" onclick="addDrama()">➕ ADD 50 EP</button>
+<button class="btn purple" onclick="addShowEp('world')">Add Episode</button></div>
+<div class="card"><h3>Original Series</h3><input id="dTitle" placeholder="Series title"><select id="dCat"></select>
+<input id="dPoster" placeholder="Poster image URL"><textarea id="dDesc" placeholder="Series description"></textarea>
+<button class="btn" onclick="addDrama()">Add Series, 50 Episodes</button>
 <select id="editDrama" onchange="loadEdit()"></select><input id="eTitle"><input id="ePoster"><textarea id="eDesc"></textarea>
-<button class="btn gold" onclick="updateDrama()">💾 SAVE</button>
-<button class="btn del" onclick="deleteDrama(+document.getElementById('editDrama').value)">🗑️ DELETE</button></div>
-<div class="card"><h3>🎞️ EPISODES</h3><select id="epDrama"></select><input id="epNum" type="number" value="1">
-<input id="epVideo" placeholder="YouTube link"><button class="btn green" onclick="saveEpisode(true)">FREE</button>
-<button class="btn btn2" onclick="saveEpisode(false)">LOCKED</button>
-<button class="btn gold" onclick="addBulkLocked()">EP1-5 FREE</button></div>
-<div class="card"><h3>📢 ANNOUNCE</h3><input id="announceText"><button class="btn" onclick="announce()">POST</button></div>
-<div class="card"><h3>🗑️ SHOWCASE</h3><div id="deleteList"></div></div></div>
+<button class="btn gold" onclick="updateDrama()">Save Changes</button>
+<button class="btn del" onclick="deleteDrama(+document.getElementById('editDrama').value)">Delete Series</button></div>
+<div class="card"><h3>Episodes</h3><select id="epDrama"></select>
+<input id="epNum" type="number" value="1"><input id="epVideo" placeholder="YouTube link">
+<button class="btn green" onclick="saveEpisode(true)">Save as Free</button>
+<button class="btn btn2" onclick="saveEpisode(false)">Save as Locked</button>
+<button class="btn gold" onclick="addBulkLocked()">Set Episodes 1–5 Free</button></div>
+<div class="card"><h3>Announcement</h3><input id="announceText" placeholder="Announcement text">
+<button class="btn" onclick="announce()">Publish</button></div>
+<div class="card"><h3>Manage Showcase</h3><div id="deleteList"></div></div></div>
 
-<div class="bottom"><button class="active" onclick="show('home',this)">🏠<br>Home</button>
-<button onclick="show('shorts',this);renderShorts()">⚡<br>Shorts</button>
-<button onclick="show('creator',this);loadFactory()">🎬<br>Create</button>
-<button onclick="show('vip',this);renderMyPayments()">🪙<br>Coins</button>
-<button onclick="show('wallet',this)">👤<br>Me</button></div></div>
+<div class="bottom"><button class="active" onclick="show('home',this)">⌂<br>Home</button>
+<button onclick="show('shorts',this);renderShorts()">▶<br>Shorts</button>
+<button onclick="show('creator',this);loadFactory()">＋<br>Create</button>
+<button onclick="show('vip',this);renderMyPayments()">◉<br>Coins</button>
+<button onclick="show('wallet',this)">○<br>Profile</button></div></div>
 
-<div id="detail" style="display:none;position:fixed;inset:0;background:#000;z-index:50;overflow:auto">
-<button onclick="document.getElementById('detail').style.display='none'" style="position:fixed;top:12px;left:12px;z-index:2;background:#e50914;color:#fff;border:0;border-radius:50%;width:42px;height:42px">←</button><div id="detailBody"></div></div>
+<div id="detail" style="display:none;position:fixed;inset:0;background:#050505;z-index:50;overflow:auto">
+<button onclick="document.getElementById('detail').style.display='none'" style="position:fixed;top:14px;left:14px;z-index:2;background:rgba(0,0,0,.7);color:#fff;border:1px solid #444;border-radius:50%;width:42px;height:42px;font-size:18px">←</button>
+<div id="detailBody"></div></div>
 <div id="showPlayer" style="display:none;position:fixed;inset:0;background:#000;z-index:110">
-<button onclick="closeShow()" style="position:absolute;top:12px;left:12px;z-index:2;background:#e50914;color:#fff;border:0;border-radius:50%;width:42px;height:42px">←</button>
-<div id="playerTitle" style="position:absolute;top:16px;left:64px;right:12px;font-weight:bold;z-index:2"></div>
-<iframe id="showFrame" style="width:100%;height:calc(100% - 70px);border:0" allow="autoplay;encrypted-media;fullscreen" allowfullscreen></iframe>
-<button class="btn" style="position:absolute;left:12px;bottom:14px;width:calc(100% - 24px)" onclick="continueOfficial()">▶ CONTINUE</button></div>
-<div id="payModal" style="display:none;position:fixed;inset:0;background:rgba(0,0,0,.9);z-index:120;padding:18px">
-<div style="background:#fff;color:#000;border-radius:18px;padding:18px;max-width:480px;margin:50px auto">
-<h3 id="payTitle"></h3><p id="payInfo"></p><button class="btn gold" onclick="unlockWithCoins()">🪙 USE 10 COINS</button>
-<button class="btn" onclick="document.getElementById('payModal').style.display='none';show('vip')">BUY COINS/VIP</button>
-<hr><p>Full drama KSh10 Pochi <b>0742285537</b></p>
-<input id="senderName" style="border:1px solid #ccc"><input id="mpesaCode" placeholder="M-Pesa Code" style="border:1px solid #ccc;text-transform:uppercase">
-<button class="btn green" onclick="submitUnlock()">✅ SUBMIT</button>
+<button onclick="closeShow()" style="position:absolute;top:14px;left:14px;z-index:2;background:rgba(0,0,0,.7);color:#fff;border:1px solid #444;border-radius:50%;width:42px;height:42px;font-size:18px">←</button>
+<div id="playerTitle" style="position:absolute;top:22px;left:68px;right:14px;z-index:2"></div>
+<iframe id="showFrame" style="width:100%;height:calc(100% - 76px);border:0" allow="autoplay;encrypted-media;fullscreen" allowfullscreen></iframe>
+<button class="btn" style="position:absolute;left:14px;bottom:16px;width:calc(100% - 28px)" onclick="continueOfficial()">Continue Watching</button></div>
+<div id="payModal" style="display:none;position:fixed;inset:0;background:rgba(0,0,0,.92);z-index:120;padding:18px">
+<div style="background:#fff;color:#000;border-radius:22px;padding:22px;max-width:480px;margin:46px auto">
+<h3 id="payTitle"></h3><p id="payInfo"></p>
+<button class="btn gold" onclick="unlockWithCoins()">Unlock with 10 Coins</button>
+<button class="btn" onclick="document.getElementById('payModal').style.display='none';show('vip')">Buy Coins or VIP</button>
+<hr><p>Unlock full series for KSh 10. Pochi: <b>0742 285 537</b></p>
+<input id="senderName" placeholder="Sender name" style="background:#fff;color:#000;border:1px solid #ccc">
+<input id="mpesaCode" placeholder="M-Pesa code" style="background:#fff;color:#000;border:1px solid #ccc;text-transform:uppercase">
+<button class="btn green" onclick="submitUnlock()">Submit Payment</button>
 <button class="btn btn2" onclick="document.getElementById('payModal').style.display='none'">Cancel</button></div></div>
 
 <script>
@@ -176,79 +239,77 @@ function isAdmin(){return profile&&profile.role=='admin';}
 function validCode(c){return /^[A-Z0-9]{10}$/.test(c)&&/[A-Z]/.test(c)&&/[0-9]/.test(c);}
 function coins(){return profile?(profile.coins||0):0;}
 function showCoins(){$('coinBal').innerText=coins();$('coinBal2').innerText=coins();}
-
 async function loadFactory(){
  stories=(await sb.from('stories').select('*').order('votes',{ascending:false})).data||[];
  subs=(await sb.from('submissions').select('*').order('created_at',{ascending:false})).data||[];
  pilots=(await sb.from('pilots').select('*').order('created_at',{ascending:false})).data||[];
  characters=(await sb.from('characters').select('*')).data||[];
  scenes=(await sb.from('scenes').select('*').order('ep_number').order('scene_number')).data||[];
- $('storyBank').innerHTML=stories.map(s=>'<div class="card"><span class="badge">'+esc(s.category)+'</span> <b>'+esc(s.title)+'</b><br>'+esc(s.hook)+'<br>🗳️ '+s.votes+'<button class="btn cyan" onclick="voteStory('+s.id+')">VOTE</button></div>').join('')||'<div class="card">Admin add stories</div>';
- $('mySubs').innerHTML=subs.filter(s=>!isAdmin()).map(s=>'<div class="card">'+esc(s.title)+' '+s.status+'</div>').join('');
+ $('storyBank').innerHTML=stories.map(s=>'<div class="card"><span class="badge">'+esc(s.category)+'</span><h3>'+esc(s.title)+'</h3><p>'+esc(s.hook)+'</p><small>'+s.votes+' votes</small><button class="btn cyan" onclick="voteStory('+s.id+')">Vote</button></div>').join('')||'<div class="card">New stories coming soon.</div>';
+ $('mySubs').innerHTML=subs.filter(s=>!isAdmin()).map(s=>'<div class="card"><b>'+esc(s.title)+'</b><br><small>'+s.status+'</small></div>').join('');
  let opts=pilots.map(p=>'<option value="'+p.id+'">'+esc(p.title)+'</option>').join('');
  if($('chPilot')){$('chPilot').innerHTML=opts;$('scPilot').innerHTML=opts;}
  if(isAdmin()){
-  $('adminStories').innerHTML=stories.map(s=>'<div class="card"><b>'+esc(s.title)+'</b> '+esc(s.category)+'<br>Votes '+s.votes+' Views '+s.views+' Clicks '+s.clicks+' Payments '+s.payments+'<br>Score '+(s.votes*10+s.clicks*10+s.payments*100)+'<button class="btn btn2" onclick="bumpStory('+s.id+')">+100 Views</button><button class="btn del" onclick="deleteStory('+s.id+')">Delete</button></div>').join('');
+  $('adminStories').innerHTML=stories.map(s=>'<div class="card"><b>'+esc(s.title)+'</b> <small>'+esc(s.category)+'</small><p>Votes '+s.votes+' · Views '+s.views+' · Clicks '+s.clicks+' · Payments '+s.payments+'</p><b>Score '+(s.votes*10+s.clicks*10+s.payments*100)+'</b><button class="btn btn2" onclick="bumpStory('+s.id+')">Add 100 Views</button><button class="btn del" onclick="deleteStory('+s.id+')">Delete</button></div>').join('');
   $('pilotList').innerHTML=pilots.map(p=>{let sc=scenes.filter(x=>x.pilot_id==p.id),done=sc.filter(x=>x.status=='Done').length;
-   return '<div class="card"><span class="badge">'+esc(p.category)+'</span> <b>'+esc(p.title)+'</b><br>'+esc(p.hook)+'<br>Status '+p.status+' Progress '+(sc.length?Math.round(done/sc.length*100):0)+'% '+done+'/'+sc.length+'<br>Views '+p.views+' Clicks '+p.clicks+' Payments '+p.payments+' Score '+(p.views+p.clicks*10+p.payments*100)+
+   return '<div class="card"><span class="badge">'+esc(p.category)+'</span><h3>'+esc(p.title)+'</h3><p>'+esc(p.hook)+'</p><p>Status: <b>'+p.status+'</b><br>Production: '+(sc.length?Math.round(done/sc.length*100):0)+'% ('+done+'/'+sc.length+' scenes)<br>Views '+p.views+' · Clicks '+p.clicks+' · Payments '+p.payments+'<br><b>Score '+(p.views+p.clicks*10+p.payments*100)+'</b></p>'+
    '<select onchange="setPilotStatus('+p.id+',this.value)">'+['Idea','Hook Test','Script','Characters','AI Scenes','Editing','Released','Winner','Killed'].map(s=>'<option '+(s==p.status?'selected':'')+'>'+s+'</option>').join('')+'</select>'+
-   '<button class="btn btn2" onclick="bumpPilot('+p.id+',\'views\',100)">+100 Views</button><button class="btn btn2" onclick="bumpPilot('+p.id+',\'payments\',1)">+1 Payment</button><button class="btn del" onclick="deletePilot('+p.id+')">Delete</button></div>';}).join('')||'No pilots';
-  $('charList').innerHTML=characters.map(c=>'<div class="card"><b>'+esc(c.name)+'</b> '+esc(c.role)+'<br>'+esc(c.clothes)+' '+esc(c.voice)+'<br>'+esc(c.personality)+'</div>').join('');
-  $('sceneList').innerHTML=scenes.slice(0,120).map(s=>'<div class="card">Ep'+s.ep_number+' Sc'+s.scene_number+' <b>'+s.status+'</b><br>'+esc(s.dialogue)+'<br><small>'+esc(s.prompt)+'</small><button class="btn green" onclick="doneScene('+s.id+')">✅ DONE</button></div>').join('');
-  $('adminSubs').innerHTML=subs.map(s=>'<div class="card"><b>'+esc(s.creator_name)+'</b> '+esc(s.phone)+'<br><b>'+esc(s.title)+'</b> '+esc(s.category)+'<br>'+esc(s.pitch)+'<br>'+esc(s.link)+'<br>'+s.status+'<button class="btn green" onclick="approveSub('+s.id+')">✅ APPROVE</button><button class="btn del" onclick="rejectSub('+s.id+')">❌</button></div>').join('')||'None';
+   '<button class="btn btn2" onclick="bumpPilot('+p.id+',\'views\',100)">Add 100 Views</button><button class="btn btn2" onclick="bumpPilot('+p.id+',\'payments\',1)">Add Payment</button><button class="btn del" onclick="deletePilot('+p.id+')">Delete Pilot</button></div>';}).join('')||'<p>No pilots yet.</p>';
+  $('charList').innerHTML=characters.map(c=>'<div class="card"><b>'+esc(c.name)+'</b> <small>'+esc(c.role)+'</small><p>'+esc(c.clothes)+' · '+esc(c.voice)+'<br>'+esc(c.personality)+'</p></div>').join('');
+  $('sceneList').innerHTML=scenes.slice(0,120).map(s=>'<div class="card"><b>Episode '+s.ep_number+', Scene '+s.scene_number+'</b> <small>'+s.status+'</small><p>'+esc(s.dialogue)+'</p><small>'+esc(s.prompt)+'</small><button class="btn green" onclick="doneScene('+s.id+')">Mark Done</button></div>').join('');
+  $('adminSubs').innerHTML=subs.map(s=>'<div class="card"><b>'+esc(s.creator_name)+'</b> <small>'+esc(s.phone)+'</small><h3>'+esc(s.title)+'</h3><p>'+esc(s.category)+'<br>'+esc(s.pitch)+'<br>'+esc(s.link)+'<br>Status: '+s.status+'</p><button class="btn green" onclick="approveSub('+s.id+')">Approve</button><button class="btn del" onclick="rejectSub('+s.id+')">Reject</button></div>').join('')||'<p>No submissions.</p>';
  }
 }
-async function voteStory(id){let r=await sb.rpc('vote_story',{p_id:id});if(r.error)return alert(r.error.message);alert('🗳️ Counted');loadFactory();}
-async function addStory(){let r=await sb.from('stories').insert({title:$('stTitle').value,hook:$('stHook').value,category:$('stCat').value});if(r.error)return alert(r.error.message);alert('✅');loadFactory();}
+async function voteStory(id){let r=await sb.rpc('vote_story',{p_id:id});if(r.error)return alert(r.error.message);alert('Vote counted.');loadFactory();}
+async function addStory(){let r=await sb.from('stories').insert({title:$('stTitle').value,hook:$('stHook').value,category:$('stCat').value});if(r.error)return alert(r.error.message);alert('Story added.');loadFactory();}
 async function bumpStory(id){let s=stories.find(x=>x.id==id);await sb.from('stories').update({views:(s.views||0)+100}).eq('id',id);loadFactory();}
 async function deleteStory(id){await sb.from('stories').delete().eq('id',id);loadFactory();}
-async function addPilot(){let r=await sb.from('pilots').insert({title:$('pTitle').value,hook:$('pHook').value,category:$('pCat').value,episodes:+$('pEps').value,status:'Idea'});if(r.error)return alert(r.error.message);alert('🏭 Pilot created');loadFactory();}
+async function addPilot(){let r=await sb.from('pilots').insert({title:$('pTitle').value,hook:$('pHook').value,category:$('pCat').value,episodes:+$('pEps').value,status:'Idea'});if(r.error)return alert(r.error.message);alert('Pilot created.');loadFactory();}
 async function setPilotStatus(id,status){await sb.from('pilots').update({status}).eq('id',id);loadFactory();}
 async function bumpPilot(id,f,n){let p=pilots.find(x=>x.id==id),o={};o[f]=(p[f]||0)+n;await sb.from('pilots').update(o).eq('id',id);loadFactory();}
-async function deletePilot(id){if(confirm('Delete?')){await sb.from('pilots').delete().eq('id',id);loadFactory();}}
-async function addCharacter(){let r=await sb.from('characters').insert({pilot_id:+$('chPilot').value,name:$('chName').value,role:$('chRole').value,photo:$('chPhoto').value,clothes:$('chClothes').value,voice:$('chVoice').value,personality:$('chPerson').value});if(r.error)return alert(r.error.message);alert('✅');loadFactory();}
-async function addScene(){let r=await sb.from('scenes').insert({pilot_id:+$('scPilot').value,ep_number:+$('scEp').value,scene_number:+$('scNum').value,dialogue:$('scDialogue').value,prompt:$('scPrompt').value,video_url:$('scVideo').value,status:$('scStatus').value});if(r.error)return alert(r.error.message);alert('✅');$('scNum').value=+$('scNum').value+1;loadFactory();}
+async function deletePilot(id){if(confirm('Delete this pilot?')){await sb.from('pilots').delete().eq('id',id);loadFactory();}}
+async function addCharacter(){let r=await sb.from('characters').insert({pilot_id:+$('chPilot').value,name:$('chName').value,role:$('chRole').value,photo:$('chPhoto').value,clothes:$('chClothes').value,voice:$('chVoice').value,personality:$('chPerson').value});if(r.error)return alert(r.error.message);alert('Character saved.');loadFactory();}
+async function addScene(){let r=await sb.from('scenes').insert({pilot_id:+$('scPilot').value,ep_number:+$('scEp').value,scene_number:+$('scNum').value,dialogue:$('scDialogue').value,prompt:$('scPrompt').value,video_url:$('scVideo').value,status:$('scStatus').value});if(r.error)return alert(r.error.message);alert('Scene saved.');$('scNum').value=+$('scNum').value+1;loadFactory();}
 async function doneScene(id){await sb.from('scenes').update({status:'Done'}).eq('id',id);loadFactory();}
-async function autoScenes(){let pid=+$('scPilot').value,p=pilots.find(x=>x.id==pid);if(!p)return alert('Create pilot first');
-let beats=['SHOCK 0-3s','Conflict','Humiliation','Secret hint','Twist','Reaction','Enemy enters','Truth revealed','Cliffhanger','Tease next'],rows=[];
+async function autoScenes(){let pid=+$('scPilot').value,p=pilots.find(x=>x.id==pid);if(!p)return alert('Create a pilot first.');
+let beats=['Shock opening, 0 to 3 seconds','Conflict','Humiliation','Secret hint','Twist','Reaction close-up','Enemy enters','Truth revealed','Cliffhanger','Next episode tease'],rows=[];
 for(let ep=1;ep<=p.episodes;ep++)for(let s=1;s<=10;s++)rows.push({pilot_id:pid,ep_number:ep,scene_number:s,dialogue:beats[s-1],
-prompt:'Vertical 9:16 Kenyan '+p.category+' drama "'+p.title+'" Ep'+ep+' Scene'+s+' '+beats[s-1]+', same character reference, close-up, clear dialogue, realistic, hook every 13 seconds',status:'Pending'});
+prompt:'Vertical 9:16 Kenyan '+p.category+' drama "'+p.title+'", Episode '+ep+', Scene '+s+', '+beats[s-1]+', same character reference, close-up faces, clear dialogue, realistic, highlight every 13 seconds',status:'Pending'});
 let r=await sb.from('scenes').insert(rows);if(r.error)return alert(r.error.message);
-await sb.from('pilots').update({status:'AI Scenes'}).eq('id',pid);alert('⚡ '+rows.length+' scenes');loadFactory();}
-async function submitCreator(){let r=await sb.from('submissions').insert({user_id:user.id,creator_name:$('crName').value,phone:$('crPhone').value,title:$('crTitle').value,category:$('crCat').value,link:$('crLink').value,pitch:$('crPitch').value,status:'Pending'});if(r.error)return alert(r.error.message);alert('🚀 Submitted');loadFactory();}
-async function approveSub(id){await sb.from('submissions').update({status:'Approved ✅'}).eq('id',id);loadFactory();}
+await sb.from('pilots').update({status:'AI Scenes'}).eq('id',pid);alert(rows.length+' scenes created.');loadFactory();}
+async function submitCreator(){let r=await sb.from('submissions').insert({user_id:user.id,creator_name:$('crName').value,phone:$('crPhone').value,title:$('crTitle').value,category:$('crCat').value,link:$('crLink').value,pitch:$('crPitch').value,status:'Pending'});if(r.error)return alert(r.error.message);alert('Submitted for review.');loadFactory();}
+async function approveSub(id){await sb.from('submissions').update({status:'Approved'}).eq('id',id);loadFactory();}
 async function rejectSub(id){await sb.from('submissions').update({status:'Rejected'}).eq('id',id);loadFactory();}
-
-async function dailyCheckin(){let r=await sb.rpc('daily_checkin');if(r.error)return alert(r.error.message);profile.coins=r.data;showCoins();alert('🎁 +5 Balance '+r.data);}
-async function shareCoins(){window.open('https://wa.me/?text='+encodeURIComponent('🔥 DRAMA254 all drama Ep1-5 FREE '+location.origin+location.pathname+'?ref='+user.id),'_blank');
+async function dailyCheckin(){let r=await sb.rpc('daily_checkin');if(r.error)return alert(r.error.message);profile.coins=r.data;showCoins();alert('Daily coins claimed. Balance: '+r.data);}
+async function shareCoins(){window.open('https://wa.me/?text='+encodeURIComponent('Watch DRAMA254 short dramas. Episodes 1 to 5 free: '+location.origin+location.pathname+'?ref='+user.id),'_blank');
 let r=await sb.rpc('share_coins');if(!r.error){profile.coins=r.data;showCoins();}}
-function copyReferral(){let l=location.origin+location.pathname+'?ref='+user.id;$('refLink').innerText=l;navigator.clipboard&&navigator.clipboard.writeText(l);alert('Copied');}
-function pickPack(n,p){$('vipPlan').value=n+'|'+p;alert(n+' KSh'+p);window.scrollTo(0,99999);}
+function copyReferral(){let l=location.origin+location.pathname+'?ref='+user.id;$('refLink').innerText=l;if(navigator.clipboard)navigator.clipboard.writeText(l);alert('Invite link copied.');}
+function pickPack(n,p){$('vipPlan').value=n+'|'+p;alert(n.replace('COINS ','')+' coins selected. Complete payment below.');window.scrollTo(0,99999);}
 function isVip(){return unlocks.some(u=>u.status=='PAID ✅'&&u.drama_title.startsWith('VIP')&&(Date.now()-new Date(u.created_at))<(u.drama_title.includes('WEEKLY')?7:30)*864e5);}
 function epCoinUnlocked(id,n){return unlocks.some(u=>u.drama_id==id&&u.status=='PAID ✅'&&u.drama_title.endsWith(' Ep'+n));}
 function isUnlocked(id){return isVip()||unlocks.some(u=>u.drama_id==id&&u.status=='PAID ✅'&&!u.drama_title.includes(' Ep'));}
 async function unlockWithCoins(){let r=await sb.rpc('spend_coins',{p_drama_id:curDrama.id,p_ep:curEp});if(r.error)return alert(r.error.message);
 profile.coins=r.data;showCoins();$('payModal').style.display='none';await loadData();playEp(curEp);}
-function shareDrama(t,id){window.open('https://wa.me/?text='+encodeURIComponent('🔥 '+t+' DRAMA254 '+location.origin+location.pathname+(id?'?drama='+id:'')+'&ref='+user.id),'_blank');}
-function renderContinue(){let h=JSON.parse(localStorage.d254history||'[]');$('continueBox').innerHTML=h.length?'<div class="card">▶ '+h.slice(0,5).map(esc).join('<br>▶ ')+'</div>':'';}
-function renderMy(){$('unlockList').innerHTML='<h4>🪙 '+coins()+'</h4>'+unlocks.map(u=>'<div class="card">'+esc(u.drama_title)+' '+u.status+'</div>').join('');}
-function renderMyPayments(){showCoins();$('vipStatus').innerText=isVip()?'👑 VIP ACTIVE':'Free • VIP KSh99/week';
+function shareDrama(t,id){window.open('https://wa.me/?text='+encodeURIComponent('Watch "'+t+'" on DRAMA254: '+location.origin+location.pathname+(id?'?drama='+id:'')+'&ref='+user.id),'_blank');}
+function renderContinue(){let h=JSON.parse(localStorage.d254history||'[]');$('continueBox').innerHTML=h.length?'<div class="card"><h3>Continue Watching</h3>'+h.slice(0,5).map(x=>'<p>'+esc(x)+'</p>').join('')+'</div>':'';}
+function renderMy(){$('unlockList').innerHTML='<p><b>Coins:</b> '+coins()+'</p>'+unlocks.map(u=>'<div class="card"><b>'+esc(u.drama_title)+'</b><br><small>'+u.status+'</small></div>').join('');}
+function renderMyPayments(){showCoins();$('vipStatus').innerText=isVip()?'VIP membership active.':'Free account. VIP starts at KSh 99 per week.';
 $('refLink').innerText=location.origin+location.pathname+'?ref='+user.id;
-$('myPayments').innerHTML=unlocks.filter(u=>!u.mpesa_code.startsWith('COIN')).map(u=>'<div>'+esc(u.drama_title)+' '+u.mpesa_code+' '+u.status+'</div>').join('');}
+$('myPayments').innerHTML=unlocks.filter(u=>!u.mpesa_code.startsWith('COIN')).map(u=>'<p>'+esc(u.drama_title)+' · '+u.mpesa_code+' · '+u.status+'</p>').join('');}
 function renderShorts(){let all=[...CHINESE.map((s,i)=>({t:s[0],id:s[1],src:'playChinese('+i+')'})),...showList.map(s=>({t:s.title,id:s.video_id,src:"curShow=['"+esc(s.title)+"','"+s.video_id+"','https://youtube.com/watch?v="+s.video_id+"'];playEmbed()"}))];
-$('shortsList').innerHTML=all.map(s=>'<div class="card" style="padding:0;overflow:hidden"><img src="https://img.youtube.com/vi/'+s.id+'/hqdefault.jpg" style="width:100%;height:520px;object-fit:cover"><div style="padding:14px"><b>'+esc(s.t)+'</b><button class="btn" onclick="'+s.src+'">▶ WATCH</button><button class="btn btn2" onclick="shareDrama(\''+esc(s.t)+'\')">↗ Share</button></div></div>').join('');}
-async function submitPayment(title,amount,dramaId,code,name){if(!validCode(code))return alert('Invalid code');
+$('shortsList').innerHTML=all.map(s=>'<div class="card" style="padding:0;overflow:hidden"><img src="https://img.youtube.com/vi/'+s.id+'/hqdefault.jpg" style="width:100%;height:520px;object-fit:cover"><div style="padding:18px"><h3 style="margin:0">'+esc(s.t)+'</h3><button class="btn" onclick="'+s.src+'">Watch</button><button class="btn btn2" onclick="shareDrama(\''+esc(s.t)+'\')">Share</button></div></div>').join('');}
+async function submitPayment(title,amount,dramaId,code,name){if(!validCode(code))return alert('Enter a valid 10-character M-Pesa code.');
 let r=await sb.from('unlocks').insert({user_id:user.id,drama_id:dramaId,drama_title:title,mpesa_code:code,sender_name:name.toUpperCase(),amount,status:'Pending'});
-if(r.error)return alert(r.error.message.includes('duplicate')?'Code already used':r.error.message);alert('✅ Submitted');loadData();}
+if(r.error)return alert(r.error.message.includes('duplicate')?'This code has already been used.':r.error.message);alert('Payment submitted for approval.');loadData();}
 async function submitVip(){let p=$('vipPlan').value.split('|');await submitPayment(p[0],+p[1],null,$('vipCode').value.trim().toUpperCase(),$('vipName').value||profile.name);}
 function renderAdmin(){if(!isAdmin())return;let pending=unlocks.filter(u=>u.status!='PAID ✅'),approved=unlocks.filter(u=>u.status=='PAID ✅'&&!u.mpesa_code.startsWith('COIN'));
-$('adminStats').innerHTML='<div class="stat">Pending<br><b>'+pending.length+'</b></div><div class="stat">Revenue<br><b>KSh'+approved.reduce((a,u)=>a+(+u.amount||0),0)+'</b></div><div class="stat">Pilots<br><b>'+pilots.length+'</b></div><div class="stat">Creators<br><b>'+subs.length+'</b></div>';
-$('adminPayments').innerHTML=pending.map(u=>'<div class="card"><b>'+esc(u.drama_title)+'</b> KSh'+u.amount+'<br>'+esc(u.sender_name)+' <b>'+u.mpesa_code+'</b><button class="btn green" onclick="approveUnlock('+u.id+')">✅ APPROVE</button><button class="btn del" onclick="rejectUnlock('+u.id+')">❌</button></div>').join('')||'None';
-$('adminApproved').innerHTML=approved.slice(0,15).map(u=>'<div>✅ '+esc(u.drama_title)+' KSh'+u.amount+'</div>').join('');
+$('adminStats').innerHTML='<div class="stat">Pending<b>'+pending.length+'</b></div><div class="stat">Revenue<b>KSh '+approved.reduce((a,u)=>a+(+u.amount||0),0)+'</b></div><div class="stat">Pilots<b>'+pilots.length+'</b></div><div class="stat">Creators<b>'+subs.length+'</b></div>';
+$('adminPayments').innerHTML=pending.map(u=>'<div class="card"><b>'+esc(u.drama_title)+'</b><p>KSh '+u.amount+'<br>'+esc(u.sender_name)+' · <b>'+u.mpesa_code+'</b></p><button class="btn green" onclick="approveUnlock('+u.id+')">Approve</button><button class="btn del" onclick="rejectUnlock('+u.id+')">Reject</button></div>').join('')||'<p>No pending payments.</p>';
+$('adminApproved').innerHTML=approved.slice(0,15).map(u=>'<p>'+esc(u.drama_title)+' · KSh '+u.amount+'</p>').join('');
 $('editDrama').innerHTML=dramas.map(d=>'<option value="'+d.id+'">'+esc(d.title)+'</option>').join('');loadEdit();renderDeleteList();}
 function loadEdit(){let d=dramas.find(x=>x.id==$('editDrama').value);if(!d)return;$('eTitle').value=d.title;$('ePoster').value=d.poster;$('eDesc').value=d.description||'';}
-async function updateDrama(){let r=await sb.from('dramas').update({title:$('eTitle').value,poster:$('ePoster').value,description:$('eDesc').value}).eq('id',+$('editDrama').value);if(r.error)return alert(r.error.message);alert('✅');loadData();}
-async function announce(){let r=await sb.from('activity').insert({type:'ANNOUNCE',message:'📢 '+$('announceText').value});if(r.error)return alert(r.error.message);alert('✅');loadActivity();}
+async function updateDrama(){let r=await sb.from('dramas').update({title:$('eTitle').value,poster:$('ePoster').value,description:$('eDesc').value}).eq('id',+$('editDrama').value);if(r.error)return alert(r.error.message);alert('Changes saved.');loadData();}
+async function announce(){let r=await sb.from('activity').insert({type:'ANNOUNCE',message:$('announceText').value});if(r.error)return alert(r.error.message);alert('Announcement published.');loadActivity();}
 async function loadShow(){showList=(await sb.from('showcase').select('*').order('created_at')).data||[];
 ['kenyan','world'].forEach(type=>{let bases=[...new Set(showList.filter(s=>s.type==type).map(s=>baseTitle(s.title)))];
 $(type=='kenyan'?'keDrama':'worldDrama').innerHTML=bases.map(b=>'<option>'+esc(b)+'</option>').join('');renderGroup(type);});}
@@ -256,17 +317,17 @@ function renderGroup(type){groups[type]={};showList.filter(s=>s.type==type).forE
 (groups[type][base]=groups[type][base]||[]).push({ep,video_id:s.video_id});});
 Object.values(groups[type]).forEach(g=>g.sort((a,b)=>a.ep-b.ep));
 $(type=='kenyan'?'kenyanGrid':'worldGrid').innerHTML=Object.keys(groups[type]).map(base=>{let f=groups[type][base][0];
-return '<div class="poster" onclick="openGroup(\''+type+'\',\''+esc(base)+'\')"><img src="https://img.youtube.com/vi/'+f.video_id+'/hqdefault.jpg"><div><b>'+esc(base)+'</b><br><small>'+groups[type][base].length+' Ep</small></div></div>';}).join('')||'<p style="padding:12px">Admin add</p>';}
+return '<div class="poster" onclick="openGroup(\''+type+'\',\''+esc(base)+'\')"><img src="https://img.youtube.com/vi/'+f.video_id+'/hqdefault.jpg"><div><b>'+esc(base)+'</b><br><small>'+groups[type][base].length+' episodes</small></div></div>';}).join('')||'<p style="padding:12px;color:#a3a3a3">Content coming soon.</p>';}
 function openGroup(type,base){let eps=groups[type][base],f=eps[0];
-$('detailBody').innerHTML='<div class="hero"><img src="https://img.youtube.com/vi/'+f.video_id+'/hqdefault.jpg"><div><h2>'+esc(base)+'</h2><button class="btn" onclick="playGroupEp(\''+type+'\',\''+esc(base)+'\','+f.ep+')">▶ EP '+f.ep+'</button></div></div><div class="card"><div class="epgrid">'+eps.map(e=>'<button class="free" onclick="playGroupEp(\''+type+'\',\''+esc(base)+'\','+e.ep+')">▶ '+e.ep+'</button>').join('')+'</div></div>';
+$('detailBody').innerHTML='<div class="hero"><img src="https://img.youtube.com/vi/'+f.video_id+'/hqdefault.jpg"><div><h2>'+esc(base)+'</h2><button class="btn" onclick="playGroupEp(\''+type+'\',\''+esc(base)+'\','+f.ep+')">Watch Episode '+f.ep+'</button></div></div><div class="card"><h3>Episodes</h3><div class="epgrid">'+eps.map(e=>'<button class="free" onclick="playGroupEp(\''+type+'\',\''+esc(base)+'\','+e.ep+')">'+e.ep+'</button>').join('')+'</div></div>';
 $('detail').style.display='block';}
 function playGroupEp(type,base,ep){let e=groups[type][base].find(x=>x.ep==ep);curShow=[base+' Ep'+ep,e.video_id,'https://youtube.com/watch?v='+e.video_id];playEmbed();}
-async function addShow(type){let id=ytId($(type=='kenyan'?'keLink':'worldLink').value);if(!id)return alert('Link');
+async function addShow(type){let id=ytId($(type=='kenyan'?'keLink':'worldLink').value);if(!id)return alert('Enter a valid YouTube link.');
 let title=$(type=='kenyan'?'keTitle':'worldTitle').value.trim();if(type=='world')title='['+$('worldCountry').value+'] '+title;
-if(!/Ep\d+/i.test(title))title+=' Ep1';let r=await sb.from('showcase').insert({title,video_id:id,type});if(r.error)return alert(r.error.message);alert('✅');loadShow();}
-async function addShowEp(type){let id=ytId($(type=='kenyan'?'keEpLink':'worldEpLink').value);if(!id)return alert('Link');
+if(!/Ep\d+/i.test(title))title+=' Ep1';let r=await sb.from('showcase').insert({title,video_id:id,type});if(r.error)return alert(r.error.message);alert('Series added.');loadShow();}
+async function addShowEp(type){let id=ytId($(type=='kenyan'?'keEpLink':'worldEpLink').value);if(!id)return alert('Enter a valid YouTube link.');
 let num=$(type=='kenyan'?'keEpNum':'worldEpNum'),title=$(type=='kenyan'?'keDrama':'worldDrama').value+' Ep'+num.value;
-let r=await sb.from('showcase').insert({title,video_id:id,type});if(r.error)return alert(r.error.message);alert('✅');num.value=+num.value+1;loadShow();}
+let r=await sb.from('showcase').insert({title,video_id:id,type});if(r.error)return alert(r.error.message);alert('Episode added.');num.value=+num.value+1;loadShow();}
 function renderChinese(){$('showcaseGrid').innerHTML=CHINESE.map((s,i)=>'<div class="poster" onclick="playChinese('+i+')"><img src="https://img.youtube.com/vi/'+s[1]+'/hqdefault.jpg"><div><b>'+s[0]+'</b></div></div>').join('');}
 function playChinese(i){curShow=[CHINESE[i][0],CHINESE[i][1],'https://www.reelshort.com'];playEmbed();}
 function playEmbed(){$('playerTitle').innerText=curShow[0];let h=JSON.parse(localStorage.d254history||'[]');h=[curShow[0],...h.filter(x=>x!=curShow[0])].slice(0,20);localStorage.d254history=JSON.stringify(h);renderContinue();
@@ -277,20 +338,22 @@ function show(id,btn){document.querySelectorAll('.page').forEach(p=>p.classList.
 document.querySelectorAll('.bottom button').forEach(b=>b.classList.remove('active'));if(btn)btn.classList.add('active');window.scrollTo(0,0);}
 function setCat(c,btn){cat=c;document.querySelectorAll('.tabs button').forEach(b=>b.classList.remove('active'));btn.classList.add('active');
 if(c=='Short Drama'||c=='Comedy'){show('shorts');renderShorts();return;}if(c=='For You'){show('foryou');render();return;}show('home');render();}
-function toggleAuth(){authMode=authMode==1?2:1;$('authTitle').innerText=authMode==1?'Login':'Sign Up';$('fullName').style.display=$('phoneInput').style.display=authMode==2?'block':'none';}
+function toggleAuth(){authMode=authMode==1?2:1;$('authTitle').innerText=authMode==1?'Welcome back':'Create your account';
+$('authSwitch').innerText=authMode==1?'Create account':'Already have an account? Log in';
+$('fullName').style.display=$('phoneInput').style.display=authMode==2?'block':'none';}
 async function loadActivity(){let r=await sb.from('activity').select('*').order('created_at',{ascending:false}).limit(20);
-let h=(r.data||[]).map(a=>'<div><span class="badge">'+esc(a.type)+'</span> '+esc(a.message)+'</div>').join('')||'No updates';
+let h=(r.data||[]).map(a=>'<div><span class="badge">'+esc(a.type)+'</span> '+esc(a.message)+'</div>').join('')||'No updates yet.';
 $('activityList').innerHTML=h;$('activityListPublic').innerHTML=h;}
-async function doAuth(){let e=$('emailInput').value.trim().toLowerCase(),p=$('passInput').value;if(!e||!p)return alert('Email/password');
+async function doAuth(){let e=$('emailInput').value.trim().toLowerCase(),p=$('passInput').value;if(!e||!p)return alert('Enter your email and password.');
 if(authMode==2){let r=await sb.auth.signUp({email:e,password:p});if(r.error)return alert(r.error.message);
 if(r.data.user)await sb.from('profiles').insert({id:r.data.user.id,name:$('fullName').value,email:e,phone:$('phoneInput').value,role:'user'});
-alert('Created. Login.');toggleAuth();return;}
+alert('Account created. Please log in.');toggleAuth();return;}
 let r=await sb.auth.signInWithPassword({email:e,password:p});if(r.error)return alert(r.error.message);
 user=r.data.user;await loadProfile();startApp();}
 async function loadProfile(){let r=await sb.from('profiles').select('*').eq('id',user.id).single();profile=r.data||{name:user.email,email:user.email,role:'user',coins:0};}
 async function startApp(){$('authBox').style.display='none';$('app').style.display='block';showCoins();
-$('who').innerText='Karibu '+profile.name+(isAdmin()?' 👑 ADMIN':'');
-$('profileInfo').innerText=profile.name+'\n'+profile.email+'\n🪙 '+coins();
+$('who').innerText='Welcome back, '+profile.name+(isAdmin()?' · Admin':'');
+$('profileInfo').innerText=profile.name+'\n'+profile.email+'\nCoins: '+coins();
 if(isAdmin())$('adminBtn').style.display='block';await loadData();startRealtime();
 let did=new URLSearchParams(location.search).get('drama');
 if(did&&dramas.find(d=>d.id==did))openDrama(+did);else if(isAdmin())show('adminPage');}
@@ -301,32 +364,32 @@ $('epDrama').innerHTML=dramas.map(d=>'<option value="'+d.id+'">'+esc(d.title)+'<
 render();renderMyPayments();loadActivity();await loadShow();await loadFactory();if(isAdmin())renderAdmin();}
 function render(){renderChinese();renderContinue();let q=($('q').value||'').toLowerCase();
 let list=dramas.filter(d=>(['All','For You','Drama'].includes(cat)||d.category==cat)&&d.title.toLowerCase().includes(q));
-if(dramas[0])$('hero').innerHTML='<div class="hero"><img src="'+esc(dramas[0].poster)+'"><div><span class="badge">🔥 TRENDING</span><h2>'+esc(dramas[0].title)+'</h2><p>'+esc(dramas[0].description)+'</p><button class="btn" onclick="openDrama('+dramas[0].id+')">▶ EP1-5 FREE</button></div></div>';
+if(dramas[0])$('hero').innerHTML='<div class="hero"><img src="'+esc(dramas[0].poster)+'"><div><span class="badge">Trending Now</span><h2>'+esc(dramas[0].title)+'</h2><p>'+esc(dramas[0].description)+'</p><button class="btn" onclick="openDrama('+dramas[0].id+')">Watch Episodes 1–5 Free</button></div></div>';
 $('rankGrid').innerHTML=dramas.slice(0,10).map((d,i)=>'<div class="poster" onclick="openDrama('+d.id+')"><img src="'+esc(d.poster)+'"><div><b>#'+(i+1)+' '+esc(d.title)+'</b></div></div>').join('');
-$('dramaGrid').innerHTML=list.map(d=>'<div class="poster" onclick="openDrama('+d.id+')"><img src="'+esc(d.poster)+'"><div><b>'+esc(d.title)+'</b><br><small>'+esc(d.category)+' Ep1-5 FREE</small></div></div>').join('');
-$('foryouList').innerHTML=list.map(d=>'<div class="card" onclick="openDrama('+d.id+')"><b>▶ '+esc(d.title)+'</b></div>').join('');}
+$('dramaGrid').innerHTML=list.map(d=>'<div class="poster" onclick="openDrama('+d.id+')"><img src="'+esc(d.poster)+'"><div><b>'+esc(d.title)+'</b><br><small>'+esc(d.category)+' · Episodes 1–5 free</small></div></div>').join('');
+$('foryouList').innerHTML=list.map(d=>'<div class="card" onclick="openDrama('+d.id+')"><b>'+esc(d.title)+'</b><p>'+esc(d.description)+'</p></div>').join('');}
 function openDrama(id){curDrama=dramas.find(d=>d.id==id);let eps=episodes.filter(e=>e.drama_id==id);
-$('detailBody').innerHTML='<div class="hero"><img src="'+esc(curDrama.poster)+'"><div><h2>'+esc(curDrama.title)+'</h2><p>'+esc(curDrama.description)+'</p><button class="btn" onclick="playEp(1)">▶ EP1 FREE</button><button class="btn btn2" onclick="shareDrama(\''+esc(curDrama.title)+'\','+id+')">↗ Share</button></div></div><div class="card"><div class="epgrid">'+eps.map(e=>{let o=e.is_free||isUnlocked(id)||epCoinUnlocked(id,e.ep_number);return '<button class="'+(o?'free':'')+'" onclick="playEp('+e.ep_number+')">'+(o?'▶':'🔒')+' '+e.ep_number+'</button>';}).join('')+'</div></div>';
+$('detailBody').innerHTML='<div class="hero"><img src="'+esc(curDrama.poster)+'"><div><span class="badge">'+esc(curDrama.category)+'</span><h2>'+esc(curDrama.title)+'</h2><p>'+esc(curDrama.description)+'</p><button class="btn" onclick="playEp(1)">Watch Episode 1 Free</button><button class="btn btn2" onclick="shareDrama(\''+esc(curDrama.title)+'\','+id+')">Share</button></div></div><div class="card"><h3>Episodes</h3><div class="epgrid">'+eps.map(e=>{let o=e.is_free||isUnlocked(id)||epCoinUnlocked(id,e.ep_number);return '<button class="'+(o?'free':'')+'" onclick="playEp('+e.ep_number+')">'+(o?'':'🔒 ')+e.ep_number+'</button>';}).join('')+'</div></div>';
 $('detail').style.display='block';}
-function playEp(n){curEp=n;let e=episodes.find(x=>x.drama_id==curDrama.id&&x.ep_number==n);if(!e)return alert('Coming soon');
-if(!e.is_free&&!isUnlocked(curDrama.id)&&!epCoinUnlocked(curDrama.id,n)){$('payTitle').innerText='🔒 Ep'+n;$('payInfo').innerText='Coins '+coins();$('senderName').value=profile.name;$('payModal').style.display='block';return;}
-let id=ytId(e.video_url);if(id){curShow=[curDrama.title+' Ep'+n,id,'https://youtube.com/watch?v='+id];playEmbed();}else alert('Link not added');}
+function playEp(n){curEp=n;let e=episodes.find(x=>x.drama_id==curDrama.id&&x.ep_number==n);if(!e)return alert('Episode coming soon.');
+if(!e.is_free&&!isUnlocked(curDrama.id)&&!epCoinUnlocked(curDrama.id,n)){$('payTitle').innerText='Unlock Episode '+n;$('payInfo').innerText='Your coin balance: '+coins();$('senderName').value=profile.name;$('payModal').style.display='block';return;}
+let id=ytId(e.video_url);if(id){curShow=[curDrama.title+' Ep'+n,id,'https://youtube.com/watch?v='+id];playEmbed();}else alert('Video not yet available.');}
 async function submitUnlock(){await submitPayment(curDrama.title,10,curDrama.id,$('mpesaCode').value.trim().toUpperCase(),$('senderName').value);$('payModal').style.display='none';}
-async function approveUnlock(id){let r=await sb.rpc('approve_unlock',{p_id:id});if(r.error)return alert(r.error.message);alert('✅ '+r.data);loadData();}
+async function approveUnlock(id){let r=await sb.rpc('approve_unlock',{p_id:id});if(r.error)return alert(r.error.message);alert(r.data);loadData();}
 async function rejectUnlock(id){let r=await sb.rpc('reject_unlock',{p_id:id});if(r.error)return alert(r.error.message);loadData();}
 async function addDrama(){let r=await sb.from('dramas').insert({title:$('dTitle').value,category:$('dCat').value,poster:$('dPoster').value||'https://picsum.photos/400/600',description:$('dDesc').value,price:10}).select().single();
 if(r.error)return alert(r.error.message);let eps=[];for(let i=1;i<=50;i++)eps.push({drama_id:r.data.id,ep_number:i,title:'Episode '+i,video_url:'LOCKED',is_free:i<=5});
-await sb.from('episodes').insert(eps);alert('✅ 50 episodes');loadData();}
+await sb.from('episodes').insert(eps);alert('Series added with 50 episodes.');loadData();}
 async function saveEpisode(isFree){let num=+$('epNum').value,old=episodes.find(e=>e.drama_id==$('epDrama').value&&e.ep_number==num);
 let r=old?await sb.from('episodes').update({video_url:$('epVideo').value,is_free:isFree}).eq('id',old.id)
 :await sb.from('episodes').insert({drama_id:+$('epDrama').value,ep_number:num,title:'Episode '+num,video_url:$('epVideo').value,is_free:isFree});
-if(r.error)return alert(r.error.message);alert('✅');$('epNum').value=num+1;$('epVideo').value='';loadData();}
+if(r.error)return alert(r.error.message);alert('Episode saved.');$('epNum').value=num+1;$('epVideo').value='';loadData();}
 async function addBulkLocked(){let id=+$('epDrama').value;for(let i=1;i<=50;i++){let old=episodes.find(e=>e.drama_id==id&&e.ep_number==i);
 if(old)await sb.from('episodes').update({is_free:i<=5}).eq('id',old.id);
-else await sb.from('episodes').insert({drama_id:id,ep_number:i,title:'Episode '+i,video_url:'LOCKED',is_free:i<=5});}alert('✅');loadData();}
-function renderDeleteList(){$('deleteList').innerHTML=showList.map(s=>'<div class="card">'+esc(s.title)+'<button class="btn del" onclick="deleteShow('+s.id+')">🗑️</button></div>').join('');}
+else await sb.from('episodes').insert({drama_id:id,ep_number:i,title:'Episode '+i,video_url:'LOCKED',is_free:i<=5});}alert('Episodes 1 to 5 are now free.');loadData();}
+function renderDeleteList(){$('deleteList').innerHTML=showList.map(s=>'<div class="card"><b>'+esc(s.title)+'</b><button class="btn del" onclick="deleteShow('+s.id+')">Delete</button></div>').join('');}
 async function deleteShow(id){await sb.from('showcase').delete().eq('id',id);loadShow();}
-async function deleteDrama(id){if(!confirm('Delete?'))return;await sb.from('episodes').delete().eq('drama_id',id);await sb.from('dramas').delete().eq('id',id);loadData();}
+async function deleteDrama(id){if(!confirm('Delete this series?'))return;await sb.from('episodes').delete().eq('drama_id',id);await sb.from('dramas').delete().eq('id',id);loadData();}
 function startRealtime(){sb.channel('live')
 .on('postgres_changes',{event:'*',schema:'public',table:'unlocks'},async()=>{await loadProfile();showCoins();loadData();})
 .on('postgres_changes',{event:'*',schema:'public',table:'showcase'},loadShow)
