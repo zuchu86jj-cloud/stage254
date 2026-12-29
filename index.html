@@ -451,4 +451,37 @@ function startRealtime(){sb.channel('live')
 async function logout(){await sb.auth.signOut();location.reload();}
 loadActivity();
 (async()=>{let r=await sb.auth.getSession();if(r.data.session){user=r.data.session.user;await loadProfile();startApp();}})();
+</script><button id="launcherBtn" onclick="openLauncher()" style="display:none;position:fixed;right:14px;bottom:82px;z-index:999;background:#000;color:#00ff41;border:2px solid #00ff41;border-radius:50%;width:58px;height:58px;font-size:24px">⌨</button>
+<div id="launcher" style="display:none;position:fixed;inset:0;z-index:1000;background:#000;color:#00ff41;font-family:monospace;overflow:auto;padding:14px">
+<div style="display:flex;justify-content:space-between"><b>DRAMA254://LAUNCHER</b><button onclick="launcher.style.display='none'" style="background:#111;color:#00ff41;border:1px solid #00ff41">X</button></div>
+<p id="launcherStats">> booting...</p>
+<input id="cmd" placeholder="> /dramas /users /stats /broadcast Hello" style="width:100%;padding:12px;background:#050505;color:#00ff41;border:1px solid #00ff41;box-sizing:border-box">
+<button onclick="runCmd()" style="width:100%;padding:13px;margin-top:8px;background:#00ff41;color:#000;border:0;border-radius:25px;font-weight:bold">▶ RUN</button>
+<div id="moduleGrid" style="display:grid;grid-template-columns:1fr 1fr 1fr;gap:10px;margin-top:14px"></div>
+<h3 id="moduleTitle"></h3>
+<input id="launcherSearch" placeholder="Search records..." oninput="renderLauncherRows()" style="width:100%;padding:12px;background:#050505;color:#00ff41;border:1px solid #00ff41;box-sizing:border-box">
+<div id="launcherRows"></div></div>
+<script>
+let launcherModules=[['Dramas','🎬','dramas'],['Episodes','🎞','episodes'],['Users','👥','profiles'],['Unlocks','🔓','unlocks'],['Showcase','🇰🇪','showcase'],['Stories','📚','stories'],['Pilots','🎥','pilots'],['Submissions','📥','submissions'],['Releases','🚀','releases'],['Activity','📢','activity'],['Chat','💬','messages']];
+let launcherData=[],launcherTable='';
+setInterval(()=>{try{launcherBtn.style.display=(profile&&(profile.role=='admin'||String(profile.email).includes('admin')))?'block':'none'}catch(e){}},1000);
+async function openLauncher(){launcher.style.display='block';
+moduleGrid.innerHTML=launcherModules.map(m=>`<button onclick="openModule('${m[2]}')" style="background:#050505;color:#00ff41;border:1px solid #00ff41;border-radius:12px;padding:18px 5px">${m[1]}<br>${m[0]}</button>`).join('');
+launcherStats.innerText='> '+launcherModules.length+' modules loaded. Tap one.'}
+async function openModule(table){launcherTable=table;moduleTitle.innerText='> /'+table;
+let r=await sb.from(table).select('*').limit(100);if(r.error)return alert(table+': '+r.error.message);
+launcherData=r.data||[];renderLauncherRows()}
+function renderLauncherRows(){let q=(launcherSearch.value||'').toLowerCase();
+let rows=launcherData.filter(x=>JSON.stringify(x).toLowerCase().includes(q));
+launcherRows.innerHTML=rows.map(x=>`<div style="border:1px solid #00ff41;padding:10px;margin:8px 0;word-break:break-word"><b>#${x.id||''} ${x.title||x.name||x.email||x.message||x.body||x.drama_title||''}</b><br><small>${JSON.stringify(x).slice(0,220)}</small>
+<button onclick="deleteLauncherRow('${x.id}')" style="width:100%;padding:11px;margin-top:8px;background:#900;color:#fff;border:0;border-radius:20px">🗑 DELETE</button></div>`).join('')||'> no records'}
+async function deleteLauncherRow(id){if(!confirm('Delete from '+launcherTable+'?'))return;
+let r=await sb.from(launcherTable).delete().eq('id',id);if(r.error)return alert(r.error.message);openModule(launcherTable)}
+async function runCmd(){let c=cmd.value.trim(),p=c.split(' '),w=p[0].replace('/','').toLowerCase();
+if(w=='stats'){let out=[];for(let m of launcherModules){let r=await sb.from(m[2]).select('*',{count:'exact',head:true});out.push(m[0]+': '+(r.count||0))}launcherStats.innerText='> '+out.join(' | ');return}
+if(w=='broadcast'){let msg=c.replace('/broadcast','').trim();if(!msg)return alert('Write message');
+try{await logActivity('BROADCAST',msg)}catch(e){await sb.from('activity').insert({type:'BROADCAST',message:msg})}alert('📢 Broadcast sent');return}
+let map={users:'profiles',chat:'messages'};w=map[w]||w;
+if(launcherModules.some(m=>m[2]==w)){await openModule(w);launcherSearch.value=p.slice(1).join(' ');renderLauncherRows()}
+else alert('/dramas /episodes /users /unlocks /stories /chat /stats /broadcast message')}
 </script></body></html>
