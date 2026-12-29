@@ -484,4 +484,46 @@ try{await logActivity('BROADCAST',msg)}catch(e){await sb.from('activity').insert
 let map={users:'profiles',chat:'messages'};w=map[w]||w;
 if(launcherModules.some(m=>m[2]==w)){await openModule(w);launcherSearch.value=p.slice(1).join(' ');renderLauncherRows()}
 else alert('/dramas /episodes /users /unlocks /stories /chat /stats /broadcast message')}
-</script></body></html>
+</script><script>
+let audioCtx;
+function tone(freq,time=0.12,type='sine',delay=0){
+ try{
+  audioCtx=audioCtx||new (window.AudioContext||window.webkitAudioContext)();
+  let o=audioCtx.createOscillator(),g=audioCtx.createGain(),t=audioCtx.currentTime+delay;
+  o.type=type;o.frequency.setValueAtTime(freq,t);
+  g.gain.setValueAtTime(0.12,t);g.gain.exponentialRampToValueAtTime(0.001,t+time);
+  o.connect(g);g.connect(audioCtx.destination);o.start(t);o.stop(t+time);
+ }catch(e){}
+}
+function sfx(name){
+ if(name=='boot'){tone(220,.15,'sawtooth');tone(440,.15,'sine',.12);tone(880,.25,'sine',.25)}
+ if(name=='ping'){tone(1200,.08,'sine')}
+ if(name=='click'){tone(700,.05,'square')}
+ if(name=='success'){tone(660,.12);tone(990,.2,'sine',.12)}
+ if(name=='denied'){tone(160,.3,'sawtooth');tone(120,.3,'sawtooth',.15)}
+ if(name=='alert'){tone(1000,.12,'square');tone(1000,.12,'square',.18)}
+ if(name=='delete'){tone(400,.15,'sawtooth');tone(200,.25,'sawtooth',.12)}
+}
+function speak254(text){
+ try{let u=new SpeechSynthesisUtterance(text);u.rate=.95;u.pitch=.8;speechSynthesis.speak(u)}catch(e){}
+}
+const oldOpenLauncher=openLauncher;
+openLauncher=async function(){sfx('boot');speak254('Drama 254 launcher online');return oldOpenLauncher()};
+const oldOpenModule=openModule;
+openModule=async function(table){sfx('ping');let r=await oldOpenModule(table);sfx('success');return r};
+const oldRunCmd=runCmd;
+runCmd=async function(){
+ let c=cmd.value.trim().toLowerCase();
+ if(c.startsWith('/broadcast')){sfx('alert')}
+ else if(c){sfx('click')}
+ let r=await oldRunCmd();
+ if(c.startsWith('/broadcast')){sfx('success');speak254('Broadcast sent')}
+ return r;
+};
+const oldDeleteLauncherRow=deleteLauncherRow;
+deleteLauncherRow=async function(id){sfx('delete');return oldDeleteLauncherRow(id)};
+document.addEventListener('click',e=>{
+ if(e.target.closest('#moduleGrid button'))sfx('click');
+ if(e.target.id=='launcherBtn')sfx('ping');
+});
+  </script></body></html>
